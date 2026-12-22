@@ -545,6 +545,7 @@ h3{font-size:22px}
     <li>Coté, K. D.; Wilmore, J. H. Prediction of body composition (equação de perimetria para mulheres).</li>
     <li>Craven, J. et al. Effects of acute sleep loss on physical performance: a systematic and meta-analytical review. Sports Med, 2022. PMID 35708888.</li>
     <li>Day, M. L. et al. Monitoring exercise intensity during resistance training using the session RPE scale. J Strength Cond Res, 2004.</li>
+    <li>Dempster, W. T. Space requirements of the seated operator (massas dos segmentos do corpo). WADC Technical Report 55-159, 1955.</li>
     <li>Deurenberg, P.; Weststrate, J. A.; Seidell, J. C. Body mass index as a measure of body fatness: age- and sex-specific prediction formulas. Br J Nutr, 1991. PMID 2043597.</li>
     <li>Ekkekakis, P.; Parfitt, G.; Petruzzello, S. J. The pleasure and displeasure people feel when they exercise at different intensities. Sports Med, 2011. PMID 21780850.</li>
     <li>Epley, B. Poundage chart. Boyd Epley Workout, 1985.</li>
@@ -556,9 +557,11 @@ h3{font-size:22px}
     <li>Greig, L. et al. Autoregulation in resistance training: addressing the inconsistencies. Sports Med, 2020. PMID 32813181.</li>
     <li>Hooper, S. L. et al. Markers for monitoring overtraining and recovery. Med Sci Sports Exerc, 1995. PMID 7898325.</li>
     <li>Jackson, A. S. et al. Prediction of functional aerobic capacity without exercise testing. Med Sci Sports Exerc, 1990.</li>
+    <li>Kikuchi, N.; Nakazato, K. Low-load bench press and push-up induce similar muscle hypertrophy and strength gain. J Exerc Sci Fit, 2017. PMID 29541130.</li>
     <li>Karvonen, M. J.; Kentala, E.; Mustala, O. The effects of training on heart rate. Ann Med Exp Biol Fenn, 1957.</li>
     <li>Kline, G. M. et al. Estimation of VO2max from a one-mile track walk. Med Sci Sports Exerc, 1987.</li>
     <li>Knowles, O. E. et al. Inadequate sleep and muscle strength: implications for resistance training. J Sci Med Sport, 2018.</li>
+    <li>Kotarsky, C. J. et al. Effect of progressive calisthenic push-up training on muscle strength and thickness. J Strength Cond Res, 2018. PMID 29466268.</li>
     <li>Kraemer, W. J. et al. Physiological changes with periodized resistance training in women tennis players. Med Sci Sports Exerc, 2003.</li>
     <li>McArdle, W. D. et al. Reliability and interrelationships between maximal oxygen intake, physical work capacity and step-test scores in college women (Queen's College Step Test). Med Sci Sports, 1972.</li>
     <li>McLean, B. D. et al. Neuromuscular, endocrine, and perceptual fatigue responses during different length between-match microcycles. Int J Sports Physiol Perform, 2010.</li>
@@ -572,6 +575,8 @@ h3{font-size:22px}
     <li>Scott, B. R. et al. Training monitoring for resistance exercise: theory and applications. Sports Med, 2016. PMID 26780346.</li>
     <li>Teixeira, D. S. et al. Individualized pleasure-oriented exercise sessions, exercise frequency, and affective outcomes: a pragmatic randomized controlled trial. Int J Behav Nutr Phys Act, 2024. PMID 39103923.</li>
     <li>Van Cutsem, J. et al. The effects of mental fatigue on physical performance: a systematic review. Sports Med, 2017.</li>
+    <li>Winter, D. A. Biomechanics and Motor Control of Human Movement. 4. ed., 2009.</li>
+    <li>Wurm, B.; Ebben, W. P. et al. Kinetic analysis of several variations of push-ups. ISBS Conference Proceedings, 2011.</li>
   </ul></details>
   <button class="btn sec" id="restaurar">Apagar todos os dados</button>
   <button class="btn sec" id="sair" hidden>Sair da conta</button>
@@ -642,10 +647,12 @@ var Motor = (() => {
     calcularVO2max: () => calcularVO2max,
     cargaInternaDiaria: () => cargaInternaDiaria,
     cargaParaFaixa: () => cargaParaFaixa,
+    cargaSerie: () => cargaSerie,
     classificarMonotonia: () => classificarMonotonia,
     classificarPollock: () => classificarPollock,
     classificarStrain: () => classificarStrain,
     comoFazer: () => comoFazer,
+    completarCargaCorporal: () => completarCargaCorporal,
     composicaoHomens: () => composicaoHomens,
     composicaoMulheres: () => composicaoMulheres,
     converterIntensidade: () => converterIntensidade,
@@ -1051,7 +1058,30 @@ var Motor = (() => {
   }
 
   // src/biblioteca.ts
-  var E = (id, nome, padrao, grupo, secundarios, tipo, equipamento, variacoes) => ({ id, nome, padrao, grupo, secundarios, tipo, equipamento, inferior: padrao === "C", variacoes });
+  var E = (id, nome, padrao, grupo, secundarios, tipo, equipamento, variacoes) => ({ id, nome, padrao, grupo, secundarios, tipo, equipamento, inferior: padrao === "C", variacoes, estilo: "academia", fatorCorporal: FATOR_CORPORAL[id] ?? 0, medida: id === "prancha" ? "tempo" : "reps" });
+  var C = (estilo, id, nome, padrao, grupo, secundarios, tipo, equipamento, variacoes, fatorCorporal = 0, medida = "reps") => ({ id, nome, padrao, grupo, secundarios, tipo, equipamento, inferior: padrao === "C", variacoes, estilo, fatorCorporal, medida });
+  var FATOR_CORPORAL = {
+    barra_fixa: 0.95,
+    paralelas: 0.95,
+    mergulho_banco: 0.5,
+    flexao: 0.64,
+    hiperextensao: 0.5,
+    good_morning: 0.5,
+    levantamento_terra: 0.5,
+    stiff: 0.5,
+    terra_romeno: 0.5,
+    stiff_halteres: 0.5,
+    agachamento: 0.88,
+    agachamento_goblet: 0.88,
+    agachamento_smith: 0.88,
+    afundo: 0.88,
+    agachamento_bulgaro: 0.88,
+    passada: 0.88,
+    sissy: 0.88,
+    elevacao_pelvica: 0.45,
+    ponte_gluteo: 0.45,
+    panturrilha_pe: 0.97
+  };
   var EXERCICIOS = [
     // ---------------- A — PULL ----------------
     E("remada_curvada", "Remada curvada", "A", "Dorsais", ["B\xEDceps", "Lombar"], "multi", "barra", ["remada_cavalinho", "remada_baixa", "remada_unilateral", "remada_maquina"]),
@@ -1134,6 +1164,41 @@ var Motor = (() => {
     E("abdominal_polia", "Abdominal na polia", "C", "Abd\xF4men", [], "mono", "polia", ["prancha", "elevacao_pernas"]),
     E("elevacao_pernas", "Eleva\xE7\xE3o de pernas", "C", "Abd\xF4men", [], "mono", "peso corporal", ["prancha", "abdominal_polia"])
   ];
+  EXERCICIOS.push(
+    C("calistenia", "barra_supinada", "Barra fixa supinada", "A", "Dorsais", ["B\xEDceps"], "multi", "peso corporal", ["barra_fixa", "barra_negativa"], 0.95),
+    C("calistenia", "barra_negativa", "Barra fixa negativa", "A", "Dorsais", ["B\xEDceps"], "multi", "peso corporal", ["barra_fixa", "remada_invertida"], 0.95),
+    C("calistenia", "remada_invertida", "Remada invertida (australiana)", "A", "Dorsais", ["B\xEDceps", "Deltoides"], "multi", "peso corporal", ["barra_negativa", "remada_baixa"], 0.55),
+    C("calistenia", "muscle_up", "Muscle-up", "A", "Dorsais", ["Tr\xEDceps", "Peitoral"], "multi", "peso corporal", ["barra_fixa", "barra_negativa"], 0.95),
+    C("calistenia", "superman", "Superman", "A", "Lombar", ["Gl\xFAteos"], "mono", "peso corporal", ["hiperextensao"]),
+    C("calistenia", "flexao_joelhos", "Flex\xE3o com joelhos apoiados", "B", "Peitoral", ["Tr\xEDceps", "Deltoides"], "multi", "peso corporal", ["flexao_inclinada", "flexao"], 0.49),
+    C("calistenia", "flexao_inclinada", "Flex\xE3o inclinada (m\xE3os elevadas)", "B", "Peitoral", ["Tr\xEDceps", "Deltoides"], "multi", "peso corporal", ["flexao_joelhos", "flexao"], 0.5),
+    C("calistenia", "flexao_declinada", "Flex\xE3o declinada (p\xE9s elevados)", "B", "Peitoral", ["Deltoides", "Tr\xEDceps"], "multi", "peso corporal", ["flexao", "flexao_pike"], 0.72),
+    C("calistenia", "flexao_diamante", "Flex\xE3o diamante", "B", "Tr\xEDceps", ["Peitoral"], "multi", "peso corporal", ["flexao", "mergulho_banco"], 0.64),
+    C("calistenia", "flexao_pike", "Flex\xE3o pike", "B", "Deltoides", ["Tr\xEDceps", "Trap\xE9zio"], "multi", "peso corporal", ["flexao_declinada", "parada_flexao"], 0.7),
+    C("calistenia", "parada_flexao", "Flex\xE3o em parada de m\xE3o", "B", "Deltoides", ["Tr\xEDceps", "Trap\xE9zio"], "multi", "peso corporal", ["flexao_pike", "desenvolvimento"], 0.95),
+    C("calistenia", "agachamento_corpo", "Agachamento livre (peso do corpo)", "C", "Quadr\xEDceps", ["Gl\xFAteos"], "multi", "peso corporal", ["agachamento_pistola", "afundo_caminhando"], 0.88),
+    C("calistenia", "afundo_caminhando", "Afundo caminhando", "C", "Quadr\xEDceps", ["Gl\xFAteos", "Posteriores de coxa"], "multi", "peso corporal", ["afundo", "agachamento_bulgaro"], 0.88),
+    C("calistenia", "agachamento_pistola", "Agachamento pistola (unilateral)", "C", "Quadr\xEDceps", ["Gl\xFAteos"], "multi", "peso corporal", ["agachamento_bulgaro", "agachamento_corpo"], 0.88),
+    C("calistenia", "nordico", "Flex\xE3o n\xF3rdica", "C", "Posteriores de coxa", ["Gl\xFAteos"], "mono", "peso corporal", ["mesa_flexora", "cadeira_flexora"], 0.88),
+    C("calistenia", "ponte_unilateral", "Ponte de gl\xFAteo unilateral", "C", "Gl\xFAteos", ["Posteriores de coxa"], "mono", "peso corporal", ["ponte_gluteo", "elevacao_pelvica"], 0.45),
+    C("calistenia", "panturrilha_unilateral", "Panturrilha unilateral em p\xE9", "C", "Panturrilhas", [], "mono", "peso corporal", ["panturrilha_pe"], 0.97),
+    C("calistenia", "agachamento_parede", "Agachamento isom\xE9trico na parede", "C", "Quadr\xEDceps", ["Gl\xFAteos"], "mono", "peso corporal", ["cadeira_extensora", "agachamento_corpo"], 0, "tempo"),
+    C("calistenia", "elevacao_pernas_barra", "Eleva\xE7\xE3o de pernas na barra", "C", "Abd\xF4men", ["Antebra\xE7o"], "mono", "peso corporal", ["elevacao_pernas", "abdominal_canivete"]),
+    C("calistenia", "abdominal_canivete", "Abdominal canivete (V-up)", "C", "Abd\xF4men", [], "mono", "peso corporal", ["elevacao_pernas", "hollow"]),
+    C("calistenia", "hollow", "Canoa (hollow hold)", "C", "Abd\xF4men", [], "mono", "peso corporal", ["prancha", "abdominal_canivete"], 0, "tempo"),
+    C("calistenia", "prancha_lateral", "Prancha lateral", "C", "Abd\xF4men", ["Gl\xFAteos"], "mono", "peso corporal", ["prancha", "hollow"], 0, "tempo"),
+    C("calistenia", "l_sit", "L-sit", "C", "Abd\xF4men", ["Tr\xEDceps", "Quadr\xEDceps"], "mono", "peso corporal", ["hollow", "elevacao_pernas_barra"], 0, "tempo")
+  );
+  EXERCICIOS.push(
+    C("funcional", "kettlebell_swing", "Kettlebell swing", "C", "Gl\xFAteos", ["Posteriores de coxa", "Lombar"], "multi", "anilha/kettlebell", ["elevacao_pelvica", "stiff"]),
+    C("funcional", "thruster", "Thruster (agachamento + desenvolvimento)", "C", "Quadr\xEDceps", ["Deltoides", "Gl\xFAteos"], "multi", "halteres", ["agachamento_goblet", "agachamento_salto"]),
+    C("funcional", "burpee", "Burpee", "C", "Quadr\xEDceps", ["Peitoral", "Deltoides", "Abd\xF4men"], "multi", "peso corporal", ["agachamento_salto", "escalador"]),
+    C("funcional", "agachamento_salto", "Agachamento com salto", "C", "Quadr\xEDceps", ["Gl\xFAteos", "Panturrilhas"], "multi", "peso corporal", ["salto_caixa", "agachamento_corpo"]),
+    C("funcional", "salto_caixa", "Salto na caixa", "C", "Quadr\xEDceps", ["Gl\xFAteos", "Panturrilhas"], "multi", "peso corporal", ["agachamento_salto"]),
+    C("funcional", "escalador", "Escalador (mountain climber)", "C", "Abd\xF4men", ["Deltoides", "Quadr\xEDceps"], "multi", "peso corporal", ["burpee", "prancha"], 0, "tempo"),
+    C("funcional", "turkish_getup", "Levantamento turco (turkish get-up)", "B", "Deltoides", ["Abd\xF4men", "Gl\xFAteos"], "multi", "anilha/kettlebell", ["desenvolvimento", "desenvolvimento_arnold"]),
+    C("funcional", "farmer_walk", "Caminhada do fazendeiro", "A", "Antebra\xE7o", ["Trap\xE9zio", "Abd\xF4men"], "multi", "halteres", ["encolhimento"], 0, "tempo")
+  );
   var EX = Object.fromEntries(EXERCICIOS.map((e) => [e.id, e]));
   var TEMPLATES = {
     // Ordem de prioridade: o app usa os N primeiros, conforme 'exercícios por treino' do instrutor.
@@ -1190,7 +1255,7 @@ var Motor = (() => {
   };
   function exerciciosParaGrupos(grupos, n, preferidos = []) {
     const out = preferidos.filter((id) => EX[id] && grupos.includes(EX[id].grupo)).slice(0, n);
-    const porGrupo = grupos.map((g) => EXERCICIOS.filter((e) => e.grupo === g && !out.includes(e.id)).sort((a, b) => a.tipo === b.tipo ? rank(a.id) - rank(b.id) : a.tipo === "multi" ? -1 : 1).map((e) => e.id));
+    const porGrupo = grupos.map((g) => EXERCICIOS.filter((e) => e.grupo === g && e.estilo === "academia" && !out.includes(e.id)).sort((a, b) => a.tipo === b.tipo ? rank(a.id) - rank(b.id) : a.tipo === "multi" ? -1 : 1).map((e) => e.id));
     let k = 0;
     while (out.length < n && porGrupo.some((l) => l.length)) {
       const l = porGrupo[k % porGrupo.length];
@@ -1341,11 +1406,18 @@ var Motor = (() => {
     if (reps <= 10) return { rm1: arred(cargaKg / (1.0278 - 0.0278 * reps), 1), metodo: "Brzycki", confiavel: true };
     return { rm1: arred(cargaKg * (1 + reps / 30), 1), metodo: "Epley", confiavel: reps <= 20 };
   }
+  var cargaSerie = (s) => (s.kg || 0) + (s.kg_corpo || 0);
+  function completarCargaCorporal(id, series, massaKg) {
+    const e = EX[id];
+    if (!e || !(massaKg && massaKg > 0) || !(e.fatorCorporal > 0) || e.medida === "tempo") return series;
+    const corpo = Math.round(massaKg * e.fatorCorporal * 2) / 2;
+    return series.map((s) => e.equipamento === "peso corporal" || s.kg === 0 ? { ...s, kg_corpo: corpo } : s);
+  }
   function rm1DaSessao(series) {
     const est = [];
     for (const s of series) {
-      if (s.ok === false || !s.kg || !s.reps) continue;
-      const e = estimar1RM(s.kg, s.reps);
+      if (s.ok === false || !cargaSerie(s) || !s.reps) continue;
+      const e = estimar1RM(cargaSerie(s), s.reps);
       if (e && e.confiavel) est.push(e.rm1);
     }
     return est.length ? arred(est.reduce((a, b) => a + b, 0) / est.length, 1) : null;
@@ -1433,8 +1505,8 @@ var Motor = (() => {
   function melhor1RM(series = []) {
     let m = 0;
     for (const x of series) {
-      if (!x.reps || !x.kg || x.reps > MAX_REPS_RECORDE) continue;
-      const e = estimar1RM(x.kg, x.reps);
+      if (!x.reps || !cargaSerie(x) || x.reps > MAX_REPS_RECORDE) continue;
+      const e = estimar1RM(cargaSerie(x), x.reps);
       if (e && e.rm1 > m) m = e.rm1;
     }
     return m;
@@ -1578,7 +1650,8 @@ var Motor = (() => {
       const exercicios = ids.filter((id) => EX[id]).map((id, k) => {
         const e = EX[id];
         const base = rm1?.[id];
-        const carga = base ? cargaParaFaixa(base, intensidade, id, mod.ajuste_carga_pct ?? 0) : null;
+        const semCarga = e.equipamento === "peso corporal" || e.medida === "tempo";
+        const carga = base && !semCarga ? cargaParaFaixa(base, intensidade, id, mod.ajuste_carga_pct ?? 0) : null;
         return {
           ordem: k + 1,
           id,
@@ -1587,9 +1660,10 @@ var Motor = (() => {
           tipo: e.tipo,
           equipamento: e.equipamento,
           series,
-          reps: fx.reps,
+          reps: e.medida === "tempo" ? [20, 45] : fx.reps,
           descanso_seg: fx.descanso_seg,
           pct1rm: fx.pct1rm,
+          medida: e.medida,
           carga_sugerida_kg: carga,
           aquecimento: seriesAquecimento(k === 0 ? cfg.aquecimento_ex1 : k === 1 ? cfg.aquecimento_ex2 : 0, carga),
           variacoes: e.variacoes.filter((v) => EX[v]).map((v) => ({ id: v, nome: EX[v].nome }))
@@ -1914,7 +1988,9 @@ var Motor = (() => {
   }
   function volumeLoad(exercicios) {
     let t = 0;
-    for (const e of exercicios) for (const s of e.series) if (s.ok !== false && s.reps && s.kg) t += s.reps * s.kg;
+    for (const e of exercicios) if (EX[e.id]?.medida !== "tempo") {
+      for (const s of e.series) if (s.ok !== false && s.reps && cargaSerie(s)) t += s.reps * cargaSerie(s);
+    }
     return arred(t, 0);
   }
   function desempenhoSessao(exercicios, referencia) {
@@ -1924,8 +2000,8 @@ var Motor = (() => {
       if (!ref) continue;
       const est = [];
       for (const s of e.series) {
-        if (s.ok === false || !s.kg || !s.reps) continue;
-        const r = estimar1RM(s.kg, s.reps);
+        if (s.ok === false || !cargaSerie(s) || !s.reps || EX[e.id]?.medida === "tempo") continue;
+        const r = estimar1RM(cargaSerie(s), s.reps);
         if (r && r.confiavel) est.push(r.rm1);
       }
       if (est.length) por[e.id] = arred(est.reduce((a, b) => a + b, 0) / est.length / ref, 3);
@@ -1962,95 +2038,128 @@ var Motor = (() => {
   }
 
   // src/execucao.ts
-  var C = (a, b, c, cuidado) => ({ passos: [a, b, c], cuidado });
+  var C2 = (a, b, c, cuidado) => ({ passos: [a, b, c], cuidado });
   var COMO_FAZER = {
     // ---------- costas ----------
-    remada_curvada: C("P\xE9s na largura do quadril, joelhos levemente dobrados, tronco inclinado \xE0 frente com a coluna reta.", "Puxe a barra em dire\xE7\xE3o ao umbigo, levando os cotovelos para tr\xE1s.", "Des\xE7a a barra devagar at\xE9 esticar os bra\xE7os.", "N\xE3o arredonde as costas nem d\xEA tranco com o tronco."),
-    remada_cavalinho: C("P\xE9s firmes na plataforma, joelhos levemente dobrados, peito apoiado ou tronco inclinado e reto.", "Puxe as pegadas at\xE9 perto do abd\xF4men, apertando as esc\xE1pulas.", "Volte devagar at\xE9 esticar os bra\xE7os.", "Mantenha a lombar reta o tempo todo."),
-    remada_baixa: C("Sente com os p\xE9s apoiados e os joelhos levemente dobrados, tronco ereto.", "Puxe o tri\xE2ngulo at\xE9 o abd\xF4men, cotovelos junto ao corpo.", "Estique os bra\xE7os devagar sem levar o tronco \xE0 frente.", "N\xE3o balance o tronco para puxar."),
-    remada_unilateral: C("Apoie um joelho e a m\xE3o do mesmo lado no banco; costas retas.", "Puxe o halter em dire\xE7\xE3o ao quadril, cotovelo junto ao corpo.", "Des\xE7a devagar at\xE9 esticar o bra\xE7o.", "N\xE3o gire o tronco para subir o peso."),
-    remada_maquina: C("Ajuste o banco para a pegada ficar na altura do peito; peito no apoio.", "Puxe as al\xE7as levando os cotovelos para tr\xE1s.", "Volte devagar at\xE9 esticar os bra\xE7os.", "N\xE3o tire o peito do apoio."),
-    puxada_frente: C("Sente com as coxas presas no apoio; pegada um pouco mais larga que os ombros.", "Puxe a barra at\xE9 a parte alta do peito, peito aberto.", "Suba a barra devagar at\xE9 esticar os bra\xE7os.", "N\xE3o puxe atr\xE1s da nuca nem jogue o tronco para tr\xE1s."),
-    barra_fixa: C("Segure a barra com as m\xE3os um pouco mais abertas que os ombros, bra\xE7os esticados.", "Suba puxando os cotovelos para baixo at\xE9 o queixo passar da barra.", "Des\xE7a controlando at\xE9 esticar os bra\xE7os.", "Evite balan\xE7ar o corpo; use el\xE1stico ou m\xE1quina se precisar."),
-    puxada_neutra: C("Sente com as coxas presas; segure o tri\xE2ngulo com as palmas viradas uma para a outra.", "Puxe at\xE9 a parte alta do peito, cotovelos junto ao corpo.", "Suba devagar at\xE9 esticar os bra\xE7os.", "Mantenha o tronco quase parado."),
-    puxada_unilateral: C("Sente de lado para a polia, segurando a al\xE7a com uma m\xE3o.", "Puxe o cotovelo para baixo e para tr\xE1s, junto ao corpo.", "Volte devagar at\xE9 esticar o bra\xE7o.", "N\xE3o gire o tronco para ajudar."),
-    pulldown: C("Em p\xE9 de frente para a polia alta, bra\xE7os esticados segurando a barra.", "Leve a barra at\xE9 as coxas com os bra\xE7os quase retos, usando as costas.", "Volte devagar at\xE9 a altura da cabe\xE7a.", "N\xE3o dobre os cotovelos: o movimento \xE9 dos ombros."),
-    pullover: C("Deite com as costas no banco segurando um halter com as duas m\xE3os acima do peito.", "Leve o halter para tr\xE1s da cabe\xE7a com os cotovelos levemente dobrados.", "Volte at\xE9 acima do peito.", "Des\xE7a s\xF3 at\xE9 onde o ombro ficar confort\xE1vel."),
-    levantamento_terra: C("P\xE9s na largura do quadril, barra encostada na canela, coluna reta.", "Empurre o ch\xE3o com os p\xE9s e estenda quadril e joelhos juntos, barra perto do corpo.", "Des\xE7a a barra pelo mesmo caminho, quadril para tr\xE1s.", "Nunca arredonde a lombar; comece leve."),
-    hiperextensao: C("Apoie o quadril no banco, p\xE9s presos, bra\xE7os cruzados no peito.", "Des\xE7a o tronco dobrando no quadril.", "Suba at\xE9 o corpo ficar em linha reta.", "N\xE3o passe da linha reta jogando a cabe\xE7a para tr\xE1s."),
-    good_morning: C("Barra apoiada nos ombros, p\xE9s na largura do quadril, joelhos levemente dobrados.", "Leve o quadril para tr\xE1s inclinando o tronco com a coluna reta.", "Volte empurrando o quadril para frente.", "Use carga leve e mantenha a coluna neutra."),
-    crucifixo_inverso: C("Tronco inclinado \xE0 frente, coluna reta, um halter em cada m\xE3o.", "Abra os bra\xE7os para os lados at\xE9 a altura dos ombros, cotovelos levemente dobrados.", "Des\xE7a devagar.", "N\xE3o use impulso do tronco."),
-    face_pull: C("Polia na altura do rosto com corda; segure com as palmas para baixo.", "Puxe a corda em dire\xE7\xE3o ao rosto, abrindo os cotovelos para os lados.", "Volte devagar at\xE9 esticar os bra\xE7os.", "Mantenha os ombros longe das orelhas."),
-    crucifixo_inverso_maquina: C("Sente de frente para o apoio, peito encostado, bra\xE7os \xE0 frente.", "Abra os bra\xE7os para tr\xE1s at\xE9 alinhar com o corpo.", "Volte devagar.", "N\xE3o tire o peito do apoio."),
-    encolhimento: C("Em p\xE9, um halter em cada m\xE3o ao lado do corpo.", "Suba os ombros em dire\xE7\xE3o \xE0s orelhas.", "Des\xE7a devagar.", "N\xE3o gire os ombros; o movimento \xE9 s\xF3 para cima e para baixo."),
-    encolhimento_barra: C("Em p\xE9, segure a barra \xE0 frente das coxas, bra\xE7os esticados.", "Suba os ombros em dire\xE7\xE3o \xE0s orelhas.", "Des\xE7a devagar.", "N\xE3o dobre os cotovelos para ajudar."),
+    remada_curvada: C2("P\xE9s na largura do quadril, joelhos levemente dobrados, tronco inclinado \xE0 frente com a coluna reta.", "Puxe a barra em dire\xE7\xE3o ao umbigo, levando os cotovelos para tr\xE1s.", "Des\xE7a a barra devagar at\xE9 esticar os bra\xE7os.", "N\xE3o arredonde as costas nem d\xEA tranco com o tronco."),
+    remada_cavalinho: C2("P\xE9s firmes na plataforma, joelhos levemente dobrados, peito apoiado ou tronco inclinado e reto.", "Puxe as pegadas at\xE9 perto do abd\xF4men, apertando as esc\xE1pulas.", "Volte devagar at\xE9 esticar os bra\xE7os.", "Mantenha a lombar reta o tempo todo."),
+    remada_baixa: C2("Sente com os p\xE9s apoiados e os joelhos levemente dobrados, tronco ereto.", "Puxe o tri\xE2ngulo at\xE9 o abd\xF4men, cotovelos junto ao corpo.", "Estique os bra\xE7os devagar sem levar o tronco \xE0 frente.", "N\xE3o balance o tronco para puxar."),
+    remada_unilateral: C2("Apoie um joelho e a m\xE3o do mesmo lado no banco; costas retas.", "Puxe o halter em dire\xE7\xE3o ao quadril, cotovelo junto ao corpo.", "Des\xE7a devagar at\xE9 esticar o bra\xE7o.", "N\xE3o gire o tronco para subir o peso."),
+    remada_maquina: C2("Ajuste o banco para a pegada ficar na altura do peito; peito no apoio.", "Puxe as al\xE7as levando os cotovelos para tr\xE1s.", "Volte devagar at\xE9 esticar os bra\xE7os.", "N\xE3o tire o peito do apoio."),
+    puxada_frente: C2("Sente com as coxas presas no apoio; pegada um pouco mais larga que os ombros.", "Puxe a barra at\xE9 a parte alta do peito, peito aberto.", "Suba a barra devagar at\xE9 esticar os bra\xE7os.", "N\xE3o puxe atr\xE1s da nuca nem jogue o tronco para tr\xE1s."),
+    barra_fixa: C2("Segure a barra com as m\xE3os um pouco mais abertas que os ombros, bra\xE7os esticados.", "Suba puxando os cotovelos para baixo at\xE9 o queixo passar da barra.", "Des\xE7a controlando at\xE9 esticar os bra\xE7os.", "Evite balan\xE7ar o corpo; use el\xE1stico ou m\xE1quina se precisar."),
+    puxada_neutra: C2("Sente com as coxas presas; segure o tri\xE2ngulo com as palmas viradas uma para a outra.", "Puxe at\xE9 a parte alta do peito, cotovelos junto ao corpo.", "Suba devagar at\xE9 esticar os bra\xE7os.", "Mantenha o tronco quase parado."),
+    puxada_unilateral: C2("Sente de lado para a polia, segurando a al\xE7a com uma m\xE3o.", "Puxe o cotovelo para baixo e para tr\xE1s, junto ao corpo.", "Volte devagar at\xE9 esticar o bra\xE7o.", "N\xE3o gire o tronco para ajudar."),
+    pulldown: C2("Em p\xE9 de frente para a polia alta, bra\xE7os esticados segurando a barra.", "Leve a barra at\xE9 as coxas com os bra\xE7os quase retos, usando as costas.", "Volte devagar at\xE9 a altura da cabe\xE7a.", "N\xE3o dobre os cotovelos: o movimento \xE9 dos ombros."),
+    pullover: C2("Deite com as costas no banco segurando um halter com as duas m\xE3os acima do peito.", "Leve o halter para tr\xE1s da cabe\xE7a com os cotovelos levemente dobrados.", "Volte at\xE9 acima do peito.", "Des\xE7a s\xF3 at\xE9 onde o ombro ficar confort\xE1vel."),
+    levantamento_terra: C2("P\xE9s na largura do quadril, barra encostada na canela, coluna reta.", "Empurre o ch\xE3o com os p\xE9s e estenda quadril e joelhos juntos, barra perto do corpo.", "Des\xE7a a barra pelo mesmo caminho, quadril para tr\xE1s.", "Nunca arredonde a lombar; comece leve."),
+    hiperextensao: C2("Apoie o quadril no banco, p\xE9s presos, bra\xE7os cruzados no peito.", "Des\xE7a o tronco dobrando no quadril.", "Suba at\xE9 o corpo ficar em linha reta.", "N\xE3o passe da linha reta jogando a cabe\xE7a para tr\xE1s."),
+    good_morning: C2("Barra apoiada nos ombros, p\xE9s na largura do quadril, joelhos levemente dobrados.", "Leve o quadril para tr\xE1s inclinando o tronco com a coluna reta.", "Volte empurrando o quadril para frente.", "Use carga leve e mantenha a coluna neutra."),
+    crucifixo_inverso: C2("Tronco inclinado \xE0 frente, coluna reta, um halter em cada m\xE3o.", "Abra os bra\xE7os para os lados at\xE9 a altura dos ombros, cotovelos levemente dobrados.", "Des\xE7a devagar.", "N\xE3o use impulso do tronco."),
+    face_pull: C2("Polia na altura do rosto com corda; segure com as palmas para baixo.", "Puxe a corda em dire\xE7\xE3o ao rosto, abrindo os cotovelos para os lados.", "Volte devagar at\xE9 esticar os bra\xE7os.", "Mantenha os ombros longe das orelhas."),
+    crucifixo_inverso_maquina: C2("Sente de frente para o apoio, peito encostado, bra\xE7os \xE0 frente.", "Abra os bra\xE7os para tr\xE1s at\xE9 alinhar com o corpo.", "Volte devagar.", "N\xE3o tire o peito do apoio."),
+    encolhimento: C2("Em p\xE9, um halter em cada m\xE3o ao lado do corpo.", "Suba os ombros em dire\xE7\xE3o \xE0s orelhas.", "Des\xE7a devagar.", "N\xE3o gire os ombros; o movimento \xE9 s\xF3 para cima e para baixo."),
+    encolhimento_barra: C2("Em p\xE9, segure a barra \xE0 frente das coxas, bra\xE7os esticados.", "Suba os ombros em dire\xE7\xE3o \xE0s orelhas.", "Des\xE7a devagar.", "N\xE3o dobre os cotovelos para ajudar."),
     // ---------- bíceps ----------
-    rosca_direta: C("Em p\xE9, barra na frente das coxas, palmas para cima, cotovelos junto ao corpo.", "Dobre os cotovelos levando a barra at\xE9 a altura do peito.", "Des\xE7a devagar at\xE9 esticar os bra\xE7os.", "N\xE3o balance o tronco nem afaste os cotovelos."),
-    rosca_alternada: C("Em p\xE9 ou sentado, um halter em cada m\xE3o ao lado do corpo.", "Suba um halter de cada vez, girando a palma para cima.", "Des\xE7a devagar e troque de bra\xE7o.", "Cotovelo parado ao lado do corpo."),
-    rosca_martelo: C("Em p\xE9, halteres ao lado do corpo com as palmas viradas para dentro.", "Dobre os cotovelos mantendo as palmas para dentro.", "Des\xE7a devagar.", "N\xE3o use impulso."),
-    rosca_scott: C("Sente no banco Scott com a parte de tr\xE1s dos bra\xE7os apoiada.", "Suba a barra dobrando os cotovelos.", "Des\xE7a devagar at\xE9 quase esticar os bra\xE7os.", "N\xE3o estique o cotovelo de uma vez no final."),
-    rosca_concentrada: C("Sentado, apoie o cotovelo na parte interna da coxa.", "Suba o halter em dire\xE7\xE3o ao ombro.", "Des\xE7a devagar at\xE9 esticar o bra\xE7o.", "O bra\xE7o de cima fica parado; s\xF3 o antebra\xE7o se move."),
-    rosca_polia: C("Em p\xE9 de frente para a polia baixa, barra com as palmas para cima.", "Dobre os cotovelos levando a barra at\xE9 o peito.", "Des\xE7a devagar.", "Cotovelos junto ao corpo o tempo todo."),
+    rosca_direta: C2("Em p\xE9, barra na frente das coxas, palmas para cima, cotovelos junto ao corpo.", "Dobre os cotovelos levando a barra at\xE9 a altura do peito.", "Des\xE7a devagar at\xE9 esticar os bra\xE7os.", "N\xE3o balance o tronco nem afaste os cotovelos."),
+    rosca_alternada: C2("Em p\xE9 ou sentado, um halter em cada m\xE3o ao lado do corpo.", "Suba um halter de cada vez, girando a palma para cima.", "Des\xE7a devagar e troque de bra\xE7o.", "Cotovelo parado ao lado do corpo."),
+    rosca_martelo: C2("Em p\xE9, halteres ao lado do corpo com as palmas viradas para dentro.", "Dobre os cotovelos mantendo as palmas para dentro.", "Des\xE7a devagar.", "N\xE3o use impulso."),
+    rosca_scott: C2("Sente no banco Scott com a parte de tr\xE1s dos bra\xE7os apoiada.", "Suba a barra dobrando os cotovelos.", "Des\xE7a devagar at\xE9 quase esticar os bra\xE7os.", "N\xE3o estique o cotovelo de uma vez no final."),
+    rosca_concentrada: C2("Sentado, apoie o cotovelo na parte interna da coxa.", "Suba o halter em dire\xE7\xE3o ao ombro.", "Des\xE7a devagar at\xE9 esticar o bra\xE7o.", "O bra\xE7o de cima fica parado; s\xF3 o antebra\xE7o se move."),
+    rosca_polia: C2("Em p\xE9 de frente para a polia baixa, barra com as palmas para cima.", "Dobre os cotovelos levando a barra at\xE9 o peito.", "Des\xE7a devagar.", "Cotovelos junto ao corpo o tempo todo."),
     // ---------- peito ----------
-    supino_reto: C("Deite no banco com os p\xE9s no ch\xE3o; barra sobre o peito, m\xE3os um pouco mais abertas que os ombros.", "Des\xE7a a barra at\xE9 encostar de leve no meio do peito.", "Empurre para cima at\xE9 esticar os bra\xE7os.", "Use algu\xE9m para ajudar quando a carga estiver pesada."),
-    supino_halteres: C("Deite no banco com um halter em cada m\xE3o na altura do peito.", "Empurre os halteres para cima at\xE9 esticar os bra\xE7os.", "Des\xE7a devagar at\xE9 os cotovelos ficarem um pouco abaixo do banco.", "N\xE3o deixe os halteres baterem um no outro."),
-    supino_maquina: C("Ajuste o banco para as pegadas ficarem na altura do meio do peito.", "Empurre as al\xE7as at\xE9 esticar os bra\xE7os.", "Volte devagar sem encostar o peso.", "Mantenha as costas apoiadas."),
-    flexao: C("M\xE3os no ch\xE3o um pouco mais abertas que os ombros, corpo reto da cabe\xE7a aos p\xE9s.", "Des\xE7a o peito at\xE9 perto do ch\xE3o, cotovelos a uns 45\xB0 do corpo.", "Empurre o ch\xE3o at\xE9 esticar os bra\xE7os.", "N\xE3o deixe o quadril cair; apoie os joelhos se precisar."),
-    supino_inclinado: C("Banco inclinado, barra sobre a parte alta do peito.", "Des\xE7a a barra at\xE9 perto da parte alta do peito.", "Empurre para cima at\xE9 esticar os bra\xE7os.", "N\xE3o tire o quadril do banco."),
-    supino_inclinado_halteres: C("Banco inclinado, um halter em cada m\xE3o na altura do peito.", "Empurre os halteres para cima.", "Des\xE7a devagar at\xE9 a altura do peito.", "Controle a descida; n\xE3o deixe os cotovelos ca\xEDrem demais."),
-    supino_inclinado_maquina: C("Ajuste o banco para as pegadas ficarem na altura da parte alta do peito.", "Empurre at\xE9 esticar os bra\xE7os.", "Volte devagar.", "Costas apoiadas o tempo todo."),
-    crucifixo: C("Deite no banco com os halteres acima do peito, palmas uma para a outra.", "Abra os bra\xE7os para os lados com os cotovelos levemente dobrados.", "Feche como se abra\xE7asse uma \xE1rvore.", "Des\xE7a s\xF3 at\xE9 sentir alongar, sem for\xE7ar o ombro."),
-    crossover: C("Em p\xE9 entre as polias altas, um passo \xE0 frente, tronco levemente inclinado.", "Junte as m\xE3os \xE0 frente do corpo num arco, cotovelos levemente dobrados.", "Volte devagar abrindo os bra\xE7os.", "N\xE3o dobre e estique os cotovelos durante o movimento."),
-    peck_deck: C("Sente com as costas apoiadas e os bra\xE7os nas almofadas ou pegadas.", "Feche os bra\xE7os \xE0 frente do peito.", "Abra devagar at\xE9 sentir alongar.", "N\xE3o deixe os bra\xE7os passarem muito para tr\xE1s do corpo."),
+    supino_reto: C2("Deite no banco com os p\xE9s no ch\xE3o; barra sobre o peito, m\xE3os um pouco mais abertas que os ombros.", "Des\xE7a a barra at\xE9 encostar de leve no meio do peito.", "Empurre para cima at\xE9 esticar os bra\xE7os.", "Use algu\xE9m para ajudar quando a carga estiver pesada."),
+    supino_halteres: C2("Deite no banco com um halter em cada m\xE3o na altura do peito.", "Empurre os halteres para cima at\xE9 esticar os bra\xE7os.", "Des\xE7a devagar at\xE9 os cotovelos ficarem um pouco abaixo do banco.", "N\xE3o deixe os halteres baterem um no outro."),
+    supino_maquina: C2("Ajuste o banco para as pegadas ficarem na altura do meio do peito.", "Empurre as al\xE7as at\xE9 esticar os bra\xE7os.", "Volte devagar sem encostar o peso.", "Mantenha as costas apoiadas."),
+    flexao: C2("M\xE3os no ch\xE3o um pouco mais abertas que os ombros, corpo reto da cabe\xE7a aos p\xE9s.", "Des\xE7a o peito at\xE9 perto do ch\xE3o, cotovelos a uns 45\xB0 do corpo.", "Empurre o ch\xE3o at\xE9 esticar os bra\xE7os.", "N\xE3o deixe o quadril cair; apoie os joelhos se precisar."),
+    supino_inclinado: C2("Banco inclinado, barra sobre a parte alta do peito.", "Des\xE7a a barra at\xE9 perto da parte alta do peito.", "Empurre para cima at\xE9 esticar os bra\xE7os.", "N\xE3o tire o quadril do banco."),
+    supino_inclinado_halteres: C2("Banco inclinado, um halter em cada m\xE3o na altura do peito.", "Empurre os halteres para cima.", "Des\xE7a devagar at\xE9 a altura do peito.", "Controle a descida; n\xE3o deixe os cotovelos ca\xEDrem demais."),
+    supino_inclinado_maquina: C2("Ajuste o banco para as pegadas ficarem na altura da parte alta do peito.", "Empurre at\xE9 esticar os bra\xE7os.", "Volte devagar.", "Costas apoiadas o tempo todo."),
+    crucifixo: C2("Deite no banco com os halteres acima do peito, palmas uma para a outra.", "Abra os bra\xE7os para os lados com os cotovelos levemente dobrados.", "Feche como se abra\xE7asse uma \xE1rvore.", "Des\xE7a s\xF3 at\xE9 sentir alongar, sem for\xE7ar o ombro."),
+    crossover: C2("Em p\xE9 entre as polias altas, um passo \xE0 frente, tronco levemente inclinado.", "Junte as m\xE3os \xE0 frente do corpo num arco, cotovelos levemente dobrados.", "Volte devagar abrindo os bra\xE7os.", "N\xE3o dobre e estique os cotovelos durante o movimento."),
+    peck_deck: C2("Sente com as costas apoiadas e os bra\xE7os nas almofadas ou pegadas.", "Feche os bra\xE7os \xE0 frente do peito.", "Abra devagar at\xE9 sentir alongar.", "N\xE3o deixe os bra\xE7os passarem muito para tr\xE1s do corpo."),
     // ---------- ombros ----------
-    desenvolvimento: C("Sentado com as costas apoiadas, halteres na altura das orelhas.", "Empurre os halteres para cima at\xE9 quase esticar os bra\xE7os.", "Des\xE7a devagar at\xE9 a altura das orelhas.", "N\xE3o arqueie as costas para empurrar."),
-    desenvolvimento_militar: C("Em p\xE9, barra apoiada na frente dos ombros, abd\xF4men firme.", "Empurre a barra para cima da cabe\xE7a.", "Des\xE7a devagar at\xE9 a frente dos ombros.", "Contraia gl\xFAteos e abd\xF4men para n\xE3o arquear a lombar."),
-    desenvolvimento_maquina: C("Ajuste o banco para as pegadas ficarem na altura dos ombros.", "Empurre para cima at\xE9 quase esticar os bra\xE7os.", "Des\xE7a devagar.", "Costas apoiadas o tempo todo."),
-    desenvolvimento_arnold: C("Sentado, halteres \xE0 frente do rosto com as palmas viradas para voc\xEA.", "Suba os halteres girando as palmas para a frente.", "Des\xE7a fazendo o giro ao contr\xE1rio.", "Use carga menor que no desenvolvimento comum."),
-    elevacao_lateral: C("Em p\xE9, um halter em cada m\xE3o ao lado do corpo.", "Suba os bra\xE7os para os lados at\xE9 a altura dos ombros, cotovelos levemente dobrados.", "Des\xE7a devagar.", "N\xE3o passe da altura dos ombros nem d\xEA impulso."),
-    elevacao_lateral_polia: C("Em p\xE9 ao lado da polia baixa, segure a al\xE7a com a m\xE3o do lado de fora.", "Suba o bra\xE7o para o lado at\xE9 a altura do ombro.", "Des\xE7a devagar.", "Tronco parado; n\xE3o incline para puxar."),
-    elevacao_lateral_maquina: C("Sente com os bra\xE7os nas almofadas, ao lado do corpo.", "Suba os bra\xE7os para os lados at\xE9 a altura dos ombros.", "Des\xE7a devagar.", "N\xE3o encolha os ombros."),
-    elevacao_frontal: C("Em p\xE9, halteres \xE0 frente das coxas.", "Suba os bra\xE7os \xE0 frente at\xE9 a altura dos ombros.", "Des\xE7a devagar.", "N\xE3o balance o tronco."),
+    desenvolvimento: C2("Sentado com as costas apoiadas, halteres na altura das orelhas.", "Empurre os halteres para cima at\xE9 quase esticar os bra\xE7os.", "Des\xE7a devagar at\xE9 a altura das orelhas.", "N\xE3o arqueie as costas para empurrar."),
+    desenvolvimento_militar: C2("Em p\xE9, barra apoiada na frente dos ombros, abd\xF4men firme.", "Empurre a barra para cima da cabe\xE7a.", "Des\xE7a devagar at\xE9 a frente dos ombros.", "Contraia gl\xFAteos e abd\xF4men para n\xE3o arquear a lombar."),
+    desenvolvimento_maquina: C2("Ajuste o banco para as pegadas ficarem na altura dos ombros.", "Empurre para cima at\xE9 quase esticar os bra\xE7os.", "Des\xE7a devagar.", "Costas apoiadas o tempo todo."),
+    desenvolvimento_arnold: C2("Sentado, halteres \xE0 frente do rosto com as palmas viradas para voc\xEA.", "Suba os halteres girando as palmas para a frente.", "Des\xE7a fazendo o giro ao contr\xE1rio.", "Use carga menor que no desenvolvimento comum."),
+    elevacao_lateral: C2("Em p\xE9, um halter em cada m\xE3o ao lado do corpo.", "Suba os bra\xE7os para os lados at\xE9 a altura dos ombros, cotovelos levemente dobrados.", "Des\xE7a devagar.", "N\xE3o passe da altura dos ombros nem d\xEA impulso."),
+    elevacao_lateral_polia: C2("Em p\xE9 ao lado da polia baixa, segure a al\xE7a com a m\xE3o do lado de fora.", "Suba o bra\xE7o para o lado at\xE9 a altura do ombro.", "Des\xE7a devagar.", "Tronco parado; n\xE3o incline para puxar."),
+    elevacao_lateral_maquina: C2("Sente com os bra\xE7os nas almofadas, ao lado do corpo.", "Suba os bra\xE7os para os lados at\xE9 a altura dos ombros.", "Des\xE7a devagar.", "N\xE3o encolha os ombros."),
+    elevacao_frontal: C2("Em p\xE9, halteres \xE0 frente das coxas.", "Suba os bra\xE7os \xE0 frente at\xE9 a altura dos ombros.", "Des\xE7a devagar.", "N\xE3o balance o tronco."),
     // ---------- tríceps ----------
-    triceps_pulley: C("Em p\xE9 de frente para a polia alta, cotovelos junto ao corpo.", "Empurre a barra para baixo at\xE9 esticar os bra\xE7os.", "Suba devagar at\xE9 os cotovelos dobrarem a 90\xB0.", "Os cotovelos n\xE3o saem do lugar."),
-    triceps_corda: C("Em p\xE9 de frente para a polia alta, segure a corda com os cotovelos junto ao corpo.", "Empurre para baixo e abra a corda no final.", "Suba devagar.", "N\xE3o incline o tronco para ajudar."),
-    triceps_frances: C("Sentado ou em p\xE9, segure um halter com as duas m\xE3os acima da cabe\xE7a.", "Des\xE7a o halter atr\xE1s da cabe\xE7a dobrando os cotovelos.", "Estique os bra\xE7os de volta.", "Cotovelos apontados para cima, perto da cabe\xE7a."),
-    triceps_testa: C("Deite no banco com a barra acima do peito, bra\xE7os esticados.", "Dobre os cotovelos levando a barra em dire\xE7\xE3o \xE0 testa.", "Estique os bra\xE7os de volta.", "Des\xE7a devagar; os cotovelos n\xE3o abrem para os lados."),
-    mergulho_banco: C("M\xE3os apoiadas na borda do banco atr\xE1s de voc\xEA, pernas \xE0 frente.", "Des\xE7a o corpo dobrando os cotovelos at\xE9 uns 90\xB0.", "Empurre at\xE9 esticar os bra\xE7os.", "N\xE3o des\xE7a demais se sentir o ombro."),
-    paralelas: C("Segure as barras paralelas com os bra\xE7os esticados, corpo suspenso.", "Des\xE7a dobrando os cotovelos at\xE9 uns 90\xB0.", "Empurre at\xE9 esticar os bra\xE7os.", "Use a m\xE1quina assistida se ainda n\xE3o conseguir o peso do corpo."),
-    supino_fechado: C("Deite no banco e segure a barra com as m\xE3os na largura dos ombros.", "Des\xE7a a barra at\xE9 a parte baixa do peito, cotovelos junto ao corpo.", "Empurre at\xE9 esticar os bra\xE7os.", "M\xE3os n\xE3o muito juntas para n\xE3o for\xE7ar os punhos."),
+    triceps_pulley: C2("Em p\xE9 de frente para a polia alta, cotovelos junto ao corpo.", "Empurre a barra para baixo at\xE9 esticar os bra\xE7os.", "Suba devagar at\xE9 os cotovelos dobrarem a 90\xB0.", "Os cotovelos n\xE3o saem do lugar."),
+    triceps_corda: C2("Em p\xE9 de frente para a polia alta, segure a corda com os cotovelos junto ao corpo.", "Empurre para baixo e abra a corda no final.", "Suba devagar.", "N\xE3o incline o tronco para ajudar."),
+    triceps_frances: C2("Sentado ou em p\xE9, segure um halter com as duas m\xE3os acima da cabe\xE7a.", "Des\xE7a o halter atr\xE1s da cabe\xE7a dobrando os cotovelos.", "Estique os bra\xE7os de volta.", "Cotovelos apontados para cima, perto da cabe\xE7a."),
+    triceps_testa: C2("Deite no banco com a barra acima do peito, bra\xE7os esticados.", "Dobre os cotovelos levando a barra em dire\xE7\xE3o \xE0 testa.", "Estique os bra\xE7os de volta.", "Des\xE7a devagar; os cotovelos n\xE3o abrem para os lados."),
+    mergulho_banco: C2("M\xE3os apoiadas na borda do banco atr\xE1s de voc\xEA, pernas \xE0 frente.", "Des\xE7a o corpo dobrando os cotovelos at\xE9 uns 90\xB0.", "Empurre at\xE9 esticar os bra\xE7os.", "N\xE3o des\xE7a demais se sentir o ombro."),
+    paralelas: C2("Segure as barras paralelas com os bra\xE7os esticados, corpo suspenso.", "Des\xE7a dobrando os cotovelos at\xE9 uns 90\xB0.", "Empurre at\xE9 esticar os bra\xE7os.", "Use a m\xE1quina assistida se ainda n\xE3o conseguir o peso do corpo."),
+    supino_fechado: C2("Deite no banco e segure a barra com as m\xE3os na largura dos ombros.", "Des\xE7a a barra at\xE9 a parte baixa do peito, cotovelos junto ao corpo.", "Empurre at\xE9 esticar os bra\xE7os.", "M\xE3os n\xE3o muito juntas para n\xE3o for\xE7ar os punhos."),
     // ---------- pernas ----------
-    agachamento: C("Barra nas costas (abaixo do pesco\xE7o), p\xE9s um pouco mais abertos que o quadril.", "Des\xE7a como se fosse sentar, joelhos na dire\xE7\xE3o dos p\xE9s, peito aberto.", "Suba empurrando o ch\xE3o com o p\xE9 inteiro.", "Coluna reta e calcanhares no ch\xE3o; des\xE7a s\xF3 at\xE9 onde mantiver a postura."),
-    agachamento_goblet: C("Segure um halter ou kettlebell junto ao peito, p\xE9s um pouco mais abertos que o quadril.", "Des\xE7a como se fosse sentar, cotovelos por dentro dos joelhos.", "Suba empurrando o ch\xE3o.", "Peito aberto e calcanhares no ch\xE3o."),
-    agachamento_smith: C("Barra do Smith nas costas, p\xE9s levemente \xE0 frente da barra.", "Des\xE7a dobrando joelhos e quadril.", "Suba empurrando o ch\xE3o.", "Destrave e trave a barra com cuidado."),
-    hack: C("Costas e ombros apoiados, p\xE9s no meio da plataforma.", "Des\xE7a dobrando os joelhos at\xE9 uns 90\xB0 ou o que for confort\xE1vel.", "Suba empurrando a plataforma.", "N\xE3o tire as costas do apoio nem trave os joelhos no alto."),
-    leg_press: C("Costas apoiadas, p\xE9s na plataforma na largura do quadril.", "Des\xE7a a plataforma dobrando os joelhos at\xE9 perto do peito.", "Empurre at\xE9 quase esticar as pernas.", "N\xE3o deixe o quadril sair do banco nem trave os joelhos."),
-    afundo: C("Em p\xE9, d\xEA um passo grande \xE0 frente.", "Des\xE7a o joelho de tr\xE1s em dire\xE7\xE3o ao ch\xE3o, tronco reto.", "Suba empurrando com a perna da frente.", "O joelho da frente acompanha a dire\xE7\xE3o do p\xE9."),
-    agachamento_bulgaro: C("P\xE9 de tr\xE1s apoiado num banco, p\xE9 da frente bem \xE0 frente.", "Des\xE7a o joelho de tr\xE1s em dire\xE7\xE3o ao ch\xE3o.", "Suba empurrando com a perna da frente.", "Comece sem peso para achar o equil\xEDbrio."),
-    passada: C("Em p\xE9, d\xEA passos \xE0 frente alternando as pernas.", "Em cada passo, des\xE7a o joelho de tr\xE1s perto do ch\xE3o.", "Empurre com a perna da frente e d\xEA o pr\xF3ximo passo.", "Passos longos o bastante para o joelho n\xE3o passar muito da ponta do p\xE9."),
-    cadeira_extensora: C("Sente com as costas apoiadas e o rolo na frente dos tornozelos.", "Estique as pernas at\xE9 ficarem quase retas.", "Des\xE7a devagar.", "N\xE3o d\xEA tranco; segure as al\xE7as do banco."),
-    sissy: C("Em p\xE9, segure em algo firme, p\xE9s na largura do quadril.", "Leve os joelhos \xE0 frente inclinando o corpo para tr\xE1s, em linha reta dos joelhos \xE0 cabe\xE7a.", "Volte devagar.", "Exerc\xEDcio avan\xE7ado: comece com pouca amplitude."),
-    stiff: C("Em p\xE9, barra \xE0 frente das coxas, joelhos levemente dobrados.", "Leve o quadril para tr\xE1s descendo a barra junto \xE0s pernas, coluna reta.", "Volte empurrando o quadril para a frente.", "Des\xE7a s\xF3 at\xE9 onde a coluna continuar reta."),
-    terra_romeno: C("Em p\xE9, barra \xE0 frente das coxas, joelhos levemente dobrados.", "Leve o quadril bem para tr\xE1s descendo a barra at\xE9 o meio da canela.", "Volte apertando os gl\xFAteos.", "Barra sempre encostada nas pernas e coluna reta."),
-    stiff_halteres: C("Em p\xE9, halteres \xE0 frente das coxas, joelhos levemente dobrados.", "Leve o quadril para tr\xE1s descendo os halteres junto \xE0s pernas.", "Volte empurrando o quadril para a frente.", "Coluna reta o tempo todo."),
-    mesa_flexora: C("Deite de barriga para baixo com o rolo atr\xE1s dos tornozelos.", "Dobre os joelhos trazendo o rolo em dire\xE7\xE3o aos gl\xFAteos.", "Des\xE7a devagar.", "N\xE3o tire o quadril do banco."),
-    cadeira_flexora: C("Sente com o rolo atr\xE1s dos tornozelos e as coxas presas.", "Dobre os joelhos levando o rolo para baixo.", "Volte devagar.", "Costas apoiadas no encosto."),
-    flexora_em_pe: C("Em p\xE9 na m\xE1quina, rolo atr\xE1s de um tornozelo.", "Dobre o joelho trazendo o calcanhar em dire\xE7\xE3o ao gl\xFAteo.", "Des\xE7a devagar e troque de perna.", "N\xE3o mexa o quadril."),
-    elevacao_pelvica: C("Costas apoiadas num banco, barra sobre o quadril, p\xE9s no ch\xE3o.", "Suba o quadril at\xE9 o corpo ficar reto dos joelhos aos ombros.", "Des\xE7a devagar.", "Use uma almofada na barra; n\xE3o arqueie a lombar no alto."),
-    ponte_gluteo: C("Deite de costas com os joelhos dobrados e os p\xE9s no ch\xE3o.", "Suba o quadril apertando os gl\xFAteos.", "Des\xE7a devagar.", "Empurre pelos calcanhares."),
-    gluteo_maquina: C("Apoie-se na m\xE1quina com um p\xE9 na plataforma.", "Empurre a perna para tr\xE1s e para cima.", "Volte devagar e troque de perna.", "N\xE3o arqueie a lombar para subir mais."),
-    gluteo_polia: C("Prenda a tornozeleira na polia baixa, segure no aparelho.", "Leve a perna para tr\xE1s com o joelho quase reto.", "Volte devagar e troque de perna.", "Tronco parado."),
-    abducao: C("Sente com as costas apoiadas, almofadas por fora dos joelhos.", "Abra as pernas para os lados.", "Feche devagar.", "N\xE3o d\xEA tranco."),
-    panturrilha_pe: C("Em p\xE9 com a ponta dos p\xE9s num degrau ou na m\xE1quina.", "Suba na ponta dos p\xE9s o m\xE1ximo que der.", "Des\xE7a devagar at\xE9 alongar a panturrilha.", "Joelhos esticados, mas n\xE3o travados."),
-    panturrilha_sentado: C("Sente com a almofada sobre as coxas e a ponta dos p\xE9s no apoio.", "Suba os calcanhares o m\xE1ximo que der.", "Des\xE7a devagar at\xE9 alongar.", "Fa\xE7a o movimento completo, sem pressa."),
-    panturrilha_leg: C("No leg press, apoie s\xF3 a ponta dos p\xE9s na parte de baixo da plataforma.", "Empurre com a ponta dos p\xE9s esticando os tornozelos.", "Volte devagar.", "Pernas esticadas e trava de seguran\xE7a ao alcance."),
+    agachamento: C2("Barra nas costas (abaixo do pesco\xE7o), p\xE9s um pouco mais abertos que o quadril.", "Des\xE7a como se fosse sentar, joelhos na dire\xE7\xE3o dos p\xE9s, peito aberto.", "Suba empurrando o ch\xE3o com o p\xE9 inteiro.", "Coluna reta e calcanhares no ch\xE3o; des\xE7a s\xF3 at\xE9 onde mantiver a postura."),
+    agachamento_goblet: C2("Segure um halter ou kettlebell junto ao peito, p\xE9s um pouco mais abertos que o quadril.", "Des\xE7a como se fosse sentar, cotovelos por dentro dos joelhos.", "Suba empurrando o ch\xE3o.", "Peito aberto e calcanhares no ch\xE3o."),
+    agachamento_smith: C2("Barra do Smith nas costas, p\xE9s levemente \xE0 frente da barra.", "Des\xE7a dobrando joelhos e quadril.", "Suba empurrando o ch\xE3o.", "Destrave e trave a barra com cuidado."),
+    hack: C2("Costas e ombros apoiados, p\xE9s no meio da plataforma.", "Des\xE7a dobrando os joelhos at\xE9 uns 90\xB0 ou o que for confort\xE1vel.", "Suba empurrando a plataforma.", "N\xE3o tire as costas do apoio nem trave os joelhos no alto."),
+    leg_press: C2("Costas apoiadas, p\xE9s na plataforma na largura do quadril.", "Des\xE7a a plataforma dobrando os joelhos at\xE9 perto do peito.", "Empurre at\xE9 quase esticar as pernas.", "N\xE3o deixe o quadril sair do banco nem trave os joelhos."),
+    afundo: C2("Em p\xE9, d\xEA um passo grande \xE0 frente.", "Des\xE7a o joelho de tr\xE1s em dire\xE7\xE3o ao ch\xE3o, tronco reto.", "Suba empurrando com a perna da frente.", "O joelho da frente acompanha a dire\xE7\xE3o do p\xE9."),
+    agachamento_bulgaro: C2("P\xE9 de tr\xE1s apoiado num banco, p\xE9 da frente bem \xE0 frente.", "Des\xE7a o joelho de tr\xE1s em dire\xE7\xE3o ao ch\xE3o.", "Suba empurrando com a perna da frente.", "Comece sem peso para achar o equil\xEDbrio."),
+    passada: C2("Em p\xE9, d\xEA passos \xE0 frente alternando as pernas.", "Em cada passo, des\xE7a o joelho de tr\xE1s perto do ch\xE3o.", "Empurre com a perna da frente e d\xEA o pr\xF3ximo passo.", "Passos longos o bastante para o joelho n\xE3o passar muito da ponta do p\xE9."),
+    cadeira_extensora: C2("Sente com as costas apoiadas e o rolo na frente dos tornozelos.", "Estique as pernas at\xE9 ficarem quase retas.", "Des\xE7a devagar.", "N\xE3o d\xEA tranco; segure as al\xE7as do banco."),
+    sissy: C2("Em p\xE9, segure em algo firme, p\xE9s na largura do quadril.", "Leve os joelhos \xE0 frente inclinando o corpo para tr\xE1s, em linha reta dos joelhos \xE0 cabe\xE7a.", "Volte devagar.", "Exerc\xEDcio avan\xE7ado: comece com pouca amplitude."),
+    stiff: C2("Em p\xE9, barra \xE0 frente das coxas, joelhos levemente dobrados.", "Leve o quadril para tr\xE1s descendo a barra junto \xE0s pernas, coluna reta.", "Volte empurrando o quadril para a frente.", "Des\xE7a s\xF3 at\xE9 onde a coluna continuar reta."),
+    terra_romeno: C2("Em p\xE9, barra \xE0 frente das coxas, joelhos levemente dobrados.", "Leve o quadril bem para tr\xE1s descendo a barra at\xE9 o meio da canela.", "Volte apertando os gl\xFAteos.", "Barra sempre encostada nas pernas e coluna reta."),
+    stiff_halteres: C2("Em p\xE9, halteres \xE0 frente das coxas, joelhos levemente dobrados.", "Leve o quadril para tr\xE1s descendo os halteres junto \xE0s pernas.", "Volte empurrando o quadril para a frente.", "Coluna reta o tempo todo."),
+    mesa_flexora: C2("Deite de barriga para baixo com o rolo atr\xE1s dos tornozelos.", "Dobre os joelhos trazendo o rolo em dire\xE7\xE3o aos gl\xFAteos.", "Des\xE7a devagar.", "N\xE3o tire o quadril do banco."),
+    cadeira_flexora: C2("Sente com o rolo atr\xE1s dos tornozelos e as coxas presas.", "Dobre os joelhos levando o rolo para baixo.", "Volte devagar.", "Costas apoiadas no encosto."),
+    flexora_em_pe: C2("Em p\xE9 na m\xE1quina, rolo atr\xE1s de um tornozelo.", "Dobre o joelho trazendo o calcanhar em dire\xE7\xE3o ao gl\xFAteo.", "Des\xE7a devagar e troque de perna.", "N\xE3o mexa o quadril."),
+    elevacao_pelvica: C2("Costas apoiadas num banco, barra sobre o quadril, p\xE9s no ch\xE3o.", "Suba o quadril at\xE9 o corpo ficar reto dos joelhos aos ombros.", "Des\xE7a devagar.", "Use uma almofada na barra; n\xE3o arqueie a lombar no alto."),
+    ponte_gluteo: C2("Deite de costas com os joelhos dobrados e os p\xE9s no ch\xE3o.", "Suba o quadril apertando os gl\xFAteos.", "Des\xE7a devagar.", "Empurre pelos calcanhares."),
+    gluteo_maquina: C2("Apoie-se na m\xE1quina com um p\xE9 na plataforma.", "Empurre a perna para tr\xE1s e para cima.", "Volte devagar e troque de perna.", "N\xE3o arqueie a lombar para subir mais."),
+    gluteo_polia: C2("Prenda a tornozeleira na polia baixa, segure no aparelho.", "Leve a perna para tr\xE1s com o joelho quase reto.", "Volte devagar e troque de perna.", "Tronco parado."),
+    abducao: C2("Sente com as costas apoiadas, almofadas por fora dos joelhos.", "Abra as pernas para os lados.", "Feche devagar.", "N\xE3o d\xEA tranco."),
+    panturrilha_pe: C2("Em p\xE9 com a ponta dos p\xE9s num degrau ou na m\xE1quina.", "Suba na ponta dos p\xE9s o m\xE1ximo que der.", "Des\xE7a devagar at\xE9 alongar a panturrilha.", "Joelhos esticados, mas n\xE3o travados."),
+    panturrilha_sentado: C2("Sente com a almofada sobre as coxas e a ponta dos p\xE9s no apoio.", "Suba os calcanhares o m\xE1ximo que der.", "Des\xE7a devagar at\xE9 alongar.", "Fa\xE7a o movimento completo, sem pressa."),
+    panturrilha_leg: C2("No leg press, apoie s\xF3 a ponta dos p\xE9s na parte de baixo da plataforma.", "Empurre com a ponta dos p\xE9s esticando os tornozelos.", "Volte devagar.", "Pernas esticadas e trava de seguran\xE7a ao alcance."),
     // ---------- abdômen ----------
-    prancha: C("Apoie os antebra\xE7os e a ponta dos p\xE9s no ch\xE3o.", "Mantenha o corpo reto da cabe\xE7a aos p\xE9s, abd\xF4men firme.", "Segure a posi\xE7\xE3o pelo tempo indicado.", "N\xE3o deixe o quadril cair nem subir demais."),
-    abdominal_polia: C("Ajoelhado de frente para a polia alta, segure a corda ao lado da cabe\xE7a.", "Enrole o tronco levando os cotovelos em dire\xE7\xE3o \xE0s coxas.", "Volte devagar.", "O quadril fica parado; o movimento \xE9 do abd\xF4men."),
-    elevacao_pernas: C("Deite de costas ou pendure-se na barra, pernas esticadas.", "Suba as pernas at\xE9 formar 90\xB0 com o tronco.", "Des\xE7a devagar sem encostar no ch\xE3o.", "Lombar encostada no ch\xE3o (deitado) ou sem balan\xE7ar (pendurado).")
+    prancha: C2("Apoie os antebra\xE7os e a ponta dos p\xE9s no ch\xE3o.", "Mantenha o corpo reto da cabe\xE7a aos p\xE9s, abd\xF4men firme.", "Segure a posi\xE7\xE3o pelo tempo indicado.", "N\xE3o deixe o quadril cair nem subir demais."),
+    abdominal_polia: C2("Ajoelhado de frente para a polia alta, segure a corda ao lado da cabe\xE7a.", "Enrole o tronco levando os cotovelos em dire\xE7\xE3o \xE0s coxas.", "Volte devagar.", "O quadril fica parado; o movimento \xE9 do abd\xF4men."),
+    elevacao_pernas: C2("Deite de costas ou pendure-se na barra, pernas esticadas.", "Suba as pernas at\xE9 formar 90\xB0 com o tronco.", "Des\xE7a devagar sem encostar no ch\xE3o.", "Lombar encostada no ch\xE3o (deitado) ou sem balan\xE7ar (pendurado)."),
+    // ---------- calistenia ----------
+    barra_supinada: C2("Segure a barra com as palmas viradas para voc\xEA, na largura dos ombros.", "Puxe at\xE9 o queixo passar da barra, cotovelos para baixo.", "Des\xE7a devagar at\xE9 esticar os bra\xE7os.", "N\xE3o balance o corpo para ganhar impulso."),
+    barra_negativa: C2("Suba at\xE9 o queixo passar da barra usando um banco ou um pulo.", "Tire o apoio e des\xE7a o mais devagar que conseguir (3 a 5 segundos).", "Volte a subir pelo banco e repita.", "Pare quando n\xE3o conseguir mais controlar a descida."),
+    remada_invertida: C2("Deite embaixo de uma barra baixa e segure com as m\xE3os na largura dos ombros.", "Com o corpo reto e os calcanhares no ch\xE3o, puxe o peito at\xE9 a barra.", "Des\xE7a devagar at\xE9 esticar os bra\xE7os.", "Quanto mais em p\xE9 o corpo, mais f\xE1cil; n\xE3o deixe o quadril cair."),
+    muscle_up: C2("Segure a barra com pegada firme e d\xEA uma puxada forte e r\xE1pida.", "Quando o peito chegar na barra, passe os punhos por cima e empurre o corpo para cima.", "Estique os bra\xE7os e des\xE7a com controle.", "S\xF3 tente quando fizer barra e paralela com folga."),
+    superman: C2("Deite de barriga para baixo com os bra\xE7os esticados \xE0 frente.", "Erga ao mesmo tempo bra\xE7os, peito e pernas, alguns cent\xEDmetros.", "Segure 2 segundos e des\xE7a devagar.", "Olhe para o ch\xE3o para n\xE3o for\xE7ar o pesco\xE7o."),
+    flexao_joelhos: C2("Apoie as m\xE3os um pouco mais largas que os ombros e os joelhos no ch\xE3o.", "Des\xE7a o peito at\xE9 perto do ch\xE3o, corpo reto dos joelhos \xE0 cabe\xE7a.", "Empurre o ch\xE3o at\xE9 esticar os bra\xE7os.", "N\xE3o deixe o quadril ficar para tr\xE1s."),
+    flexao_inclinada: C2("Apoie as m\xE3os num banco ou degrau, corpo reto e p\xE9s no ch\xE3o.", "Des\xE7a o peito at\xE9 a borda do apoio.", "Empurre at\xE9 esticar os bra\xE7os.", "Quanto mais alto o apoio, mais f\xE1cil."),
+    flexao_declinada: C2("Apoie os p\xE9s num banco e as m\xE3os no ch\xE3o, um pouco mais largas que os ombros.", "Des\xE7a o peito at\xE9 perto do ch\xE3o com o corpo reto.", "Empurre at\xE9 esticar os bra\xE7os.", "N\xE3o deixe a lombar afundar."),
+    flexao_diamante: C2("Junte as m\xE3os embaixo do peito, formando um losango com os dedos.", "Des\xE7a com os cotovelos colados ao corpo.", "Empurre at\xE9 esticar os bra\xE7os.", "Se doer o punho, afaste um pouco as m\xE3os."),
+    flexao_pike: C2("Fa\xE7a um V invertido: m\xE3os e p\xE9s no ch\xE3o, quadril alto.", "Dobre os cotovelos levando a cabe\xE7a em dire\xE7\xE3o ao ch\xE3o, entre as m\xE3os.", "Empurre de volta at\xE9 esticar os bra\xE7os.", "Com os p\xE9s num banco fica mais dif\xEDcil."),
+    parada_flexao: C2("Fique de cabe\xE7a para baixo apoiado na parede, m\xE3os na largura dos ombros.", "Des\xE7a devagar at\xE9 a cabe\xE7a quase tocar o ch\xE3o.", "Empurre at\xE9 esticar os bra\xE7os.", "Comece pela flex\xE3o pike; s\xF3 fa\xE7a com o instrutor por perto."),
+    agachamento_corpo: C2("P\xE9s na largura dos ombros, bra\xE7os \xE0 frente para equilibrar.", "Des\xE7a como se fosse sentar, peso nos calcanhares, joelhos na linha dos p\xE9s.", "Suba empurrando o ch\xE3o at\xE9 ficar em p\xE9.", "N\xE3o deixe os joelhos ca\xEDrem para dentro."),
+    afundo_caminhando: C2("D\xEA um passo largo \xE0 frente e des\xE7a at\xE9 os dois joelhos dobrarem perto de 90\xB0.", "Empurre com a perna da frente e traga a de tr\xE1s para o pr\xF3ximo passo.", "Siga alternando as pernas.", "Tronco em p\xE9; o joelho de tr\xE1s n\xE3o bate no ch\xE3o."),
+    agachamento_pistola: C2("Fique numa perna s\xF3, a outra esticada \xE0 frente.", "Des\xE7a devagar o mais fundo que conseguir, bra\xE7os \xE0 frente.", "Suba empurrando o ch\xE3o com a perna de apoio.", "Comece segurando num apoio ou descendo at\xE9 um banco."),
+    nordico: C2("Ajoelhe com os calcanhares presos por algu\xE9m ou embaixo de um apoio.", "Com o corpo reto, incline para a frente o mais devagar que conseguir.", "Apoie as m\xE3os no ch\xE3o e volte empurrando de leve.", "\xC9 muito intenso: poucas repeti\xE7\xF5es e descida controlada."),
+    ponte_unilateral: C2("Deite de costas, um p\xE9 no ch\xE3o perto do gl\xFAteo e a outra perna esticada no ar.", "Empurre o ch\xE3o com o calcanhar e suba o quadril at\xE9 alinhar com o tronco.", "Des\xE7a devagar e repita; depois troque a perna.", "N\xE3o arqueie a lombar no alto."),
+    panturrilha_unilateral: C2("Fique numa perna s\xF3 na ponta de um degrau, segurando num apoio.", "Suba o mais alto que conseguir na ponta do p\xE9.", "Des\xE7a devagar at\xE9 o calcanhar passar da linha do degrau.", "Joelho esticado, sem quicar."),
+    agachamento_parede: C2("Encoste as costas na parede e des\xE7a at\xE9 as coxas ficarem paralelas ao ch\xE3o.", "Joelhos acima dos tornozelos, peso nos calcanhares.", "Segure a posi\xE7\xE3o pelo tempo indicado.", "Se doer o joelho, suba um pouco."),
+    elevacao_pernas_barra: C2("Pendure na barra com os bra\xE7os esticados.", "Suba as pernas at\xE9 a altura do quadril (ou mais), sem balan\xE7ar.", "Des\xE7a devagar.", "Com os joelhos dobrados fica mais f\xE1cil."),
+    abdominal_canivete: C2("Deite de costas com bra\xE7os e pernas esticados.", "Suba ao mesmo tempo tronco e pernas, tentando tocar as m\xE3os nos p\xE9s.", "Des\xE7a devagar sem largar o abd\xF4men.", "N\xE3o puxe com o pesco\xE7o."),
+    hollow: C2("Deite de costas e cole a lombar no ch\xE3o.", "Tire pernas e ombros do ch\xE3o, bra\xE7os esticados para tr\xE1s, corpo em forma de canoa.", "Segure a posi\xE7\xE3o pelo tempo indicado.", "Se a lombar descolar, dobre os joelhos."),
+    prancha_lateral: C2("Deite de lado e apoie o antebra\xE7o embaixo do ombro.", "Suba o quadril at\xE9 o corpo ficar reto dos p\xE9s \xE0 cabe\xE7a.", "Segure pelo tempo indicado e troque de lado.", "N\xE3o deixe o quadril cair."),
+    l_sit: C2("Apoie as m\xE3os em duas barras paralelas ou no ch\xE3o, bra\xE7os esticados.", "Tire o corpo do ch\xE3o e erga as pernas esticadas \xE0 frente, formando um L.", "Segure pelo tempo indicado.", "Comece com os joelhos dobrados."),
+    // ---------- funcional ----------
+    kettlebell_swing: C2("P\xE9s um pouco mais largos que os ombros, kettlebell entre os p\xE9s.", "Leve o kettlebell para tr\xE1s entre as pernas e projete o quadril para a frente com for\xE7a.", "Deixe o peso subir at\xE9 a altura do peito, bra\xE7os soltos, e repita.", "A for\xE7a vem do quadril, n\xE3o dos bra\xE7os; costas sempre retas."),
+    thruster: C2("Halteres na altura dos ombros, p\xE9s na largura do quadril.", "Agache e, ao subir, j\xE1 empurre os halteres acima da cabe\xE7a num s\xF3 movimento.", "Volte os halteres aos ombros e emende a pr\xF3xima.", "Use o impulso das pernas; n\xE3o arqueie a lombar no alto."),
+    burpee: C2("Em p\xE9, agache e apoie as m\xE3os no ch\xE3o.", "Jogue os p\xE9s para tr\xE1s at\xE9 a prancha e volte com os p\xE9s perto das m\xE3os.", "Levante e d\xEA um pulo com os bra\xE7os para cima.", "Pode tirar o pulo ou a prancha para facilitar."),
+    agachamento_salto: C2("P\xE9s na largura dos ombros, agache at\xE9 as coxas quase paralelas.", "Suba explodindo e saia do ch\xE3o.", "Aterrisse macio, j\xE1 descendo para a pr\xF3xima.", "Joelhos alinhados com os p\xE9s na aterrissagem."),
+    salto_caixa: C2("Fique de frente para a caixa, a um passo de dist\xE2ncia.", "Agache r\xE1pido, balance os bra\xE7os e salte, caindo com os dois p\xE9s em cima.", "Fique em p\xE9 em cima da caixa e des\xE7a andando, sem pular para tr\xE1s.", "Comece com caixa baixa."),
+    escalador: C2("Fique em prancha com os bra\xE7os esticados.", "Traga um joelho em dire\xE7\xE3o ao peito e volte, alternando r\xE1pido.", "Mantenha pelo tempo indicado.", "Quadril na linha do corpo, sem empinar."),
+    turkish_getup: C2("Deite de costas com o kettlebell no bra\xE7o esticado para cima.", "Levante passo a passo (cotovelo, m\xE3o, ponte, joelho) at\xE9 ficar em p\xE9, sempre olhando o peso.", "Volte pelos mesmos passos at\xE9 deitar.", "Aprenda sem peso primeiro; o bra\xE7o com o peso fica sempre esticado."),
+    farmer_walk: C2("Pegue um halter pesado em cada m\xE3o, bra\xE7os ao lado do corpo.", "Caminhe com passos curtos, ombros para tr\xE1s e tronco reto.", "Ande pelo tempo indicado e solte com cuidado.", "N\xE3o deixe os ombros subirem nem o tronco inclinar.")
   };
   function comoFazer(id) {
-    return COMO_FAZER[id] ?? C("Ajuste o aparelho ou a posi\xE7\xE3o antes de come\xE7ar.", "Fa\xE7a o movimento completo e controlado.", "Volte devagar \xE0 posi\xE7\xE3o inicial.", "Na d\xFAvida, pe\xE7a ao teu instrutor para te mostrar.");
+    return COMO_FAZER[id] ?? C2("Ajuste o aparelho ou a posi\xE7\xE3o antes de come\xE7ar.", "Fa\xE7a o movimento completo e controlado.", "Volte devagar \xE0 posi\xE7\xE3o inicial.", "Na d\xFAvida, pe\xE7a ao teu instrutor para te mostrar.");
   }
   function linkVideo(id, linkInstrutor) {
     if (linkInstrutor && /^https:\/\//i.test(linkInstrutor)) return { url: linkInstrutor, doInstrutor: true };
@@ -2177,7 +2286,14 @@ function ultimaExecucao(a, id, antes = HOJE) {
   }
   return null;
 }
-const resumoSeries = (ser) => { const f = ser.filter((x) => x.ok !== false && x.reps); if (!f.length) return '—'; const kg = Math.max(...f.map((x) => x.kg || 0)); return `${f.length}× ${f.map((x) => x.reps).join('/')}${kg ? ' · ' + fmt(kg, kg % 1 ? 1 : 0) + ' kg' : ''}`; };
+const resumoSeries = (ser, id) => {
+  const f = ser.filter((x) => x.ok !== false && x.reps); if (!f.length) return '—';
+  const kg = Math.max(...f.map((x) => x.kg || 0)), corpo = f.some((x) => x.kg_corpo), seg = M.EX[id]?.medida === 'tempo';
+  const carga = corpo ? (kg ? ` · corpo + ${fmt(kg, kg % 1 ? 1 : 0)} kg` : ' · peso do corpo') : kg ? ' · ' + fmt(kg, kg % 1 ? 1 : 0) + ' kg' : '';
+  return `${f.length}× ${f.map((x) => x.reps).join('/')}${seg ? ' s' : ''}${carga}`;
+};
+const ehTempo = (id) => M.EX[id]?.medida === 'tempo', ehCorpo = (id) => M.EX[id]?.equipamento === 'peso corporal';
+const repsUn = (id, r) => `${repsTxt(r)} ${ehTempo(id) ? 's' : 'reps'}`;
 
 function registrarTreino(a, t) {
   const r = a.avaliacao.resultado, e = a.avaliacao.entrada;
@@ -2677,6 +2793,7 @@ function blocoTemplate(a, t) {
   // rascunho: escolhas ainda não salvas deste treino sobrevivem quando outro treino é salvo ou a tela é redesenhada
   const L = t.letra, rasc = ui.tplRasc?.[`${a.id}|${L}`], atuais = rasc || idsDoTreino(a, t), qtd = atuais.length;
   const doGrupo = M.EXERCICIOS.filter((e) => t.grupos.includes(e.grupo)), outros = M.EXERCICIOS.filter((e) => !t.grupos.includes(e.grupo));
+  const porEstilo = (k) => doGrupo.filter((e) => e.estilo === k);
   const op = (e, i) => `<option value="${e.id}" ${atuais[i] === e.id ? 'selected' : ''}>${esc(e.nome)} · ${e.grupo} · ${e.tipo}${emojiGosto(a, e.id) ? ' ' + emojiGosto(a, e.id) : ''}</option>`;
   const avisos = M.avisosTemplate(atuais.filter(Boolean), L, a.prescricao.divisao || 'ABC', a.prescricao.divisao_personalizada);
   return `<form class="tpl" data-tpl="${a.id}|${L}"><b>Treino ${L} · ${esc(t.nome)}</b>
@@ -2684,7 +2801,7 @@ function blocoTemplate(a, t) {
     <div class="tpl-lista" data-lista="${a.id}|${L}">
     ${Array.from({ length: qtd }, (_, i) => `<div class="tpl-linha" data-pos="${a.id}|${L}|${i}">
       <span class="alca" title="Arraste para mudar a ordem ou levar para outro treino" aria-hidden="true">⠿</span><span class="n">${i + 1}</span>
-      <select id="tpl-${L}-${i}" aria-label="Exercício ${i + 1} do treino ${L}"><option value="">${i < M.MIN_EXERCICIOS ? '(escolha)' : '(nenhum)'}</option>${doGrupo.map((e) => op(e, i)).join('')}<optgroup label="Outros grupos">${outros.map((e) => op(e, i)).join('')}</optgroup></select>
+      <select id="tpl-${L}-${i}" aria-label="Exercício ${i + 1} do treino ${L}"><option value="">${i < M.MIN_EXERCICIOS ? '(escolha)' : '(nenhum)'}</option><optgroup label="Academia">${porEstilo('academia').map((e) => op(e, i)).join('')}</optgroup>${porEstilo('calistenia').length ? `<optgroup label="Calistenia">${porEstilo('calistenia').map((e) => op(e, i)).join('')}</optgroup>` : ''}${porEstilo('funcional').length ? `<optgroup label="Funcional">${porEstilo('funcional').map((e) => op(e, i)).join('')}</optgroup>` : ''}<optgroup label="Outros grupos">${outros.map((e) => op(e, i)).join('')}</optgroup></select>
       <span class="setas"><button type="button" data-mover="${a.id}|${L}|${i}|-1" aria-label="Subir exercício ${i + 1} do treino ${L}" ${i === 0 ? 'disabled' : ''}>↑</button><button type="button" data-mover="${a.id}|${L}|${i}|1" aria-label="Descer exercício ${i + 1} do treino ${L}" ${i === qtd - 1 ? 'disabled' : ''}>↓</button></span>
     </div>`).join('')}
     </div>
@@ -2732,7 +2849,7 @@ function tabelaCargas(a) {
   const rot = { subir: 'subir carga', manter: 'manter', reduzir: 'reduzir carga' };
   return `<div class="scroll"><table class="tab stack"><thead><tr><th>Exercício</th><th>Gosto</th><th>1RM</th><th>Fonte</th><th>Última execução</th><th>Progressão</th></tr></thead><tbody>
   ${ids.map((id) => { const u = ultimaExecucao(a, id, addDias(HOJE, 1)); const pr = u && M.avaliarProgressao(u.series, u.faixa, u.borg, id, CFG());
-    return `<tr><td>${esc(M.EX[id].nome)}</td><td>${emojiGosto(a, id) || '—'}</td><td class="r nw">${rm1[id] ? fmt(rm1[id], rm1[id] % 1 ? 1 : 0) + ' kg' : '—'}</td><td>${fonte[id] || 'sem dado'}</td><td class="nw">${u ? dataBR(u.data) + ' · ' + esc(resumoSeries(u.series)) : '—'}</td><td class="${pr?.decisao === 'manter' || !pr ? '' : 'laranja'}">${pr ? rot[pr.decisao] : '—'}</td></tr>`; }).join('')}
+    return `<tr><td>${esc(M.EX[id].nome)}</td><td>${emojiGosto(a, id) || '—'}</td><td class="r nw">${rm1[id] ? fmt(rm1[id], rm1[id] % 1 ? 1 : 0) + ' kg' : '—'}</td><td>${fonte[id] || 'sem dado'}</td><td class="nw">${u ? dataBR(u.data) + ' · ' + esc(resumoSeries(u.series, id)) : '—'}</td><td class="${pr?.decisao === 'manter' || !pr ? '' : 'laranja'}">${pr ? rot[pr.decisao] : '—'}</td></tr>`; }).join('')}
   </tbody></table></div>`;
 }
 
@@ -2857,6 +2974,7 @@ function fichaTreino(a, semAt) {
     <h3>Exercícios de cada treino</h3>
     <p class="sub">Multiarticulares primeiro. O aluno pode trocar por variação equivalente na hora. Os emojis mostram o quanto ele gosta de cada um.</p>
     <div class="tpls">${divisaoDe(a).treinos.map((t) => blocoTemplate(a, t)).join('')}</div>
+    ${!a.avaliacao.entrada.massa_corporal && idsPrescritos(a).some((id) => M.EX[id]?.fatorCorporal > 0) ? '<p class="aviso">Sem a massa corporal do aluno o app não calcula a carga dos exercícios com peso do corpo (nem quando ele anota 0 kg). Cadastre em Avaliação → Completar avaliação.</p>' : ''}
     <h4>Gosto do aluno pelos exercícios</h4>
     ${blocoGostos(a)}
   </section>
@@ -2934,7 +3052,7 @@ function fichaHistorico(a) {
     ${ultimos.length ? `<div class="scroll"><table class="tab"><thead><tr><th>Data</th><th>Treino</th><th>Min</th><th>Borg</th><th>Carga</th><th>kcal</th><th>Desemp.</th><th>Obs.</th></tr></thead><tbody>
     ${ultimos.map((t) => `<tr><td class="nw">${diaBR(t.data).slice(0, 3)} ${dataBR(t.data)}</td><td class="nw">${esc(t.tipo)} · ${t.intensidade}</td><td class="r">${t.tempo}</td><td class="r ${t.feedback.tipo !== 'correto' ? 'laranja' : ''}">${t.borg}</td><td class="r">${fmt(t.carga)}</td><td class="r">${fmt(t.kcal)}</td><td class="r">${t.desempenho == null ? '—' : (t.desempenho >= 1 ? '+' : '') + fmt((t.desempenho - 1) * 100, 1) + '%'}</td><td>${esc(t.obs)}</td></tr>`).join('')}
     </tbody></table></div>` : '<p class="vazio">Nenhum treino registrado ainda.</p>'}
-    ${ultimos.filter((t) => (t.exercicios || []).length).slice(0, 5).map((t) => `<details class="manual"><summary>Séries de ${diaBR(t.data).slice(0, 3)} ${dataBR(t.data)} · ${esc(t.tipo)}</summary><ul class="series-hist">${t.exercicios.map((e) => `<li><b>${esc(M.EX[e.id]?.nome || e.id)}</b> ${esc(resumoSeries(e.series))}</li>`).join('')}</ul></details>`).join('')}
+    ${ultimos.filter((t) => (t.exercicios || []).length).slice(0, 5).map((t) => `<details class="manual"><summary>Séries de ${diaBR(t.data).slice(0, 3)} ${dataBR(t.data)} · ${esc(t.tipo)}</summary><ul class="series-hist">${t.exercicios.map((e) => `<li><b>${esc(M.EX[e.id]?.nome || e.id)}</b> ${esc(resumoSeries(e.series, e.id))}</li>`).join('')}</ul></details>`).join('')}
   </section>
   <section class="painel">
     <h3>Sugestões do sistema</h3>
@@ -3220,7 +3338,7 @@ function folhaExercicio(id, alunoAtual) {
   return `<div class="folha-fundo" data-fechar-info></div>
   <section class="folha" role="dialog" aria-modal="true" aria-label="Como fazer: ${esc(e.nome)}">
     <div class="folha-cab"><h3>${esc(e.nome)}</h3><button class="fechar" data-fechar-info aria-label="Fechar">✕</button></div>
-    <div class="chips"><span>${esc(e.grupo)}</span>${e.secundarios.length ? `<span>+ ${esc(e.secundarios.join(', '))}</span>` : ''}<span>${EQUIP[e.equipamento] || e.equipamento}</span></div>
+    <div class="chips"><span>${esc(e.grupo)}</span>${e.secundarios.length ? `<span>+ ${esc(e.secundarios.join(', '))}</span>` : ''}<span>${EQUIP[e.equipamento] || e.equipamento}</span>${e.estilo !== 'academia' ? `<span>${e.estilo === 'calistenia' ? 'Calistenia' : 'Funcional'}</span>` : ''}${e.fatorCorporal ? `<span>≈ ${Math.round(e.fatorCorporal * 100)}% do peso do corpo</span>` : ''}${e.medida === 'tempo' ? '<span>por tempo</span>' : ''}</div>
     ${corpoSVG(e.grupo, e.secundarios)}
     <p class="legenda"><i class="sw p"></i> principal <i class="sw s"></i> também trabalha</p>
     <h4>Como fazer</h4>
@@ -3231,15 +3349,16 @@ function folhaExercicio(id, alunoAtual) {
   </section>`;
 }
 function telaExercicios() {
-  const q = (ui.buscaEx || '').toLowerCase(), g = ui.grupoEx || '';
-  const lista = M.EXERCICIOS.filter((e) => (!g || e.grupo === g) && (!q || e.nome.toLowerCase().includes(q)));
+  const q = (ui.buscaEx || '').toLowerCase(), g = ui.grupoEx || '', st = ui.estiloEx || '';
+  const lista = M.EXERCICIOS.filter((e) => (!g || e.grupo === g) && (!st || e.estilo === st) && (!q || e.nome.toLowerCase().includes(q)));
   const comVideo = Object.values(S.videos || {}).filter(Boolean).length;
   return `<h2>Exercícios</h2>
   <p class="sub">${M.EXERCICIOS.length} exercícios com músculos trabalhados e como fazer. Cadastre o link do teu próprio vídeo (YouTube, Instagram, Drive) e o aluno vê ele no lugar da busca. ${comVideo ? `${comVideo} com vídeo teu.` : ''}</p>
   <input type="search" id="busca-ex" class="busca" placeholder="Buscar exercício" value="${esc(ui.buscaEx || '')}">
+  <div class="filtros">${[['', 'Todos os estilos'], ['academia', 'Academia'], ['calistenia', 'Calistenia'], ['funcional', 'Funcional']].map(([k, t]) => `<button class="chip-f ${st === k ? 'on' : ''}" data-estilo-ex="${k}" aria-pressed="${st === k}">${t}</button>`).join('')}</div>
   <div class="filtros">${['', ...M.GRUPOS].map((x) => `<button class="chip-f ${g === x ? 'on' : ''}" data-grupo-ex="${x}" aria-pressed="${g === x}">${x || 'Todos'}</button>`).join('')}</div>
   <div class="lista-ex">${lista.map((e) => `<div class="item-ex">
-    <button class="item-ex-btn" data-info="${e.id}"><b>${esc(e.nome)}</b><small>${esc(e.grupo)} · ${e.tipo === 'multi' ? 'multiarticular' : 'monoarticular'} · ${EQUIP[e.equipamento] || e.equipamento}</small>${S.videos?.[e.id] ? '<span class="tag-v">▶ teu vídeo</span>' : ''}</button>
+    <button class="item-ex-btn" data-info="${e.id}"><b>${esc(e.nome)}</b><small>${esc(e.grupo)} · ${e.tipo === 'multi' ? 'multiarticular' : 'monoarticular'} · ${EQUIP[e.equipamento] || e.equipamento}${e.estilo !== 'academia' ? ' · ' + e.estilo : ''}${e.medida === 'tempo' ? ' · por tempo' : ''}</small>${S.videos?.[e.id] ? '<span class="tag-v">▶ teu vídeo</span>' : ''}</button>
     <details class="manual"><summary>Teu vídeo</summary><form class="form-video" data-video="${e.id}"><input type="url" placeholder="https://..." value="${esc(S.videos?.[e.id] || '')}" aria-label="Link do vídeo de ${esc(e.nome)}"><button class="btn sec" type="submit">Salvar</button></form></details>
   </div>`).join('') || '<p class="vazio">Nenhum exercício encontrado.</p>'}</div>`;
 }
@@ -3372,8 +3491,8 @@ function telaExecucao(a) {
   const u = ultimaExecucao(a, id);
   // dica no campo: o que ele fez na mesma série da última vez; se for a primeira vez, o alvo do dia
   const dica = (j, alvo) => (u?.series?.[j]?.reps ? String(u.series[j].reps) : alvo);
-  const linha = (cls, rot, j, sr, alvo, attr, okAttr) => `<div class="serie ${cls} ${sr.ok ? 'ok' : ''}"><span class="sn">${rot}</span><input type="number" inputmode="numeric" aria-label="${rot}: repetições" ${attr}="${i}|${j}|reps" value="${sr.reps ?? ''}" placeholder="${alvo}"><span class="x">×</span><input type="number" inputmode="decimal" step="0.5" aria-label="${rot}: carga em kg" ${attr}="${i}|${j}|kg" value="${sr.kg ?? ''}" placeholder="kg"><button class="ck ${okAttr === 'data-ok' && ui.pop === `s${i}|${j}` ? 'pop' : ''}" ${okAttr}="${i}|${j}" aria-label="${rot} feita" aria-pressed="${!!sr.ok}">${sr.ok ? '✓' : ''}</button></div>`;
-  const cabSerie = '<div class="serie cab" aria-hidden="true"><span></span><small>repetições</small><span></span><small>kg</small><span></span></div>';
+  const linha = (cls, rot, j, sr, alvo, attr, okAttr) => `<div class="serie ${cls} ${sr.ok ? 'ok' : ''}"><span class="sn">${rot}</span><input type="number" inputmode="numeric" aria-label="${rot}: repetições" ${attr}="${i}|${j}|reps" value="${sr.reps ?? ''}" placeholder="${alvo}"><span class="x">×</span><input type="number" inputmode="decimal" step="0.5" aria-label="${rot}: carga em kg" ${attr}="${i}|${j}|kg" value="${sr.kg ?? ''}" placeholder="${ehCorpo(id) && cls !== 'aq' ? '+kg' : 'kg'}"><button class="ck ${okAttr === 'data-ok' && ui.pop === `s${i}|${j}` ? 'pop' : ''}" ${okAttr}="${i}|${j}" aria-label="${rot} feita" aria-pressed="${!!sr.ok}">${sr.ok ? '✓' : ''}</button></div>`;
+  const cabSerie = `<div class="serie cab" aria-hidden="true"><span></span><small>${ehTempo(id) ? 'segundos' : 'repetições'}</small><span></span><small>${ehCorpo(id) ? 'kg extra' : 'kg'}</small><span></span></div>`;
   const feitoEx = (k) => x.series[k].every((q) => q.ok);
   return `<button class="voltar" data-cancelar-exec>‹ Sair do treino</button>
   ${x.confirmarSair ? `<div class="recado crit"><b>Descartar este treino?</b><span>O que tu anotou some. Se só quer dar uma pausa, pode fechar o app: o treino fica guardado aqui.</span><div class="acoes"><button class="btn" data-sair-nao>Continuar treinando</button><button class="btn sec" data-sair-sim>Descartar</button></div></div>` : ''}
@@ -3384,9 +3503,12 @@ function telaExecucao(a) {
   <div class="descanso" id="descanso" ${x.descanso ? '' : 'hidden'}></div>
   <section class="cartao ex foco">
     <div class="ex-cab"><span class="num">${i + 1}</span><b>${esc(M.EX[id].nome)}</b><button class="btn sec mini" data-info="${id}">Como fazer</button></div>
-    <div class="chips"><span>${e.series} séries</span><span>${repsTxt(e.reps)} reps</span><span>descanso ${CFG().descanso_seg >= 60 ? fmt(CFG().descanso_seg / 60, 1).replace(',0', '') + ' min' : CFG().descanso_seg + ' s'}</span><span>${esc(M.EX[id].grupo)}</span></div>
-    ${u ? `<p class="ultima">Última vez: ${esc(resumoSeries(u.series))}</p>` : ''}
-    ${e.carga_sugerida_kg ? '' : `<p class="dica">💡 Escolha um peso que você consiga fazer ${repsTxt(e.reps)} vezes com boa técnica. O app aprende e sugere os próximos.</p>`}
+    <div class="chips"><span>${e.series} séries</span><span>${repsUn(id, e.reps)}</span><span>descanso ${CFG().descanso_seg >= 60 ? fmt(CFG().descanso_seg / 60, 1).replace(',0', '') + ' min' : CFG().descanso_seg + ' s'}</span><span>${esc(M.EX[id].grupo)}</span></div>
+    ${u ? `<p class="ultima">Última vez: ${esc(resumoSeries(u.series, id))}</p>` : ''}
+    ${ehTempo(id) ? `<p class="dica">⏱ Segure de ${repsTxt(e.reps)} segundos e anote quanto aguentou.</p>`
+      : ehCorpo(id) ? '<p class="dica">💪 Usa o peso do teu corpo. Se colocar colete ou anilha, anote o peso extra em kg.</p>'
+      : e.carga_sugerida_kg ? (M.EX[id].fatorCorporal ? '<p class="nota">Fez sem peso? Anote 0 kg: o app conta o peso do teu corpo.</p>' : '')
+      : `<p class="dica">💡 Escolha um peso que você consiga fazer ${repsTxt(e.reps)} vezes com boa técnica. O app aprende e sugere os próximos.${M.EX[id].fatorCorporal ? ' Fez sem peso? Anote 0 kg.' : ''}</p>`}
     ${cabSerie}
     ${(x.aq[i] || []).length ? `<div class="bloco-aq"><small>🔸 Aquecimento: leve, só para preparar</small>${x.aq[i].map((sr, j) => linha('aq', `Aq ${j + 1}`, j, sr, e.aquecimento[j].reps, 'data-a', 'data-aok')).join('')}</div>` : ''}
     ${x.series[i].map((sr, j) => linha('', `Série ${j + 1}`, j, sr, dica(j, String(e.reps[1])), 'data-s', 'data-ok')).join('')}
@@ -3432,7 +3554,7 @@ function telaSemanaPlano(a) {
     const feito = p.modo === 'frequencia' ? k < feitos.length : feitos.some((t) => t.data === dt);
     const hoje = dt === HOJE || (p.modo === 'frequencia' && k === feitos.length);
     return `<details class="cartao dia-plano ${feito ? 'feito' : ''} ${hoje ? 'hoje' : ''}" ${hoje ? 'open' : ''}><summary><span class="st">${feito ? '✓' : hoje ? '▶' : k + 1}</span><span><b>${dt ? `${M.NOME_DIA[s.dia]}` : `Treino ${k + 1}`}${hoje && !feito ? ' · hoje' : ''}</b><small>${esc(s.grupo)} · ~${s.tempo_estimado_min} min</small></span></summary>
-      <ul class="exs-plano">${s.exercicios.map((x) => `<li><button class="ex-linha" data-info="${x.id}"><span><b>${esc(x.nome)}</b><small>${x.series} × ${repsTxt(x.reps)}${x.carga_sugerida_kg ? ` · ${kgFmt(x.carga_sugerida_kg)} kg` : ''}</small></span><span class="info-b">ⓘ</span></button></li>`).join('')}</ul></details>`;
+      <ul class="exs-plano">${s.exercicios.map((x) => `<li><button class="ex-linha" data-info="${x.id}"><span><b>${esc(x.nome)}</b><small>${x.series} × ${repsUn(x.id, x.reps)}${x.carga_sugerida_kg ? ` · ${kgFmt(x.carga_sugerida_kg)} kg` : ''}</small></span><span class="info-b">ⓘ</span></button></li>`).join('')}</ul></details>`;
   }).join('')}`;
 }
 function telaPerfilAluno(a) {
@@ -3532,6 +3654,7 @@ document.addEventListener('click', (ev) => {
   else if (d.info) { ui.info = d.info; }
   else if (d.fecharInfo !== undefined) { ui.info = null; }
   else if (d.grupoEx !== undefined) { ui.grupoEx = d.grupoEx; }
+  else if (d.estiloEx !== undefined) { ui.estiloEx = d.estiloEx; }
   else if (d.irEx !== undefined) { ui.exec.atual = Math.max(0, Math.min(ui.exec.s.exercicios.length - 1, +d.irEx)); ui.exec.confirmarFim = false; ui.rolarTopo = true; window.scrollTo(0, 0); }
   else if (t.id === 'pular-checkin') { ui.exec.fase = 'exec'; ui.checkin = null; ui.rolarTopo = true; }
   else if (d.fichaAba && !d.ficha) { ui.fichaAba = d.fichaAba; ui.editando = null; }
@@ -3805,7 +3928,7 @@ document.addEventListener('submit', (ev) => {
       registrarTreino(a, {
         data: x.data || HOJE, semana: semanaProg(a, x.data || HOJE), tipo: x.s.tipo, grupo: x.s.grupo, intensidade: x.s.intensidade, borg_esperado: x.s.borg_esperado,
         tempo: num('pt-tempo'), borg: x.borg, fc: num('pt-fc'), obs: $('#pt-obs').value,
-        exercicios: x.s.exercicios.map((e, i) => ({ id: x.ids[i], nome: M.EX[x.ids[i]].nome, series: x.series[i].filter((q) => q.reps).map((q) => ({ ...q, ok: true })), aquecimento: (x.aq[i] || []).filter((q) => q.reps || q.ok) })),
+        exercicios: x.s.exercicios.map((e, i) => ({ id: x.ids[i], nome: M.EX[x.ids[i]].nome, series: M.completarCargaCorporal(x.ids[i], x.series[i].filter((q) => q.reps).map((q) => ({ ...q, ok: true })), a.avaliacao?.entrada?.massa_corporal), aquecimento: (x.aq[i] || []).filter((q) => q.reps || q.ok) })),
       });
       ui.aviso = x.retro ? `Treino de ${diaBR(x.data).toLowerCase()} registrado! 🎉` : 'Treino registrado! 🎉'; ui.exec = null; ui.rolarTopo = true; window.scrollTo(0, 0);
     } catch (err) { ui.aviso = err.message; }
