@@ -516,6 +516,7 @@ h3{font-size:22px}
 .cab-ficha h2,.cab-lista h2{text-transform:none}
 .sec-tit{text-transform:none;letter-spacing:0;font:700 20px/1.1 var(--disp);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.serie .ck.pop{animation:none}.btn.grande{transition:none}}
+.retro{display:grid;gap:4px;margin-top:16px;padding:14px;border:1.5px dashed var(--line);border-radius:18px}.retro span{color:var(--mute);font-size:15px}.retro .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -1279,6 +1280,7 @@ var Motor = (() => {
     exercicios_por_treino: 6,
     aquecimento_ex1: 2,
     aquecimento_ex2: 1,
+    descanso_seg: 120,
     progressao_sup_pct: 2.5,
     progressao_inf_pct: 5,
     peso_carga: 0.7,
@@ -1304,6 +1306,7 @@ var Motor = (() => {
     r.exercicios_por_treino = Math.round(lim(r.exercicios_por_treino, 2, 12, 6));
     r.aquecimento_ex1 = Math.round(lim(r.aquecimento_ex1, 0, 3, 2));
     r.aquecimento_ex2 = Math.round(lim(r.aquecimento_ex2, 0, 2, 1));
+    r.descanso_seg = Math.round(lim(r.descanso_seg, 30, 300, 120) / 15) * 15;
     r.progressao_sup_pct = lim(r.progressao_sup_pct, 0, 20, 2.5);
     r.progressao_inf_pct = lim(r.progressao_inf_pct, 0, 20, 5);
     r.peso_carga = lim(r.peso_carga, 0.5, 1, 0.7);
@@ -3055,6 +3058,7 @@ const INFO_CFG = {
   mista: 'Quantas semanas dura o ciclo da periodização Mista. Com 12 semanas, cada fase (resistência, hipertrofia, força) fica mais tempo; com 8, o ciclo é mais curto e o aluno é reavaliado antes.',
   expt: 'Quantos exercícios cada treino tem quando tu não montas a lista na mão. Dá para mudar treino a treino na ficha do aluno. Treinos com 5 a 8 exercícios costumam caber em 45–70 minutos.',
   aq1: 'Séries leves antes das séries de trabalho do primeiro exercício do treino, com carga crescente (2 séries: 6 reps a 40% e 6 reps a 80% da carga do dia). Preparam o movimento e melhoram o desempenho nas séries seguintes sem cansar (Ribeiro et al., 2014; 2020). Não contam nos cálculos de carga e volume.',
+  desc: 'Tempo do cronômetro que aparece para o aluno depois de cada série (de aquecimento ou de trabalho). Começa sozinho quando ele marca a série como feita.',
   aq2: 'Série leve antes do segundo exercício (6 reps a 60% da carga do dia). Do terceiro em diante o corpo já está aquecido. Não conta nos cálculos.',
   pollock: 'O nível de aptidão junta %gordura e VO₂máx. "A mais baixa" é mais conservadora: se um dos dois estiver baixo, o nível fica baixo e o app sugere a periodização Reversa. "A média" equilibra os dois.',
   prog: 'Quanto a carga sobe quando o aluno faz todas as séries no topo das repetições e o esforço está dentro do esperado. A ACSM (2009) recomenda 2–10%; aqui o padrão é 2,5% para superiores e 5% para inferiores, que suportam aumentos maiores.',
@@ -3082,6 +3086,7 @@ function telaConfig() {
       <div class="campo"><div class="rot"><label for="cf-mista">Duração da periodização Mista</label>${info(INFO_CFG.mista)}</div><select id="cf-mista"><option value="8" ${c.mista_semanas === 8 ? 'selected' : ''}>8 semanas</option><option value="12" ${c.mista_semanas === 12 ? 'selected' : ''}>12 semanas</option></select></div>
       ${num('expt', 'Exercícios por treino (2 a 12)', c.exercicios_por_treino, 'min="2" max="12"', INFO_CFG.expt)}
       <div class="linha2">${num('aq1', 'Aquecimento no 1º exercício (séries)', c.aquecimento_ex1, 'min="0" max="3"', INFO_CFG.aq1)}${num('aq2', 'Aquecimento no 2º exercício (séries)', c.aquecimento_ex2, 'min="0" max="2"', INFO_CFG.aq2)}</div>
+      <div class="linha2">${num('desc', 'Descanso entre séries (segundos)', c.descanso_seg, 'min="30" max="300" step="15"', INFO_CFG.desc)}</div>
       <div class="campo"><div class="rot"><label for="cf-pollock">Nível de aptidão: como combinar %gordura e VO₂máx</label>${info(INFO_CFG.pollock)}</div><select id="cf-pollock"><option value="pior" ${c.nivel_geral_regra === 'pior' ? 'selected' : ''}>A mais baixa entre os dois</option><option value="media" ${c.nivel_geral_regra === 'media' ? 'selected' : ''}>A média dos dois</option></select></div>
       ${tit('Progressão de carga', INFO_CFG.prog)}
       <div class="linha2">${num('psup', 'Superiores (%)', c.progressao_sup_pct, 'min="0" max="20" step="0.5"')}${num('pinf', 'Inferiores (%)', c.progressao_inf_pct, 'min="0" max="20" step="0.5"')}</div>
@@ -3117,6 +3122,32 @@ function aplicarConfig(nova) {
   atualizarSugestoes();
 }
 
+// ---------- começar um treino (hoje ou um dos dois dias anteriores) ----------
+// repetições em branco: o aluno anota quantas fez; a carga vem sugerida
+function novoExec(a, s, data, retro = false) {
+  ui.exec = { s, inicio: Date.now(), fase: 'exec', ids: s.exercicios.map((e) => e.id),
+    series: s.exercicios.map((e) => Array.from({ length: e.series }, () => ({ reps: null, kg: e.carga_sugerida_kg ?? null, ok: false }))),
+    aq: s.exercicios.map((e) => (e.aquecimento || []).map((q) => ({ reps: null, kg: q.carga_kg, ok: false }))), atual: 0,
+    data, aluno: a.id, pausado: 0, visto: Date.now(), retro, tempo: retro ? s.tempo_estimado_min : undefined };
+  ui.rolarTopo = true; window.scrollTo(0, 0);
+}
+// dias que ainda dá para anotar: ontem e anteontem, sem treino registrado e dentro do programa
+const diasParaAnotar = (a) => [1, 2].map((n) => addDias(HOJE, -n)).filter((dt) => dt >= a.prescricao.inicio && !a.treinos.some((t) => t.data === dt));
+// treinos da semana daquele dia; o primeiro é o que estava previsto para ele
+function treinosPossiveis(a, dt) {
+  const lista = sessoesDaSemana(a, semanaProg(a, dt), dt), previsto = sessaoDoDia(a, dt);
+  const i = previsto ? lista.findIndex((s) => s.grupo === previsto.grupo && s.tipo === previsto.tipo) : -1;
+  return i > 0 ? [lista[i], ...lista.filter((_, k) => k !== i)] : lista;
+}
+function cartaoRetro(a) {
+  const dt = ui.retro.data, op = treinosPossiveis(a, dt);
+  return `<button class="voltar" data-retro-fechar>‹ Voltar</button>
+  <section class="cartao"><h3>Qual treino tu fez ${diaBR(dt).toLowerCase()}, ${dataBR(dt)}?</h3>
+    <p class="sub">Escolhe e anota as séries como se fosse agora. Ele entra no teu histórico com a data certa.</p>
+    <div class="lista">${op.map((s, k) => `<button class="atencao ${k === 0 ? 'alta' : 'info'}" data-retro-ini="${k}"><span class="tx"><b>${esc(s.grupo)}</b><small>${k === 0 ? 'o previsto para esse dia · ' : ''}${s.exercicios.length} exercícios</small></span><span class="seta">›</span></button>`).join('')}</div>
+  </section>`;
+}
+
 // ---------- treino em andamento guardado no aparelho ----------
 // Cada toque e cada número digitado fica salvo. Fechar o site, trocar de app ou ficar horas fora não perde nada.
 const PAUSA_MIN = 5 * 60000; // fora do app por mais de 5 min conta como pausa, não como tempo de treino
@@ -3143,7 +3174,7 @@ function restaurarExec() {
   retomarRelogio(x);
   S.alunoAtual = x.aluno; S.papel = 'aluno';
   ui.exec = x; ui.checkin = g.checkin; ui.tela = 'hoje';
-  ui.aviso = dias ? `Teu treino de ${diaBR(x.data).toLowerCase()} ficou aberto. Termina de anotar e finaliza 💪` : 'Teu treino continua de onde parou 💪';
+  ui.aviso = x.retro ? `Continuando a anotar o treino de ${diaBR(x.data).toLowerCase()}.` : dias ? `Teu treino de ${diaBR(x.data).toLowerCase()} ficou aberto. Termina de anotar e finaliza 💪` : 'Teu treino continua de onde parou 💪';
 }
 
 // ---------- mapa do corpo e ficha do exercício ----------
@@ -3275,6 +3306,7 @@ function cartaoCheckin(a) {
     return `<div class="ponto ${feito ? 'feito' : plan ? 'plan' : ''} ${dt === HOJE ? 'hoje' : ''}"><i>${feito ? '✓' : ''}</i><span>${M.NOME_DIA[dd].slice(0, 3)}</span></div>`; }).join('')}</div>`;
 }
 function telaHoje(a) {
+  if (!ui.exec && ui.retro) return cartaoRetro(a);
   if (ui.exec) return ui.exec.fase === 'checkin' ? `<button class="voltar" data-cancelar-exec>‹ Voltar</button>${cartaoCheckin(a)}` : telaExecucao(a);
   const feito = a.treinos.find((t) => t.data === HOJE);
   let s = sessaoDoDia(a, HOJE), quando = HOJE;
@@ -3301,6 +3333,7 @@ function telaHoje(a) {
     <ol class="exs">${s.exercicios.map((x) => `<li><button class="ex-linha" data-info="${x.id}"><span><b>${esc(x.nome)}</b><small>${x.aquecimento.length ? `${x.aquecimento.length} de aquecimento + ` : ''}${x.series} séries${x.carga_sugerida_kg ? ` · ${kgFmt(x.carga_sugerida_kg)} kg` : ''}</small></span><span class="info-b" aria-label="Como fazer">ⓘ</span></button></li>`).join('')}</ol>
     ${quando === HOJE ? `<button class="btn largo grande" id="iniciar">Começar treino 🚀</button>${ck ? `<p class="nota centro">Check-in feito ✅ · <button class="link" id="refazer-checkin">refazer</button></p>` : ''}` : '<p class="nota pad">Hoje é dia de descanso. Recuperar também faz parte! 😌</p>'}
   </section>` : !feito ? '<div class="vazio">Sem treino marcado nos próximos dias. Fala com teu instrutor 😉</div>' : ''}
+  ${diasParaAnotar(a).length ? `<section class="retro"><b>Treinou e não anotou?</b><span>Dá para registrar até dois dias atrás.</span><div class="acoes">${diasParaAnotar(a).map((dt) => `<button class="btn sec" data-retro="${dt}">${dt === addDias(HOJE, -1) ? 'Ontem' : 'Anteontem'} · ${diaBR(dt).slice(0, 3).toLowerCase()} ${dataBR(dt).slice(0, 5)}</button>`).join('')}</div></section>` : ''}
   ${kgSem ? `<p class="curio">Nesta semana você já levantou ${comparaKg(kgSem) || kgFmt(kgSem) + ' kg'}!</p>` : ''}`;
 }
 function cartaoResultado(t) {
@@ -3326,7 +3359,7 @@ function telaExecucao(a) {
       <fieldset class="esforco"><legend>Quão puxado foi o treino?</legend>
         <div class="esf">${ESFORCO.map(([v, em, t]) => `<button type="button" class="op ${x.borg === v ? 'on' : ''}" data-esforco="${v}" aria-pressed="${x.borg === v}"><b>${em}</b><span>${t}</span></button>`).join('')}</div>
       </fieldset>
-      <label>Quanto tempo durou? (min)<input id="pt-tempo" type="number" min="1" max="300" value="${x.tempo ?? Math.max(min, 1)}"></label>
+      <label>Quanto tempo durou? (min)${x.retro ? ' <small>(mais ou menos)</small>' : ''}<input id="pt-tempo" type="number" min="1" max="300" value="${x.tempo ?? Math.max(min, 1)}"></label>
       <details class="opc"><summary>Tenho a frequência cardíaca média (opcional)</summary><label>FC média (bpm)<input id="pt-fc" type="number" min="40" max="220" placeholder="ex.: 130"></label></details>
       <label>Quer deixar um recado pro teu instrutor?<input id="pt-obs" type="text" placeholder="ex.: senti o ombro no supino"></label>
       <button class="btn largo grande" type="submit" ${x.borg ? '' : 'disabled'}>Salvar treino 🎉</button>
@@ -3344,14 +3377,14 @@ function telaExecucao(a) {
   const feitoEx = (k) => x.series[k].every((q) => q.ok);
   return `<button class="voltar" data-cancelar-exec>‹ Sair do treino</button>
   ${x.confirmarSair ? `<div class="recado crit"><b>Descartar este treino?</b><span>O que tu anotou some. Se só quer dar uma pausa, pode fechar o app: o treino fica guardado aqui.</span><div class="acoes"><button class="btn" data-sair-nao>Continuar treinando</button><button class="btn sec" data-sair-sim>Descartar</button></div></div>` : ''}
-  <div class="exec-cab"><div><h2>${esc(x.s.grupo)}</h2><span class="relogio" id="relogio">${min} min</span></div>
+  <div class="exec-cab"><div><h2>${esc(x.s.grupo)}</h2>${x.retro ? `<span class="relogio">${diaBR(x.data).slice(0, 3).toLowerCase()} ${dataBR(x.data).slice(0, 5)}</span>` : `<span class="relogio" id="relogio">${min} min</span>`}</div>
     <div class="progresso" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${feitas}"><i style="width:${total ? (100 * feitas) / total : 0}%"></i></div><small>${feitas} de ${total} séries feitas</small>
     <div class="bolinhas" role="tablist" aria-label="Exercícios">${x.s.exercicios.map((_, k) => `<button role="tab" class="bol ${k === i ? 'at' : ''} ${feitoEx(k) ? 'ok' : ''}" data-ir-ex="${k}" aria-selected="${k === i}" aria-label="Exercício ${k + 1}">${feitoEx(k) ? '✓' : k + 1}</button>`).join('')}</div>
   </div>
   <div class="descanso" id="descanso" ${x.descanso ? '' : 'hidden'}></div>
   <section class="cartao ex foco">
     <div class="ex-cab"><span class="num">${i + 1}</span><b>${esc(M.EX[id].nome)}</b><button class="btn sec mini" data-info="${id}">Como fazer</button></div>
-    <div class="chips"><span>${e.series} séries</span><span>${repsTxt(e.reps)} reps</span><span>descanso ${e.descanso_seg[0] >= 60 ? fmt(e.descanso_seg[0] / 60, 1).replace(',0', '') + ' min' : e.descanso_seg[0] + ' s'}</span><span>${esc(M.EX[id].grupo)}</span></div>
+    <div class="chips"><span>${e.series} séries</span><span>${repsTxt(e.reps)} reps</span><span>descanso ${CFG().descanso_seg >= 60 ? fmt(CFG().descanso_seg / 60, 1).replace(',0', '') + ' min' : CFG().descanso_seg + ' s'}</span><span>${esc(M.EX[id].grupo)}</span></div>
     ${u ? `<p class="ultima">Última vez: ${esc(resumoSeries(u.series))}</p>` : ''}
     ${e.carga_sugerida_kg ? '' : `<p class="dica">💡 Escolha um peso que você consiga fazer ${repsTxt(e.reps)} vezes com boa técnica. O app aprende e sugere os próximos.</p>`}
     ${cabSerie}
@@ -3575,14 +3608,16 @@ document.addEventListener('click', (ev) => {
   else if (d.limparAjuste) { delete aluno(d.limparAjuste).ajustes[semanaProg(aluno(d.limparAjuste), HOJE)]; ui.aviso = 'Ajuste removido.'; }
   else if (t.id === 'criar-aluno') { ev.preventDefault(); criarAluno(); }
   else if (t.id === 'iniciar') {
-    const a = aluno(S.alunoAtual), s = sessaoDoDia(a, HOJE);
-    // repetições em branco: o aluno anota quantas fez; a carga vem sugerida
-    ui.exec = { s, inicio: Date.now(), fase: 'exec', ids: s.exercicios.map((e) => e.id),
-      series: s.exercicios.map((e) => Array.from({ length: e.series }, () => ({ reps: null, kg: e.carga_sugerida_kg ?? null, ok: false }))),
-      aq: s.exercicios.map((e) => (e.aquecimento || []).map((q) => ({ reps: null, kg: q.carga_kg, ok: false }))), atual: 0,
-      data: HOJE, aluno: a.id, pausado: 0, visto: Date.now() };
+    const a = aluno(S.alunoAtual);
+    novoExec(a, sessaoDoDia(a, HOJE), HOJE);
     if (!checkinDe(a, HOJE)) { ui.exec.fase = 'checkin'; ui.checkin = null; }
-    ui.rolarTopo = true; window.scrollTo(0, 0);
+  }
+  else if (d.retro) { ui.retro = { data: d.retro }; ui.rolarTopo = true; window.scrollTo(0, 0); }
+  else if (d.retroFechar !== undefined) { ui.retro = null; }
+  else if (d.retroIni !== undefined) {
+    const a = aluno(S.alunoAtual), dt = ui.retro.data, s = treinosPossiveis(a, dt)[+d.retroIni];
+    ui.retro = null; novoExec(a, s, dt, true);
+    ui.aviso = `Anotando o treino de ${diaBR(dt).toLowerCase()}, ${dataBR(dt)}.`;
   }
   else if (d.ok) {
     const [i, j] = d.ok.split('|').map(Number), sr = ui.exec.series[i][j];
@@ -3592,9 +3627,9 @@ document.addEventListener('click', (ev) => {
       if (sr.reps == null) sr.reps = u?.series?.[j]?.reps || ex.reps[1];
       if (sr.kg == null && u?.series?.[j]?.kg != null && ui.exec.ids[i] === ex.id) sr.kg = u.series[j].kg;
     }
-    if (sr.ok) { const seg = ui.exec.s.exercicios[i].descanso_seg[0]; ui.exec.descanso = { fim: Date.now() + seg * 1000, seg }; }
+    if (sr.ok && !ui.exec.retro) { const seg = CFG().descanso_seg; ui.exec.descanso = { fim: Date.now() + seg * 1000, seg }; }
   }
-  else if (d.aok) { const [i, j] = d.aok.split('|').map(Number), sr = ui.exec.aq[i][j]; sr.ok = !sr.ok; if (sr.ok && sr.reps == null) sr.reps = ui.exec.s.exercicios[i].aquecimento[j].reps; if (sr.ok) ui.exec.descanso = { fim: Date.now() + 45000, seg: 45 }; }
+  else if (d.aok) { const [i, j] = d.aok.split('|').map(Number), sr = ui.exec.aq[i][j]; sr.ok = !sr.ok; if (sr.ok && sr.reps == null) sr.reps = ui.exec.s.exercicios[i].aquecimento[j].reps; if (sr.ok && !ui.exec.retro) { const seg = CFG().descanso_seg; ui.exec.descanso = { fim: Date.now() + seg * 1000, seg }; } }
   else if (d.pularDescanso !== undefined) { ui.exec.descanso = null; }
   else if (t.id === 'finalizar') {
     const vazias = ui.exec.series.reduce((n, l) => n + l.filter((q) => !q.reps).length, 0);
@@ -3739,7 +3774,7 @@ document.addEventListener('submit', (ev) => {
   if (f.id === 'form-config') {
     const v = (id) => +$('#cf-' + id).value;
     const borg = Object.fromEntries(Object.keys(CFG().borg).map((k) => [k, [v('b-' + k + '-0'), v('b-' + k + '-1')]]));
-    aplicarConfig({ mista_semanas: v('mista'), exercicios_por_treino: v('expt'), aquecimento_ex1: v('aq1'), aquecimento_ex2: v('aq2'), nivel_geral_regra: $('#cf-pollock').value, progressao_sup_pct: v('psup'), progressao_inf_pct: v('pinf'), peso_carga: v('peso') / 100, prontidao_limite: v('plim'), prontidao_ajuste_pct: v('paj'), sono_minimo_h: v('sono'),
+    aplicarConfig({ mista_semanas: v('mista'), exercicios_por_treino: v('expt'), aquecimento_ex1: v('aq1'), aquecimento_ex2: v('aq2'), descanso_seg: v('desc'), nivel_geral_regra: $('#cf-pollock').value, progressao_sup_pct: v('psup'), progressao_inf_pct: v('pinf'), peso_carga: v('peso') / 100, prontidao_limite: v('plim'), prontidao_ajuste_pct: v('paj'), sono_minimo_h: v('sono'),
       volume_min: v('vmin'), volume_max: v('vmax'), monotonia_max: v('mono'), semanas_reavaliacao: v('reav'), strain_max: v('smax'), strain_critico: v('scrit'), compliance_min: v('cmin'), compliance_critico: v('ccrit'), diferenca_borg_max: v('dborg'), borg });
     ui.aviso = 'Configurações salvas.';
   } else if (f.classList.contains('tpl')) {
@@ -3772,7 +3807,7 @@ document.addEventListener('submit', (ev) => {
         tempo: num('pt-tempo'), borg: x.borg, fc: num('pt-fc'), obs: $('#pt-obs').value,
         exercicios: x.s.exercicios.map((e, i) => ({ id: x.ids[i], nome: M.EX[x.ids[i]].nome, series: x.series[i].filter((q) => q.reps).map((q) => ({ ...q, ok: true })), aquecimento: (x.aq[i] || []).filter((q) => q.reps || q.ok) })),
       });
-      ui.exec = null; ui.aviso = 'Treino registrado! 🎉'; ui.rolarTopo = true; window.scrollTo(0, 0);
+      ui.aviso = x.retro ? `Treino de ${diaBR(x.data).toLowerCase()} registrado! 🎉` : 'Treino registrado! 🎉'; ui.exec = null; ui.rolarTopo = true; window.scrollTo(0, 0);
     } catch (err) { ui.aviso = err.message; }
   } else return;
   salvar(); render();
