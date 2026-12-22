@@ -2394,7 +2394,8 @@ const separar = (a, chaves) => Object.fromEntries(Object.entries(a).filter(([k])
 const semChaves = (a, chaves) => Object.fromEntries(Object.entries(a).filter(([k]) => !chaves.includes(k)));
 const parteAluno = (a) => ({ treinos: a.treinos || [], checkins: a.checkins || [], gostos: a.gostos || {}, pedido_frequencia: a.pedido_frequencia || null });
 const souAlunoConta = () => conta.perfil?.tipo_perfil === 'aluno';
-const jsonFicha = (a) => JSON.stringify(souAlunoConta() ? parteAluno(a) : semChaves(a, CHAVES_ALUNO));
+const dadosDoInstrutor = (a) => (conta.vinculos[a.id] ? semChaves(a, CHAVES_ALUNO) : a); // sem aluno ligado, o instrutor anota tudo
+const jsonFicha = (a) => JSON.stringify(souAlunoConta() ? parteAluno(a) : dadosDoInstrutor(a));
 const conviteDaUrl = () => {
   try { const c = new URLSearchParams(location.search).get('convite'); if (c) { localStorage.setItem('apptreino-convite', c); history.replaceState(null, '', location.pathname); } } catch { /* ok */ }
   try { return localStorage.getItem('apptreino-convite') || ''; } catch { return ''; }
@@ -2508,7 +2509,7 @@ async function contaGravar() {
         const j = jsonFicha(a);
         if (conta.escritos[a.id] === j) continue;
         mudou = true; conta.estado = 'salvando'; mostrarArmaz();
-        const { error } = await SB.from('fichas_app').upsert({ id: a.id, id_instrutor: conta.uid, dados: semChaves(a, CHAVES_ALUNO) }, { onConflict: 'id' });
+        const { error } = await SB.from('fichas_app').upsert({ id: a.id, id_instrutor: conta.uid, dados: dadosDoInstrutor(a) }, { onConflict: 'id' });
         if (error) throw error;
         conta.escritos[a.id] = j;
       }
@@ -2546,7 +2547,7 @@ async function contaPuxar() {
     conta.vinculos[f.id] = !!f.id_aluno;
     if (!local) { mudou = true; conta.escritos[f.id] = jsonFicha(remoto); return remoto; }
     const sujo = conta.escritos[f.id] !== jsonFicha(local);
-    const minhas = aluno ? CHAVES_ALUNO : Object.keys(local).filter((k) => !CHAVES_ALUNO.includes(k));
+    const minhas = aluno ? CHAVES_ALUNO : Object.keys(local).filter((k) => !f.id_aluno || !CHAVES_ALUNO.includes(k));
     const final = sujo ? { ...semChaves(remoto, minhas), ...separar(local, minhas), id: f.id } : remoto;
     if (!sujo) conta.escritos[f.id] = jsonFicha(final);
     if (JSON.stringify(final) !== JSON.stringify(local)) mudou = true;
@@ -3443,6 +3444,7 @@ function telaHoje(a) {
     <div class="hero-chips">${seq ? `<span>🔥 ${seq} ${seq === 1 ? 'semana' : 'semanas'} seguida${seq === 1 ? '' : 's'}</span>` : '<span>✨ Bora começar a sequência!</span>'}<span>🏋️ ${semana.length} de ${meta} na semana</span></div>
     ${pontosSemana(a)}
   </section>
+  ${SB && !souAlunoConta() && conta.vinculos[a.id] ? `<div class="recado crit"><b>Prévia do app de ${esc(a.nome.split(' ')[0])}</b><span>Ele registra os treinos pelo celular dele, então o que tu anotar aqui não é salvo.</span></div>` : ''}
   ${alertasAluno(a).map(([t, m]) => `<div class="recado"><b>${esc(t)}</b><span>${esc(m)}</span></div>`).join('')}
   ${feito ? cartaoResultado(feito) : ''}
   ${!feito && ck && ui.editarCheckin ? cartaoCheckin(a) : ''}
