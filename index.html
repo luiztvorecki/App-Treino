@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>App Treino Protótipo</title>
+<title>SYKON</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23161618'/%3E%3Cg transform='translate(0 33)' fill='%23E0101B' stroke='%23E0101B' stroke-width='2' stroke-linejoin='round'%3E%3Cpolygon points='44,2 118,2 104,14 56,14 46,24 32,24'/%3E%3Cpolygon points='60,22 98,22 106,30 84,52 68,52 86,34 50,34'/%3E%3Cpolygon points='20,40 72,40 62,50 8,50'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#161618">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,800;1,900&display=swap" rel="stylesheet">
 <style>
 /* Tema atual: ver o bloco TEMA ANILHA no fim deste estilo (as camadas de cima são a base que ele ajusta). */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--sky:light-dark(#4fb3e8,#16405f);--sky2:light-dark(#e6f4fc,#12263b);--sur:light-dark(#f5f9fc,#102033);--line:light-dark(#d6e3ee,#24384f);--mute:light-dark(#4d6178,#9db0c4);--or:#ff7a1a;--orInk:light-dark(#b34a00,#ffa25e);--ok:light-dark(#1f8a5b,#4fd39a);--crit:light-dark(#c4261d,#ff6b62)}
@@ -286,12 +288,12 @@ body.modo-aluno h2{font-size:clamp(26px,6vw,32px)}
 /* ---------- tema: vermelho escuro com linhas pretas ---------- */
 :root{--verm:light-dark(#d1121b,#ff4d4d);--verm2:light-dark(#9e0a10,#c4161c);--roxo:var(--verm);--rosa:light-dark(#9e0a10,#d1121b);
   --sky:light-dark(#d1121b,#9e0a10);--sky2:light-dark(#fde4e4,#3a0c0e);--tinta:light-dark(#fde4e4,#3a0c0e);--fundoA:light-dark(#faf5f5,#120708);
-  --mute:light-dark(#5c5252,#b9a9a9);--sur:light-dark(#fbf6f6,#1a0d0e);--line:light-dark(#141414,#000);--ink:light-dark(#141414,#f3eaea);--or:#d1121b;--orInk:light-dark(#b00f17,#ff8a80)}
+  --mute:light-dark(#5c5252,#b9a9a9);--sur:light-dark(#fbf6f6,#1a0d0e);--line:light-dark(#161618,#000);--ink:light-dark(#161618,#f3eaea);--or:#d1121b;--orInk:light-dark(#b00f17,#ff8a80)}
 .topo,body.modo-aluno .topo{background:linear-gradient(135deg,#e3141d,#a00b12);color:#fff;border-bottom:3px solid #000}
 .topo h1 small{opacity:.85}
 #abas button{color:#fff}#abas button[aria-current=true]{background:var(--bg);color:var(--ink);border:2px solid #000;border-bottom:0}
 body.modo-aluno #abas button[aria-current=true]{background:var(--fundoA)}
-.papel{background:rgba(0,0,0,.35);border:1px solid #000}.papel button{color:#fff}.papel button[aria-pressed=true]{background:#fff;color:#141414}
+.papel{background:rgba(0,0,0,.35);border:1px solid #000}.papel button{color:#fff}.papel button[aria-pressed=true]{background:#fff;color:#161618}
 #sel-aluno{border:2px solid #000}
 .painel,.cartao,.sug,.conquistas div,.ck-feito,.festa,.numeros div,.recado,.curio,.chips span,.vazio{border:1.5px solid var(--line)}
 .cartao .conquistas div{border-width:1px}
@@ -323,7 +325,7 @@ input,select,.op,.tog,.freq .op,.serie .ck{border-color:var(--line)}
 #abas button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}
 #abas .ic{font-size:20px;line-height:1}
 @media (max-width:760px){
-  #abas{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:20;background:#141414;border-top:3px solid #000;justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0}
+  #abas{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:20;background:#161618;border-top:3px solid #000;justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0}
   #abas button{flex:1;border-radius:12px;padding:6px 2px;color:#fff;border:0!important}
   #abas button[aria-current=true],body.modo-aluno #abas button[aria-current=true]{background:var(--verm);color:#fff}
   body{padding-bottom:84px}
@@ -429,7 +431,14 @@ h3{font-size:22px}
 /* topo: faixa de borracha com a marca */
 .topo,body.modo-aluno .topo{background:var(--borracha);border-bottom:3px solid var(--anilha);padding-top:10px}
 .marca{display:flex;align-items:center;gap:8px;font:italic 800 30px/1 var(--disp);color:#fff;margin-right:auto;letter-spacing:.01em}
-.marca .anilha{width:30px;height:30px;flex:none}
+.marca .logo-s{width:46px;height:auto;flex:none}
+.marca .wm{font:italic 900 26px/1 'Barlow',sans-serif;letter-spacing:.04em;color:#fff;transform:skewX(-6deg)}
+.marca .wm i{font-style:inherit;color:#E0101B}
+.logo-entrada{display:grid;justify-items:center;gap:6px;margin:8px 0 2px}
+.logo-entrada .logo-s{width:120px;height:auto}
+.logo-entrada .wm{font:italic 900 40px/1 'Barlow',sans-serif;letter-spacing:.05em;color:var(--ink);transform:skewX(-6deg)}
+.logo-entrada .wm i{font-style:inherit;color:#E0101B}
+.logo-entrada small{color:var(--mute);font-size:.85rem;letter-spacing:.02em}
 .papel{background:#000;border:1px solid #3a3a3f;border-radius:999px;padding:3px}
 .papel button{border-radius:999px;min-height:36px;padding:6px 14px;color:#cfcfd4}
 .papel button[aria-pressed=true]{background:var(--anilha);color:#fff}
@@ -519,12 +528,45 @@ h3{font-size:22px}
 .retro{display:grid;gap:4px;margin-top:16px;padding:14px;border:1.5px dashed var(--line);border-radius:18px}.retro span{color:var(--mute);font-size:15px}.retro .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 [hidden]{display:none!important}
 body.papel-fixo .papel{display:none!important}body.papel-fixo.modo-aluno #sel-aluno{display:none!important}
+/* LGPD */
+.consent{display:grid;gap:10px;margin:6px 0 4px}
+.marca-ck{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:.92rem;line-height:1.4;text-align:left}
+.marca-ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--verm)}
+.marca-ck.destaque{border:2px solid var(--verm);border-radius:12px;padding:10px}
+.marca-ck .link{display:inline;padding:0;font-size:inherit}
+.doc-legal h4{margin:16px 0 4px;font-size:1rem}
+.doc-legal p,.doc-legal li{font-size:.93rem;line-height:1.5;max-width:68ch}
+.doc-legal ul{padding-left:18px;margin:4px 0}
+.privacidade .acoes{flex-wrap:wrap;margin-bottom:8px}
+.acessos{list-style:none;padding:0;margin:6px 0;max-height:260px;overflow:auto}
+.acessos li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.acessos small{white-space:nowrap;opacity:.7}
+.btn.perigo{background:#000;color:#fff}
+.link.perigo{color:var(--verm);font-weight:700}
+.privacidade .alerta label{display:grid;gap:4px;margin:8px 0}
+/* gráfico de evolução */
+.graf{position:relative;margin:8px 0 4px}
+.graf svg{width:100%;height:auto;display:block;overflow:visible}
+.g-grade{stroke:var(--line);stroke-opacity:.18;stroke-width:1}
+.g-eixo{fill:currentColor;opacity:.62;font-size:11px;font-family:inherit}
+.g-linha{fill:none;stroke:var(--verm);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.g-pt{fill:var(--verm);stroke:var(--bg);stroke-width:2}
+.g-rot{fill:currentColor;font-size:12px;font-weight:700;font-family:inherit}
+.g-alvo{fill:transparent;cursor:pointer}
+.g-dica{position:absolute;transform:translate(-50%,calc(-100% - 12px));background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:6px;font-size:.8rem;white-space:nowrap;pointer-events:none}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg .op{padding:6px 10px;min-height:0;font-size:13px}
+/* programas */
+.linha-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.linha-form .busca{flex:1 1 200px;margin:0}
+.prog{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:6px}
+.prog small{display:block;color:var(--mute);font-size:.85rem}
+.prog-alunos{display:grid;gap:8px;padding:8px 0}
 </style>
 </head>
 <body>
 <header class="topo">
   <div class="topo-l">
-    <h1 class="marca"><svg class="anilha" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e0101b" stroke="#000" stroke-width="2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#000" stroke-width="1.5" opacity=".5"/><circle cx="20" cy="20" r="4.5" fill="#000"/></svg><span>Treino</span></h1>
+    <h1 class="marca" aria-label="SYKON"><svg class="logo-s" viewBox="0 0 120 54" aria-hidden="true"><g fill="#E0101B" stroke="#E0101B" stroke-width="2" stroke-linejoin="round"><polygon points="44,2 118,2 104,14 56,14 46,24 32,24"/><polygon points="60,22 98,22 106,30 84,52 68,52 86,34 50,34"/><polygon points="20,40 72,40 62,50 8,50"/></g></svg><span class="wm" aria-hidden="true">SY<i>K</i>ON</span></h1>
     <div class="papel" role="group" aria-label="Ver como">
       <button id="papel-inst" aria-pressed="true">Instrutor</button>
       <button id="papel-aluno" aria-pressed="false">Aluno</button>
@@ -540,6 +582,8 @@ body.papel-fixo .papel{display:none!important}body.papel-fixo.modo-aluno #sel-al
     <li>ACSM – American College of Sports Medicine. Progression models in resistance training for healthy adults. Med Sci Sports Exerc, 2009.</li>
     <li>Baechle, T. R.; Earle, R. W. (NSCA). Essentials of Strength Training and Conditioning. 3. ed., 2008.</li>
     <li>Borg, G. Psychophysical bases of perceived exertion. Med Sci Sports Exerc, 1982.</li>
+    <li>Foster, C. et al. A new approach to monitoring exercise training. J Strength Cond Res, 2001.</li>
+    <li>Day, M. L. et al. Monitoring exercise intensity during resistance training using the session RPE scale. J Strength Cond Res, 2004.</li>
     <li>Brzycki, M. Strength testing: predicting a one-rep max from reps-to-fatigue. JOPERD, 1993.</li>
     <li>Buford, T. W. et al. A comparison of periodization models during nine weeks with equated volume and intensity for strength. J Strength Cond Res, 2007.</li>
     <li>Calvert, A. W. et al. A systems model of the effects of training on physical performance. IEEE Trans Syst Man Cybern, 1976.</li>
@@ -610,6 +654,7 @@ var Motor = (() => {
   var index_exports = {};
   __export(index_exports, {
     ALERTAS: () => ALERTAS,
+    BORG_PARA_CR10: () => BORG_PARA_CR10,
     CLASSIFICACOES_POLLOCK: () => CLASSIFICACOES_POLLOCK,
     COMO_FAZER: () => COMO_FAZER,
     CONFIG_PADRAO: () => CONFIG_PADRAO,
@@ -649,6 +694,7 @@ var Motor = (() => {
     avaliarProntidao: () => avaliarProntidao,
     avaliarSessaoCombinada: () => avaliarSessaoCombinada,
     avisosTemplate: () => avisosTemplate,
+    borgParaCR10: () => borgParaCR10,
     calcularVO2max: () => calcularVO2max,
     cargaInternaDiaria: () => cargaInternaDiaria,
     cargaParaFaixa: () => cargaParaFaixa,
@@ -667,6 +713,8 @@ var Motor = (() => {
     diasParaFrequencia: () => diasParaFrequencia,
     disponibilidadeEnergetica: () => disponibilidadeEnergetica,
     estimar1RM: () => estimar1RM,
+    evolucaoExercicio: () => evolucaoExercicio,
+    exerciciosComEvolucao: () => exerciciosComEvolucao,
     exerciciosDoTreino: () => exerciciosDoTreino,
     exerciciosParaGrupos: () => exerciciosParaGrupos,
     faixa: () => faixa,
@@ -720,7 +768,8 @@ var Motor = (() => {
     estatura_cm: [100, 250],
     fc_repouso: [30, 120],
     fc_maxima: [100, 220],
-    borg: [6, 20],
+    borg: [0, 10],
+    // PSE da sessão na escala CR-10 (Foster et al., 2001)
     vo2max: [10, 100],
     circunferencia: [10, 200],
     tempo_treino_min: [1, 300]
@@ -733,7 +782,8 @@ var Motor = (() => {
     de_insuficiente: 45,
     compliance_min: 70,
     compliance_critico: 50,
-    diferenca_borg_max: 2,
+    diferenca_borg_max: 1,
+    // pontos da escala CR-10
     semanas_reavaliacao: 11
   };
   var CLASSIFICACOES_POLLOCK = [
@@ -764,13 +814,13 @@ var Motor = (() => {
     "sem_esforco"
   ];
   var FAIXAS = {
-    "15-20RM": { nome: "Resist\xEAncia muscular", pct1rm: [30, 49], borg: [9, 11], series: 3, reps: [15, 20], descanso_seg: [45, 60] },
-    "12-10RM": { nome: "Resist\xEAncia / hipertrofia", pct1rm: [50, 69], borg: [12, 13], series: 3, reps: [10, 12], descanso_seg: [60, 75] },
-    "8-12RM": { nome: "Hipertrofia", pct1rm: [70, 84], borg: [14, 17], series: 4, reps: [8, 12], descanso_seg: [60, 90] },
-    "10-8RM": { nome: "Hipertrofia", pct1rm: [70, 84], borg: [14, 17], series: 4, reps: [8, 10], descanso_seg: [60, 90] },
-    "8-6RM": { nome: "For\xE7a b\xE1sica", pct1rm: [80, 87], borg: [16, 18], series: 4, reps: [6, 8], descanso_seg: [120, 180] },
-    "4-6RM": { nome: "For\xE7a m\xE1xima", pct1rm: [85, 100], borg: [18, 20], series: 4, reps: [4, 6], descanso_seg: [180, 300] },
-    "6-4RM": { nome: "Pot\xEAncia", pct1rm: [85, 100], borg: [18, 20], series: 4, reps: [4, 6], descanso_seg: [180, 300] }
+    "15-20RM": { nome: "Resist\xEAncia muscular", pct1rm: [30, 49], borg: [2, 3], series: 3, reps: [15, 20], descanso_seg: [45, 60] },
+    "12-10RM": { nome: "Resist\xEAncia / hipertrofia", pct1rm: [50, 69], borg: [3, 4], series: 3, reps: [10, 12], descanso_seg: [60, 75] },
+    "8-12RM": { nome: "Hipertrofia", pct1rm: [70, 84], borg: [5, 7], series: 4, reps: [8, 12], descanso_seg: [60, 90] },
+    "10-8RM": { nome: "Hipertrofia", pct1rm: [70, 84], borg: [5, 7], series: 4, reps: [8, 10], descanso_seg: [60, 90] },
+    "8-6RM": { nome: "For\xE7a b\xE1sica", pct1rm: [80, 87], borg: [6, 8], series: 4, reps: [6, 8], descanso_seg: [120, 180] },
+    "4-6RM": { nome: "For\xE7a m\xE1xima", pct1rm: [85, 100], borg: [8, 10], series: 4, reps: [4, 6], descanso_seg: [180, 300] },
+    "6-4RM": { nome: "Pot\xEAncia", pct1rm: [85, 100], borg: [8, 10], series: 4, reps: [4, 6], descanso_seg: [180, 300] }
   };
   var DIAS_SEMANA = ["seg", "ter", "qua", "qui", "sex", "sab", "dom"];
   var NOME_DIA = {
@@ -783,6 +833,8 @@ var Motor = (() => {
     dom: "Domingo"
   };
   var VERSAO_REGRAS = "2026.12-1";
+  var BORG_PARA_CR10 = { 6: 0, 7: 0.5, 8: 1, 9: 1, 10: 1.5, 11: 2, 12: 3, 13: 4, 14: 4.5, 15: 5, 16: 6, 17: 7, 18: 8, 19: 9, 20: 10 };
+  var borgParaCR10 = (b) => BORG_PARA_CR10[Math.round(Math.max(6, Math.min(20, b)))];
 
   // src/avaliacao.ts
   var ErroValidacao = class extends Error {
@@ -1367,13 +1419,22 @@ var Motor = (() => {
     strain_critico: 8e3,
     compliance_min: 70,
     compliance_critico: 50,
-    diferenca_borg_max: 2,
+    diferenca_borg_max: 1,
+    escala_pse: "cr10",
     semanas_reavaliacao: 11,
     nivel_geral_regra: "pior",
     borg: Object.fromEntries(Object.entries(FAIXAS).map(([k, v]) => [k, [...v.borg]]))
   };
   function normalizarConfig(c) {
     const r = { ...CONFIG_PADRAO, ...c || {}, borg: { ...CONFIG_PADRAO.borg, ...c && c.borg || {} } };
+    if (c && c.escala_pse !== "cr10") {
+      if (c.borg) for (const k of Object.keys(c.borg)) {
+        const v = c.borg[k];
+        if (v && v[0] >= 6) r.borg[k] = [borgParaCR10(v[0]), borgParaCR10(v[1])];
+      }
+      if (typeof c.diferenca_borg_max === "number" && c.diferenca_borg_max >= 2) r.diferenca_borg_max = Math.max(0.5, Math.round(c.diferenca_borg_max) / 2);
+    }
+    r.escala_pse = "cr10";
     const lim = (v, a, b, d) => typeof v === "number" && Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d;
     r.mista_semanas = r.mista_semanas === 8 ? 8 : 12;
     r.exercicios_por_treino = Math.round(lim(r.exercicios_por_treino, 2, 12, 6));
@@ -1393,12 +1454,12 @@ var Motor = (() => {
     r.strain_critico = Math.max(r.strain_max, lim(r.strain_critico, 500, 8e4, 8e3));
     r.compliance_min = lim(r.compliance_min, 0, 100, 70);
     r.compliance_critico = Math.min(r.compliance_min, lim(r.compliance_critico, 0, 100, 50));
-    r.diferenca_borg_max = lim(r.diferenca_borg_max, 0, 10, 2);
+    r.diferenca_borg_max = lim(r.diferenca_borg_max, 0, 5, 1);
     r.semanas_reavaliacao = Math.round(lim(r.semanas_reavaliacao, 1, 52, 11));
     r.nivel_geral_regra = r.nivel_geral_regra === "media" ? "media" : "pior";
     for (const k of Object.keys(r.borg)) {
       const [a, b] = r.borg[k];
-      const x = Math.round(lim(a, 6, 20, CONFIG_PADRAO.borg[k][0])), y = Math.round(lim(b, 6, 20, CONFIG_PADRAO.borg[k][1]));
+      const x = Math.round(lim(a, 0, 10, CONFIG_PADRAO.borg[k][0]) * 2) / 2, y = Math.round(lim(b, 0, 10, CONFIG_PADRAO.borg[k][1]) * 2) / 2;
       r.borg[k] = [Math.min(x, y), Math.max(x, y)];
     }
     return r;
@@ -1461,7 +1522,7 @@ var Motor = (() => {
     const indice = Math.round((w * sc + (1 - w) * sb) * 100) / 100;
     const decisao = indice >= 0.5 ? "subir" : indice <= -0.5 ? "reduzir" : "manter";
     const txtC = sc === 1 ? `todas as s\xE9ries chegaram a ${fx.reps[1]} reps` : sc === -1 ? `alguma s\xE9rie ficou abaixo de ${fx.reps[0]} reps` : `repeti\xE7\xF5es dentro da faixa ${fx.reps[0]}\u2013${fx.reps[1]}`;
-    const txtB = borgSessao == null ? "sem Borg" : sb === 1 ? `Borg ${borgSessao} abaixo do esperado` : sb === -1 ? `Borg ${borgSessao} acima do esperado` : `Borg ${borgSessao} dentro do esperado`;
+    const txtB = borgSessao == null ? "sem esfor\xE7o anotado" : sb === 1 ? `esfor\xE7o ${borgSessao}/10 abaixo do esperado` : sb === -1 ? `esfor\xE7o ${borgSessao}/10 acima do esperado` : `esfor\xE7o ${borgSessao}/10 dentro do esperado`;
     const motivo = `Carga (peso ${Math.round(w * 100)}%): ${txtC}; esfor\xE7o (peso ${Math.round((1 - w) * 100)}%): ${txtB} \u2192 ${decisao === "subir" ? "subir a carga" : decisao === "reduzir" ? "reduzir a carga" : "manter e buscar mais repeti\xE7\xF5es"}.`;
     const inc = inferior ? cfg.progressao_inf_pct : cfg.progressao_sup_pct;
     const pct = decisao === "subir" ? inc : decisao === "reduzir" ? -inc : 0;
@@ -1506,7 +1567,7 @@ var Motor = (() => {
       codigo: "progressao_carga",
       prioridade: "M\xC9DIA",
       titulo: `Ajustar carga em ${linhas.length} exerc\xEDcio(s)`,
-      justificativa: `Carga levantada + Borg (peso ${Math.round(cfg.peso_carga * 100)}% na carga): ${linhas.slice(0, 5).join("; ")}${linhas.length > 5 ? `; e mais ${linhas.length - 5}` : ""}.`,
+      justificativa: `Carga levantada + esfor\xE7o (PSE CR-10; peso ${Math.round(cfg.peso_carga * 100)}% na carga): ${linhas.slice(0, 5).join("; ")}${linhas.length > 5 ? `; e mais ${linhas.length - 5}` : ""}.`,
       modificador: { rm1: novo },
       versao_regra: VERSAO_REGRAS,
       dados_considerados: { exercicios_avaliados: ultimo.size, exercicios_com_ajuste: linhas.length, peso_carga: cfg.peso_carga },
@@ -1532,6 +1593,22 @@ var Motor = (() => {
       if (antes > 0 && agora > antes * 1.005) out.push(e.id);
     }
     return out;
+  }
+  function evolucaoExercicio(treinos, id) {
+    const out = [];
+    for (const t of [...treinos].sort((a, b) => a.data < b.data ? -1 : 1)) {
+      const ss = (t.exercicios || []).filter((e) => e.id === id).flatMap((e) => e.series).filter((s) => s.ok !== false && s.reps && (s.kg || s.kg_corpo));
+      if (!ss.length) continue;
+      const top = ss.reduce((m, s) => (s.kg || 0) > (m.kg || 0) || (s.kg || 0) === (m.kg || 0) && (s.reps || 0) > (m.reps || 0) ? s : m, ss[0]);
+      const r = melhor1RM(ss);
+      out.push({ data: t.data, carga_max: top.kg || 0, reps: top.reps || 0, rm1: r ? arred(r, 1) : null });
+    }
+    return out;
+  }
+  function exerciciosComEvolucao(treinos) {
+    const n = {};
+    for (const t of treinos) for (const e of t.exercicios || []) if (e.series.some((s) => s.reps && (s.kg || s.kg_corpo))) n[e.id] = (n[e.id] || 0) + 1;
+    return Object.keys(n).sort((a, b) => n[b] - n[a]);
   }
 
   // src/periodizacao.ts
@@ -1722,7 +1799,7 @@ var Motor = (() => {
     return 5;
   }
   function cargaInternaDiaria(borg, tempoMin, fc) {
-    validarFaixa("borg", borg, "Borg");
+    validarFaixa("borg", borg, "Esfor\xE7o (PSE 0\u201310)");
     validarFaixa("tempo_treino_min", tempoMin, "Tempo de treino");
     const pse = borg * tempoMin;
     let carga_fc = null;
@@ -1795,11 +1872,11 @@ var Motor = (() => {
     const kmin = met * mc / 60;
     return { pct_intensidade: arred(pct, 1), vo2_treino: arred(vo2), met: arred(met), kcal_min: arred(kmin), kcal_total: arred(kmin * tempoMin) };
   }
-  function pctVO2PorBorg(borg) {
-    if (borg < 9) return 30;
-    if (borg <= 11) return 41;
-    if (borg <= 13) return 54.5;
-    if (borg <= 17) return 77;
+  function pctVO2PorBorg(pse) {
+    if (pse < 2) return 30;
+    if (pse <= 3) return 41;
+    if (pse <= 4) return 54.5;
+    if (pse <= 7) return 77;
     return 93;
   }
   function gastoCaloricoPorBorg(vo2max, borg, mc, tempoMin) {
@@ -1818,14 +1895,14 @@ var Motor = (() => {
     return { de: arred(de, 1), classificacao, alerta_red_s: de < ALERTAS.de_baixa };
   }
   var MATRIZ = [
-    { zona: 1, rm: ">20 RM", pct1rm: "<30%", borg: "<9", vo2: "<37%", metabolismo: "Sub-aer\xF3bio lip\xF3lise" },
-    { zona: 2, rm: "15-20 RM", pct1rm: "30-49%", borg: "9-11", vo2: "37-45%", metabolismo: "Sub-aer\xF3bio lip\xF3lise" },
-    { zona: 3, rm: "12-15 RM", pct1rm: "50-69%", borg: "12-13", vo2: "46-63%", metabolismo: "Aer\xF3bio lip\xF3lise" },
-    { zona: 4, rm: "8-11 RM", pct1rm: "70-84%", borg: "14-17", vo2: "64-90%", metabolismo: "Aer\xF3bio/Anaer\xF3bio glic\xEDdico" },
-    { zona: 5, rm: "<8 RM", pct1rm: "\u226585%", borg: "\u226518", vo2: "\u226591%", metabolismo: "Anaer\xF3bio glic\xEDdico/creat\xEDnico" }
+    { zona: 1, rm: ">20 RM", pct1rm: "<30%", borg: "<2", vo2: "<37%", metabolismo: "Sub-aer\xF3bio lip\xF3lise" },
+    { zona: 2, rm: "15-20 RM", pct1rm: "30-49%", borg: "2-3", vo2: "37-45%", metabolismo: "Sub-aer\xF3bio lip\xF3lise" },
+    { zona: 3, rm: "12-15 RM", pct1rm: "50-69%", borg: "3-4", vo2: "46-63%", metabolismo: "Aer\xF3bio lip\xF3lise" },
+    { zona: 4, rm: "8-11 RM", pct1rm: "70-84%", borg: "5-7", vo2: "64-90%", metabolismo: "Aer\xF3bio/Anaer\xF3bio glic\xEDdico" },
+    { zona: 5, rm: "<8 RM", pct1rm: "\u226585%", borg: "\u22658", vo2: "\u226591%", metabolismo: "Anaer\xF3bio glic\xEDdico/creat\xEDnico" }
   ];
   function zonaPorBorg(b) {
-    return b < 9 ? 1 : b <= 11 ? 2 : b <= 13 ? 3 : b <= 17 ? 4 : 5;
+    return b < 2 ? 1 : b <= 3 ? 2 : b <= 4 ? 3 : b <= 7 ? 4 : 5;
   }
   function zonaPorRM(rm) {
     return rm > 20 ? 1 : rm >= 15 ? 2 : rm >= 12 ? 3 : rm >= 8 ? 4 : 5;
@@ -1840,12 +1917,12 @@ var Motor = (() => {
   function feedbackPosTreino(borgRealizado, faixa2, cfg = CONFIG_PADRAO) {
     const [min, max] = faixa(faixa2, cfg).borg;
     if (borgRealizado > max) {
-      return { tipo: "acima", mensagem: `Treino mais dif\xEDcil que o esperado (Borg ${borgRealizado}, esperado ${min}-${max}). Seu instrutor vai avaliar a carga.` };
+      return { tipo: "acima", mensagem: `Treino mais dif\xEDcil que o esperado (esfor\xE7o ${borgRealizado} de 10, esperado ${min}-${max}). Seu instrutor vai avaliar a carga.` };
     }
     if (borgRealizado < min) {
-      return { tipo: "abaixo", mensagem: `Treino mais f\xE1cil que o esperado (Borg ${borgRealizado}, esperado ${min}-${max}). Pode haver espa\xE7o para progredir a carga.` };
+      return { tipo: "abaixo", mensagem: `Treino mais f\xE1cil que o esperado (esfor\xE7o ${borgRealizado} de 10, esperado ${min}-${max}). Pode haver espa\xE7o para progredir a carga.` };
     }
-    return { tipo: "correto", mensagem: `Intensidade dentro do prescrito (Borg ${borgRealizado}, esperado ${min}-${max}). Continue assim!` };
+    return { tipo: "correto", mensagem: `Intensidade dentro do prescrito (esfor\xE7o ${borgRealizado} de 10, esperado ${min}-${max}). Continue assim!` };
   }
   var LIMITACOES = {
     semana_recuperacao: "Baseada no esfor\xE7o relatado e no tempo de treino; n\xE3o mede fadiga fisiol\xF3gica diretamente.",
@@ -2025,13 +2102,13 @@ var Motor = (() => {
   var clamp = (x) => Math.max(-1, Math.min(1, x));
   function avaliarSessaoCombinada(desempenho, borg, borgEsperado, pesoCarga = 0.7) {
     const [min, max] = borgEsperado;
-    const sb = borg > max ? clamp(-(borg - max) / 2) : borg < min ? clamp((min - borg) / 2) : 0;
+    const sb = borg > max ? clamp(-(borg - max)) : borg < min ? clamp(min - borg) : 0;
     const sc = desempenho == null ? null : clamp((desempenho - 1) / 0.05);
     const w = Math.max(0, Math.min(1, pesoCarga));
     const indice = arred(sc == null ? sb : w * sc + (1 - w) * sb, 2);
     const tipo = indice >= 0.35 ? "acima" : indice <= -0.35 ? "abaixo" : "correto";
     const pc = desempenho == null ? "" : `Carga levantada: ${desempenho >= 1 ? "+" : ""}${arred((desempenho - 1) * 100, 1).toString().replace(".", ",")}% em rela\xE7\xE3o \xE0 tua refer\xEAncia. `;
-    const pb = `Esfor\xE7o (Borg ${borg}; esperado ${min}\u2013${max}). `;
+    const pb = `Esfor\xE7o ${borg} de 10 (esperado ${min}\u2013${max}). `;
     const fim = tipo === "acima" ? "Rendeu acima do esperado: boa hora para progredir." : tipo === "abaixo" ? "Rendeu abaixo do esperado: pode ser cansa\xE7o acumulado. Teu instrutor vai avaliar." : "Treino dentro do esperado.";
     return { indice, sinal_carga: sc == null ? null : arred(sc, 2), sinal_borg: arred(sb, 2), tipo, mensagem: pc + pb + fim };
   }
@@ -2193,7 +2270,7 @@ var Motor = (() => {
 `))throw Error(`@supabase/auth-js: Invalid SIWE message field "statement". Statement must not include '\\n'. Provided value: ${e.statement}`);let f=Fi(e.address),p=`${l?`${l}://${n}`:n} wants you to sign in with your Ethereum account:\n${f}\n\n${e.statement?`${e.statement}\n`:``}`,m=`URI: ${u}\nVersion: ${d}\nChain ID: ${t}${a?`\nNonce: ${a}`:``}\nIssued At: ${i.toISOString()}`;if(r&&(m+=`\nExpiration Time: ${r.toISOString()}`),o&&(m+=`\nNot Before: ${o.toISOString()}`),s&&(m+=`\nRequest ID: ${s}`),c){let e=`
 Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/auth-js: Invalid SIWE message field "resources". Every resource must be a valid string. Provided value: ${t}`);e+=`\n- ${t}`}m+=e}return`${p}\n${m}`}var $=class extends Error{constructor({message:e,code:t,cause:n,name:r}){super(e,{cause:n}),this.__isWebAuthnError=!0,this.name=r??(n instanceof Error?n.name:void 0)??`Unknown Error`,this.code=t}toJSON(){return{name:this.name,message:this.message,code:this.code}}},zi=class extends ${constructor(e,t){super({code:`ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY`,cause:t,message:e}),this.name=`WebAuthnUnknownError`,this.originalError=t}};function Bi({error:e,options:t}){let{publicKey:n}=t;if(!n)throw Error(`options was missing required publicKey property`);if(e.name===`AbortError`){if(t.signal instanceof AbortSignal)return new $({message:`Registration ceremony was sent an abort signal`,code:`ERROR_CEREMONY_ABORTED`,cause:e})}else if(e.name===`ConstraintError`){if(n.authenticatorSelection?.requireResidentKey===!0)return new $({message:`Discoverable credentials were required but no available authenticator supported it`,code:`ERROR_AUTHENTICATOR_MISSING_DISCOVERABLE_CREDENTIAL_SUPPORT`,cause:e});if(t.mediation===`conditional`&&n.authenticatorSelection?.userVerification===`required`)return new $({message:`User verification was required during automatic registration but it could not be performed`,code:`ERROR_AUTO_REGISTER_USER_VERIFICATION_FAILURE`,cause:e});if(n.authenticatorSelection?.userVerification===`required`)return new $({message:`User verification was required but no available authenticator supported it`,code:`ERROR_AUTHENTICATOR_MISSING_USER_VERIFICATION_SUPPORT`,cause:e})}else if(e.name===`InvalidStateError`)return new $({message:`The authenticator was previously registered`,code:`ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED`,cause:e});else if(e.name===`NotAllowedError`)return new $({message:e.message,code:`ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY`,cause:e});else if(e.name===`NotSupportedError`)return n.pubKeyCredParams.filter(e=>e.type===`public-key`).length===0?new $({message:`No entry in pubKeyCredParams was of type "public-key"`,code:`ERROR_MALFORMED_PUBKEYCREDPARAMS`,cause:e}):new $({message:`No available authenticator supported any of the specified pubKeyCredParams algorithms`,code:`ERROR_AUTHENTICATOR_NO_SUPPORTED_PUBKEYCREDPARAMS_ALG`,cause:e});else if(e.name===`SecurityError`){let t=window.location.hostname;if(qi(t)){if(n.rp.id!==t)return new $({message:`The RP ID "${n.rp.id}" is invalid for this domain`,code:`ERROR_INVALID_RP_ID`,cause:e})}else return new $({message:`${window.location.hostname} is an invalid domain`,code:`ERROR_INVALID_DOMAIN`,cause:e})}else if(e.name===`TypeError`){if(n.user.id.byteLength<1||n.user.id.byteLength>64)return new $({message:`User ID was not between 1 and 64 characters`,code:`ERROR_INVALID_USER_ID_LENGTH`,cause:e})}else if(e.name===`UnknownError`)return new $({message:`The authenticator was unable to process the specified options, or could not create a new credential`,code:`ERROR_AUTHENTICATOR_GENERAL_ERROR`,cause:e});return new $({message:`a Non-Webauthn related error has occurred`,code:`ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY`,cause:e})}function Vi({error:e,options:t}){let{publicKey:n}=t;if(!n)throw Error(`options was missing required publicKey property`);if(e.name===`AbortError`){if(t.signal instanceof AbortSignal)return new $({message:`Authentication ceremony was sent an abort signal`,code:`ERROR_CEREMONY_ABORTED`,cause:e})}else if(e.name===`NotAllowedError`)return new $({message:e.message,code:`ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY`,cause:e});else if(e.name===`SecurityError`){let t=window.location.hostname;if(qi(t)){if(n.rpId!==t)return new $({message:`The RP ID "${n.rpId}" is invalid for this domain`,code:`ERROR_INVALID_RP_ID`,cause:e})}else return new $({message:`${window.location.hostname} is an invalid domain`,code:`ERROR_INVALID_DOMAIN`,cause:e})}else if(e.name===`UnknownError`)return new $({message:`The authenticator was unable to process the specified options, or could not create a new assertion signature`,code:`ERROR_AUTHENTICATOR_GENERAL_ERROR`,cause:e});return new $({message:`a Non-Webauthn related error has occurred`,code:`ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY`,cause:e})}let Hi=new class{createNewAbortSignal(){if(this.controller){let e=Error(`Cancelling existing WebAuthn API call for new one`);e.name=`AbortError`,this.controller.abort(e)}let e=new AbortController;return this.controller=e,e.signal}cancelCeremony(){if(this.controller){let e=Error(`Manually cancelling existing WebAuthn API call`);e.name=`AbortError`,this.controller.abort(e),this.controller=void 0}}};function Ui(e){if(!e)throw Error(`Credential creation options are required`);if(typeof PublicKeyCredential<`u`&&`parseCreationOptionsFromJSON`in PublicKeyCredential&&typeof PublicKeyCredential.parseCreationOptionsFromJSON==`function`)return PublicKeyCredential.parseCreationOptionsFromJSON(e);let{challenge:n,user:r,excludeCredentials:i}=e,a=t(e,[`challenge`,`user`,`excludeCredentials`]),o=Pr(n).buffer,s=Object.assign(Object.assign({},r),{id:Pr(r.id).buffer}),c=Object.assign(Object.assign({},a),{challenge:o,user:s});if(i&&i.length>0){c.excludeCredentials=Array(i.length);for(let e=0;e<i.length;e++){let t=i[e];c.excludeCredentials[e]=Object.assign(Object.assign({},t),{id:Pr(t.id).buffer,type:t.type||`public-key`,transports:t.transports})}}return c}function Wi(e){if(!e)throw Error(`Credential request options are required`);if(typeof PublicKeyCredential<`u`&&`parseRequestOptionsFromJSON`in PublicKeyCredential&&typeof PublicKeyCredential.parseRequestOptionsFromJSON==`function`)return PublicKeyCredential.parseRequestOptionsFromJSON(e);let{challenge:n,allowCredentials:r}=e,i=t(e,[`challenge`,`allowCredentials`]),a=Pr(n).buffer,o=Object.assign(Object.assign({},i),{challenge:a});if(r&&r.length>0){o.allowCredentials=Array(r.length);for(let e=0;e<r.length;e++){let t=r[e];o.allowCredentials[e]=Object.assign(Object.assign({},t),{id:Pr(t.id).buffer,type:t.type||`public-key`,transports:t.transports})}}return o}function Gi(e){if(`toJSON`in e&&typeof e.toJSON==`function`)return e.toJSON();let t=e;return{id:e.id,rawId:e.id,response:{attestationObject:B(new Uint8Array(e.response.attestationObject)),clientDataJSON:B(new Uint8Array(e.response.clientDataJSON))},type:`public-key`,clientExtensionResults:e.getClientExtensionResults(),authenticatorAttachment:t.authenticatorAttachment??void 0}}function Ki(e){if(`toJSON`in e&&typeof e.toJSON==`function`)return e.toJSON();let t=e,n=e.getClientExtensionResults(),r=e.response;return{id:e.id,rawId:e.id,response:{authenticatorData:B(new Uint8Array(r.authenticatorData)),clientDataJSON:B(new Uint8Array(r.clientDataJSON)),signature:B(new Uint8Array(r.signature)),userHandle:r.userHandle?B(new Uint8Array(r.userHandle)):void 0},type:`public-key`,clientExtensionResults:n,authenticatorAttachment:t.authenticatorAttachment??void 0}}function qi(e){return e===`localhost`||/^([a-z0-9]+(-[a-z0-9]+)*\.)+[a-z]{2,}$/i.test(e)}function Ji(){return!!(V()&&`PublicKeyCredential`in window&&window.PublicKeyCredential&&`credentials`in navigator&&typeof(navigator==null?void 0:navigator.credentials)?.create==`function`&&typeof(navigator==null?void 0:navigator.credentials)?.get==`function`)}async function Yi(e){try{let t=await navigator.credentials.create(e);return t?t instanceof PublicKeyCredential?{data:t,error:null}:{data:null,error:new zi(`Browser returned unexpected credential type`,t)}:{data:null,error:new zi(`Empty credential response`,t)}}catch(t){return{data:null,error:Bi({error:t,options:e})}}}async function Xi(e){try{let t=await navigator.credentials.get(e);return t?t instanceof PublicKeyCredential?{data:t,error:null}:{data:null,error:new zi(`Browser returned unexpected credential type`,t)}:{data:null,error:new zi(`Empty credential response`,t)}}catch(t){return{data:null,error:Vi({error:t,options:e})}}}let Zi={hints:[`security-key`],authenticatorSelection:{authenticatorAttachment:`cross-platform`,requireResidentKey:!1,userVerification:`preferred`,residentKey:`discouraged`},attestation:`direct`},Qi={userVerification:`preferred`,hints:[`security-key`],attestation:`direct`};function $i(...e){let t=e=>typeof e==`object`&&!!e&&!Array.isArray(e),n=e=>e instanceof ArrayBuffer||ArrayBuffer.isView(e),r={};for(let i of e)if(i)for(let e in i){let a=i[e];if(a!==void 0)if(Array.isArray(a))r[e]=a;else if(n(a))r[e]=a;else if(t(a)){let n=r[e];t(n)?r[e]=$i(n,a):r[e]=$i(a)}else r[e]=a}return r}function ea(e,t){return $i(Zi,e,t||{})}function ta(e,t){return $i(Qi,e,t||{})}var na=class{constructor(e){this.client=e,this.enroll=this._enroll.bind(this),this.challenge=this._challenge.bind(this),this.verify=this._verify.bind(this),this.authenticate=this._authenticate.bind(this),this.register=this._register.bind(this)}async _enroll(e){return this.client.mfa.enroll(Object.assign(Object.assign({},e),{factorType:`webauthn`}))}async _challenge({factorId:e,webauthn:t,friendlyName:n,signal:r},i){try{let{data:a,error:o}=await this.client.mfa.challenge({factorId:e,webauthn:t});if(!a)return{data:null,error:o};let s=r??Hi.createNewAbortSignal();if(a.webauthn.type===`create`){let{user:e}=a.webauthn.credential_options.publicKey;if(!e.name){let t=n;if(t)e.name=`${e.id}:${t}`;else{let t=(await this.client.getUser()).data.user,n=t?.user_metadata?.name||t?.email||t?.id||`User`;e.name=`${e.id}:${n}`}}e.displayName||=e.name}switch(a.webauthn.type){case`create`:{let{data:t,error:n}=await Yi({publicKey:ea(a.webauthn.credential_options.publicKey,i?.create),signal:s});return t?{data:{factorId:e,challengeId:a.id,webauthn:{type:a.webauthn.type,credential_response:t}},error:null}:{data:null,error:n}}case`request`:{let t=ta(a.webauthn.credential_options.publicKey,i?.request),{data:n,error:r}=await Xi(Object.assign(Object.assign({},a.webauthn.credential_options),{publicKey:t,signal:s}));return n?{data:{factorId:e,challengeId:a.id,webauthn:{type:a.webauthn.type,credential_response:n}},error:null}:{data:null,error:r}}}}catch(e){return F(e)?{data:null,error:e}:{data:null,error:new I(`Unexpected error in challenge`,e)}}}async _verify({challengeId:e,factorId:t,webauthn:n}){return this.client.mfa.verify({factorId:t,challengeId:e,webauthn:n})}async _authenticate({factorId:e,webauthn:{rpId:t=typeof window<`u`?window.location.hostname:void 0,rpOrigins:n=typeof window<`u`?[window.location.origin]:void 0,signal:r}={}},i){if(!t)return{data:null,error:new cr(`rpId is required for WebAuthn authentication`)};try{if(!Ji())return{data:null,error:new I(`Browser does not support WebAuthn`,null)};let{data:a,error:o}=await this.challenge({factorId:e,webauthn:{rpId:t,rpOrigins:n},signal:r},{request:i});if(!a)return{data:null,error:o};let{webauthn:s}=a;return this._verify({factorId:e,challengeId:a.challengeId,webauthn:{type:s.type,rpId:t,rpOrigins:n,credential_response:s.credential_response}})}catch(e){return F(e)?{data:null,error:e}:{data:null,error:new I(`Unexpected error in authenticate`,e)}}}async _register({friendlyName:e,webauthn:{rpId:t=typeof window<`u`?window.location.hostname:void 0,rpOrigins:n=typeof window<`u`?[window.location.origin]:void 0,signal:r}={}},i){if(!t)return{data:null,error:new cr(`rpId is required for WebAuthn registration`)};try{if(!Ji())return{data:null,error:new I(`Browser does not support WebAuthn`,null)};let{data:a,error:o}=await this._enroll({friendlyName:e});if(!a)return await this.client.mfa.listFactors().then(t=>t.data?.all.find(t=>t.factor_type===`webauthn`&&t.friendly_name===e&&t.status===`unverified`)).then(e=>e?this.client.mfa.unenroll({factorId:e?.id}):void 0),{data:null,error:o};let{data:s,error:c}=await this._challenge({factorId:a.id,friendlyName:a.friendly_name,webauthn:{rpId:t,rpOrigins:n},signal:r},{create:i});return s?this._verify({factorId:a.id,challengeId:s.challengeId,webauthn:{rpId:t,rpOrigins:n,type:s.webauthn.type,credential_response:s.webauthn.credential_response}}):{data:null,error:c}}catch(e){return F(e)?{data:null,error:e}:{data:null,error:new I(`Unexpected error in register`,e)}}}};Pi();let ra={url:`http://localhost:9999`,storageKey:`supabase.auth.token`,autoRefreshToken:!0,persistSession:!0,detectSessionInUrl:!0,headers:ir,flowType:`implicit`,debug:!1,hasCustomAuthorizationHeader:!1,throwOnError:!1,lockAcquireTimeout:5e3,skipAutoInitialize:!1,experimental:{}},ia={},aa=!1;var oa=class e{get jwks(){return ia[this.storageKey]?.jwks??{keys:[]}}set jwks(e){ia[this.storageKey]=Object.assign(Object.assign({},ia[this.storageKey]),{jwks:e})}get jwks_cached_at(){return ia[this.storageKey]?.cachedAt??-(2**53-1)}set jwks_cached_at(e){ia[this.storageKey]=Object.assign(Object.assign({},ia[this.storageKey]),{cachedAt:e})}constructor(t){var n;this.userStorage=null,this.memoryStorage=null,this.stateChangeEmitters=new Map,this.autoRefreshTicker=null,this.autoRefreshTickTimeout=null,this.visibilityChangedCallback=null,this.refreshingDeferred=null,this.lastRefreshFailure=null,this._sessionRemovalEpoch=0,this.initializePromise=null,this._pendingInitNotifications=null,this.detectSessionInUrl=!0,this.hasCustomAuthorizationHeader=!1,this.suppressGetSessionWarning=!1,this.lock=null,this.lockAcquired=!1,this.pendingInLock=[],this.broadcastChannel=null,this.logger=console.log;let r=Object.assign(Object.assign({},ra),t);if(this.storageKey=r.storageKey,this.instanceID=e.nextInstanceID[this.storageKey]??0,e.nextInstanceID[this.storageKey]=this.instanceID+1,this.logDebugMessages=!!r.debug,typeof r.debug==`function`&&(this.logger=r.debug),this.instanceID>0&&V()){let e=`${this._logPrefix()} Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.`;console.warn(e),this.logDebugMessages&&console.trace(e)}if(this.persistSession=r.persistSession,this.autoRefreshToken=r.autoRefreshToken,this.experimental=r.experimental??{},this.admin=new Ei({url:r.url,headers:r.headers,fetch:r.fetch,experimental:this.experimental}),this.url=r.url,this.headers=r.headers,this.fetch=Br(r.fetch),this.detectSessionInUrl=r.detectSessionInUrl,this.flowType=r.flowType,this.hasCustomAuthorizationHeader=r.hasCustomAuthorizationHeader,this.throwOnError=r.throwOnError,this.lockAcquireTimeout=r.lockAcquireTimeout,r.lock!=null&&(this.lock=r.lock,aa||(aa=!0,console.warn(`${this._logPrefix()} The "lock" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md`))),this.jwks||(this.jwks={keys:[]},this.jwks_cached_at=-(2**53-1)),this.mfa={verify:this._verify.bind(this),enroll:this._enroll.bind(this),unenroll:this._unenroll.bind(this),challenge:this._challenge.bind(this),listFactors:this._listFactors.bind(this),challengeAndVerify:this._challengeAndVerify.bind(this),getAuthenticatorAssuranceLevel:this._getAuthenticatorAssuranceLevel.bind(this),webauthn:new na(this),recoveryCodes:{getStatus:this._getRecoveryCodesStatus.bind(this),generate:this._generateRecoveryCodes.bind(this),verify:this._verifyRecoveryCode.bind(this),regenerate:this._regenerateRecoveryCodes.bind(this),unenroll:this._unenrollRecoveryCodes.bind(this)}},this.oauth={getAuthorizationDetails:this._getAuthorizationDetails.bind(this),approveAuthorization:this._approveAuthorization.bind(this),denyAuthorization:this._denyAuthorization.bind(this),listGrants:this._listOAuthGrants.bind(this),revokeGrant:this._revokeOAuthGrant.bind(this)},this.passkey={startRegistration:this._startPasskeyRegistration.bind(this),verifyRegistration:this._verifyPasskeyRegistration.bind(this),startAuthentication:this._startPasskeyAuthentication.bind(this),verifyAuthentication:this._verifyPasskeyAuthentication.bind(this),list:this._listPasskeys.bind(this),update:this._updatePasskey.bind(this),delete:this._deletePasskey.bind(this)},this.persistSession?(r.storage?this.storage=r.storage:Rr()?this.storage=globalThis.localStorage:(this.memoryStorage={},this.storage=Di(this.memoryStorage)),r.userStorage&&(this.userStorage=r.userStorage)):(this.memoryStorage={},this.storage=Di(this.memoryStorage)),V()&&globalThis.BroadcastChannel&&this.persistSession&&this.storageKey){try{this.broadcastChannel=new globalThis.BroadcastChannel(this.storageKey)}catch(e){console.error(`Failed to create a new BroadcastChannel, multi-tab state changes will not be available`,e)}(n=this.broadcastChannel)==null||n.addEventListener(`message`,async e=>{this._debug(`received broadcast notification from other tab or client`,e),(e.data.event===`TOKEN_REFRESHED`||e.data.event===`SIGNED_IN`)&&(this.lastRefreshFailure=null);try{await this._notifyAllSubscribers(e.data.event,e.data.session,!1)}catch(e){this._debug(`#broadcastChannel`,`error`,e)}})}r.skipAutoInitialize||this.initialize().catch(e=>{this._debug(`#initialize()`,`error`,e)})}isThrowOnErrorEnabled(){return this.throwOnError}_returnResult(e){if(this.throwOnError&&e&&e.error)throw e.error;return e}_logPrefix(){return`GoTrueClient@${this.storageKey}:${this.instanceID} (${nr}) ${new Date().toISOString()}`}_debug(...e){return this.logDebugMessages&&this.logger(this._logPrefix(),...e),this}async initialize(){if(this.initializePromise)return await this.initializePromise;this._pendingInitNotifications=[],this.initializePromise=(async()=>this.lock==null?await this._initialize():await this._acquireLock(this.lockAcquireTimeout,async()=>await this._initialize()))();let e=await this.initializePromise,t=this._pendingInitNotifications??[];this._pendingInitNotifications=null;for(let e of t)await this._notifyAllSubscribers(e.event,e.session,e.broadcast);return e}async _initialize(){try{let e={},t=`none`;if(V()&&(e=zr(window.location.href),this._isImplicitGrantCallback(e)?t=`implicit`:await this._isPKCECallback(e)&&(t=`pkce`)),V()&&this.detectSessionInUrl&&t!==`none`){let{data:n,error:r}=await this._getSessionFromURL(e,t);if(r){if(this._debug(`#_initialize()`,`error detecting session from URL`,r),mr(r)){let e=r.details?.code;if(e===`identity_already_exists`||e===`identity_not_found`||e===`single_identity_not_deletable`)return{error:r}}return{error:r}}let{session:i,redirectType:a}=n;return this._debug(`#_initialize()`,`detected session in URL`,i,`redirect type`,a),await this._saveSession(i),setTimeout(async()=>{a===`recovery`?await this._notifyAllSubscribers(`PASSWORD_RECOVERY`,i):await this._notifyAllSubscribers(`SIGNED_IN`,i)},0),{error:null}}return await this._recoverAndRefresh(),{error:null}}catch(e){return F(e)?this._returnResult({error:e}):this._returnResult({error:new I(`Unexpected error during initialization`,e)})}finally{await this._handleVisibilityChange(),this._debug(`#_initialize()`,`end`)}}async signInAnonymously(e){try{let{data:t,error:n}=await Y(this.fetch,`POST`,`${this.url}/signup`,{headers:this.headers,body:{data:e?.options?.data??{},gotrue_meta_security:{captcha_token:e?.options?.captchaToken}},xform:X});if(n||!t)return this._returnResult({data:{user:null,session:null},error:n});let r=t.session,i=t.user;return t.session&&(await this._saveSession(t.session),await this._notifyAllSubscribers(`SIGNED_IN`,r)),this._returnResult({data:{user:i,session:r},error:null})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signUp(e){let t=null;try{let n;if(`email`in e){let{email:r,password:i,options:a}=e,o=null,s=null;this.flowType===`pkce`&&([o,s,t]=await this._getCodeChallengeAndMethod()),n=await Y(this.fetch,`POST`,`${this.url}/signup`,{headers:this.headers,redirectTo:this._maybeAppendFlowIdToRedirect(a?.emailRedirectTo,t),body:{email:r,password:i,data:a?.data??{},gotrue_meta_security:{captcha_token:a?.captchaToken},code_challenge:o,code_challenge_method:s},xform:X})}else if(`phone`in e){let{phone:t,password:r,options:i}=e;n=await Y(this.fetch,`POST`,`${this.url}/signup`,{headers:this.headers,body:{phone:t,password:r,data:i?.data??{},channel:i?.channel??`sms`,gotrue_meta_security:{captcha_token:i?.captchaToken}},xform:X})}else throw new fr(`You must provide either an email or phone number and a password`);let{data:r,error:i}=n;if(i||!r)return await K(this.storage,this.storageKey,t),this._returnResult({data:{user:null,session:null},error:i});let a=r.session,o=r.user;return r.session&&(await this._saveSession(r.session),await this._notifyAllSubscribers(`SIGNED_IN`,a)),this._returnResult({data:{user:o,session:a},error:null})}catch(e){if(await K(this.storage,this.storageKey,t),F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithPassword(e){try{let t;if(`email`in e){let{email:n,password:r,options:i}=e;t=await Y(this.fetch,`POST`,`${this.url}/token?grant_type=password`,{headers:this.headers,body:{email:n,password:r,gotrue_meta_security:{captcha_token:i?.captchaToken}},xform:bi})}else if(`phone`in e){let{phone:n,password:r,options:i}=e;t=await Y(this.fetch,`POST`,`${this.url}/token?grant_type=password`,{headers:this.headers,body:{phone:n,password:r,gotrue_meta_security:{captcha_token:i?.captchaToken}},xform:bi})}else throw new fr(`You must provide either an email or phone number and a password`);let{data:n,error:r}=t;if(r)return this._returnResult({data:{user:null,session:null},error:r});if(!n||!n.session||!n.user){let e=new z;return this._returnResult({data:{user:null,session:null},error:e})}return n.session&&(await this._saveSession(n.session),await this._notifyAllSubscribers(`SIGNED_IN`,n.session)),this._returnResult({data:Object.assign({user:n.user,session:n.session},n.weak_password?{weakPassword:n.weak_password}:null),error:r})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithOAuth(e){return await this._handleProviderSignIn(e.provider,{redirectTo:e.options?.redirectTo,scopes:e.options?.scopes,queryParams:e.options?.queryParams,skipBrowserRedirect:e.options?.skipBrowserRedirect})}async exchangeCodeForSession(e,t){return await this.initializePromise,this.lock==null?this._exchangeCodeForSession(e,t):this._acquireLock(this.lockAcquireTimeout,async()=>this._exchangeCodeForSession(e,t))}async signInWithWeb3(e){let{chain:t}=e;switch(t){case`ethereum`:return await this.signInWithEthereum(e);case`solana`:return await this.signInWithSolana(e);default:throw Error(`@supabase/auth-js: Unsupported chain "${t}"`)}}async signInWithEthereum(e){let t,n;if(`message`in e)t=e.message,n=e.signature;else{let{chain:r,wallet:i,statement:a,options:o}=e,s;if(V())if(typeof i==`object`)s=i;else{let e=window;if(`ethereum`in e&&typeof e.ethereum==`object`&&`request`in e.ethereum&&typeof e.ethereum.request==`function`)s=e.ethereum;else throw Error(`@supabase/auth-js: No compatible Ethereum wallet interface on the window object (window.ethereum) detected. Make sure the user already has a wallet installed and connected for this app. Prefer passing the wallet interface object directly to signInWithWeb3({ chain: 'ethereum', wallet: resolvedUserWallet }) instead.`)}else{if(typeof i!=`object`||!o?.url)throw Error(`@supabase/auth-js: Both wallet and url must be specified in non-browser environments.`);s=i}let c=new URL(o?.url??window.location.href),l=await s.request({method:`eth_requestAccounts`}).then(e=>e).catch(()=>{throw Error(`@supabase/auth-js: Wallet method eth_requestAccounts is missing or invalid`)});if(!l||l.length===0)throw Error(`@supabase/auth-js: No accounts available. Please ensure the wallet is connected.`);let u=Fi(l[0]),d=o?.signInWithEthereum?.chainId;d||=Ii(await s.request({method:`eth_chainId`})),t=Ri({domain:c.host,address:u,statement:a,uri:c.href,version:`1`,chainId:d,nonce:o?.signInWithEthereum?.nonce,issuedAt:o?.signInWithEthereum?.issuedAt??new Date,expirationTime:o?.signInWithEthereum?.expirationTime,notBefore:o?.signInWithEthereum?.notBefore,requestId:o?.signInWithEthereum?.requestId,resources:o?.signInWithEthereum?.resources}),n=await s.request({method:`personal_sign`,params:[Li(t),u]})}try{let{data:r,error:i}=await Y(this.fetch,`POST`,`${this.url}/token?grant_type=web3`,{headers:this.headers,body:Object.assign({chain:`ethereum`,message:t,signature:n},e.options?.captchaToken?{gotrue_meta_security:{captcha_token:e.options?.captchaToken}}:null),xform:X});if(i)throw i;if(!r||!r.session||!r.user){let e=new z;return this._returnResult({data:{user:null,session:null},error:e})}return r.session&&(await this._saveSession(r.session),await this._notifyAllSubscribers(`SIGNED_IN`,r.session)),this._returnResult({data:Object.assign({},r),error:i})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithSolana(e){let t,n;if(`message`in e)t=e.message,n=e.signature;else{let{chain:r,wallet:i,statement:a,options:o}=e,s;if(V())if(typeof i==`object`)s=i;else{let e=window;if(`solana`in e&&typeof e.solana==`object`&&(`signIn`in e.solana&&typeof e.solana.signIn==`function`||`signMessage`in e.solana&&typeof e.solana.signMessage==`function`))s=e.solana;else throw Error(`@supabase/auth-js: No compatible Solana wallet interface on the window object (window.solana) detected. Make sure the user already has a wallet installed and connected for this app. Prefer passing the wallet interface object directly to signInWithWeb3({ chain: 'solana', wallet: resolvedUserWallet }) instead.`)}else{if(typeof i!=`object`||!o?.url)throw Error(`@supabase/auth-js: Both wallet and url must be specified in non-browser environments.`);s=i}let c=new URL(o?.url??window.location.href);if(`signIn`in s&&s.signIn){let e=await s.signIn(Object.assign(Object.assign(Object.assign({issuedAt:new Date().toISOString()},o?.signInWithSolana),{version:`1`,domain:c.host,uri:c.href}),a?{statement:a}:null)),r;if(Array.isArray(e)&&e[0]&&typeof e[0]==`object`)r=e[0];else if(e&&typeof e==`object`&&`signedMessage`in e&&`signature`in e)r=e;else throw Error(`@supabase/auth-js: Wallet method signIn() returned unrecognized value`);if(`signedMessage`in r&&`signature`in r&&(typeof r.signedMessage==`string`||r.signedMessage instanceof Uint8Array)&&r.signature instanceof Uint8Array)t=typeof r.signedMessage==`string`?r.signedMessage:new TextDecoder().decode(r.signedMessage),n=r.signature;else throw Error(`@supabase/auth-js: Wallet method signIn() API returned object without signedMessage and signature fields`)}else{if(!(`signMessage`in s)||typeof s.signMessage!=`function`||!(`publicKey`in s)||typeof s!=`object`||!s.publicKey||!(`toBase58`in s.publicKey)||typeof s.publicKey.toBase58!=`function`)throw Error(`@supabase/auth-js: Wallet does not have a compatible signMessage() and publicKey.toBase58() API`);t=[`${c.host} wants you to sign in with your Solana account:`,s.publicKey.toBase58(),...a?[``,a,``]:[``],`Version: 1`,`URI: ${c.href}`,`Issued At: ${o?.signInWithSolana?.issuedAt??new Date().toISOString()}`,...o?.signInWithSolana?.notBefore?[`Not Before: ${o.signInWithSolana.notBefore}`]:[],...o?.signInWithSolana?.expirationTime?[`Expiration Time: ${o.signInWithSolana.expirationTime}`]:[],...o?.signInWithSolana?.chainId?[`Chain ID: ${o.signInWithSolana.chainId}`]:[],...o?.signInWithSolana?.nonce?[`Nonce: ${o.signInWithSolana.nonce}`]:[],...o?.signInWithSolana?.requestId?[`Request ID: ${o.signInWithSolana.requestId}`]:[],...o?.signInWithSolana?.resources?.length?[`Resources:`,...o.signInWithSolana.resources.map(e=>`- ${e}`)]:[]].join(`
 `);let e=await s.signMessage(new TextEncoder().encode(t),`utf8`);if(!e||!(e instanceof Uint8Array))throw Error(`@supabase/auth-js: Wallet signMessage() API returned an recognized value`);n=e}}try{let{data:r,error:i}=await Y(this.fetch,`POST`,`${this.url}/token?grant_type=web3`,{headers:this.headers,body:Object.assign({chain:`solana`,message:t,signature:B(n)},e.options?.captchaToken?{gotrue_meta_security:{captcha_token:e.options?.captchaToken}}:null),xform:X});if(i)throw i;if(!r||!r.session||!r.user){let e=new z;return this._returnResult({data:{user:null,session:null},error:e})}return r.session&&(await this._saveSession(r.session),await this._notifyAllSubscribers(`SIGNED_IN`,r.session)),this._returnResult({data:Object.assign({},r),error:i})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async _exchangeCodeForSession(e,t){let n=t?.flowId!=null,r=n?Zr(t?.flowId):V()?Zr(zr(window.location.href)[P]):null;n&&!r&&this._debug(`#_exchangeCodeForSession()`,`provided flowId is not a valid flow id`,t?.flowId);let{verifier:i,flowId:a}=n&&!r?{verifier:null,flowId:null}:await ri(this.storage,this.storageKey,r),[o,s]=(i??``).split(`/`);try{if(!o&&this.flowType===`pkce`)throw new gr;let{data:t,error:n}=await Y(this.fetch,`POST`,`${this.url}/token?grant_type=pkce`,{headers:this.headers,body:{auth_code:e,code_verifier:o},xform:X});if(await K(this.storage,this.storageKey,a),n)throw n;if(!t||!t.session||!t.user){let e=new z;return this._returnResult({data:{user:null,session:null,redirectType:null},error:e})}return t.session&&(await this._saveSession(t.session),await this._notifyAllSubscribers(s===`recovery`?`PASSWORD_RECOVERY`:`SIGNED_IN`,t.session)),this._returnResult({data:Object.assign(Object.assign({},t),{redirectType:s??null}),error:n})}catch(e){if(await K(this.storage,this.storageKey,a),F(e))return this._returnResult({data:{user:null,session:null,redirectType:null},error:e});throw e}}async signInWithIdToken(e){try{let{options:t,provider:n,token:r,access_token:i,nonce:a}=e,{data:o,error:s}=await Y(this.fetch,`POST`,`${this.url}/token?grant_type=id_token`,{headers:this.headers,body:{provider:n,id_token:r,access_token:i,nonce:a,gotrue_meta_security:{captcha_token:t?.captchaToken}},xform:X});if(s)return this._returnResult({data:{user:null,session:null},error:s});if(!o||!o.session||!o.user){let e=new z;return this._returnResult({data:{user:null,session:null},error:e})}return o.session&&(await this._saveSession(o.session),await this._notifyAllSubscribers(`SIGNED_IN`,o.session)),this._returnResult({data:o,error:s})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithOtp(e){let t=null;try{if(`email`in e){let{email:n,options:r}=e,i=null,a=null;this.flowType===`pkce`&&([i,a,t]=await this._getCodeChallengeAndMethod());let{error:o}=await Y(this.fetch,`POST`,`${this.url}/otp`,{headers:this.headers,body:{email:n,data:r?.data??{},create_user:r?.shouldCreateUser??!0,gotrue_meta_security:{captcha_token:r?.captchaToken},code_challenge:i,code_challenge_method:a},redirectTo:this._maybeAppendFlowIdToRedirect(r?.emailRedirectTo,t)});return this._returnResult({data:{user:null,session:null},error:o})}if(`phone`in e){let{phone:t,options:n}=e,{data:r,error:i}=await Y(this.fetch,`POST`,`${this.url}/otp`,{headers:this.headers,body:{phone:t,data:n?.data??{},create_user:n?.shouldCreateUser??!0,gotrue_meta_security:{captcha_token:n?.captchaToken},channel:n?.channel??`sms`}});return this._returnResult({data:{user:null,session:null,messageId:r?.message_id},error:i})}throw new fr(`You must provide either an email or phone number.`)}catch(e){if(await K(this.storage,this.storageKey,t),F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async verifyOtp(e){try{let t,n;`options`in e&&(t=e.options?.redirectTo,n=e.options?.captchaToken);let{data:r,error:i}=await Y(this.fetch,`POST`,`${this.url}/verify`,{headers:this.headers,body:Object.assign(Object.assign({},e),{gotrue_meta_security:{captcha_token:n}}),redirectTo:t,xform:X});if(i)throw i;if(!r)throw Error(`An error occurred on token verification.`);let a=r.session,o=r.user;return a?.access_token&&(await this._saveSession(a),await this._notifyAllSubscribers(e.type==`recovery`?`PASSWORD_RECOVERY`:`SIGNED_IN`,a)),this._returnResult({data:{user:o,session:a},error:null})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithSSO(e){let t=null;try{let n=null,r=null;this.flowType===`pkce`&&([n,r,t]=await this._getCodeChallengeAndMethod());let i=await Y(this.fetch,`POST`,`${this.url}/sso`,{body:Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({},`providerId`in e?{provider_id:e.providerId}:null),`domain`in e?{domain:e.domain}:null),{redirect_to:this._maybeAppendFlowIdToRedirect(e.options?.redirectTo,t)}),e?.options?.captchaToken?{gotrue_meta_security:{captcha_token:e.options.captchaToken}}:null),{skip_http_redirect:!0,code_challenge:n,code_challenge_method:r}),headers:this.headers,xform:xi});return i.data?.url&&V()&&!e.options?.skipBrowserRedirect&&window.location.assign(i.data.url),this._returnResult(i)}catch(e){if(await K(this.storage,this.storageKey,t),F(e))return this._returnResult({data:null,error:e});throw e}}async reauthenticate(){return await this.initializePromise,this.lock==null?await this._reauthenticate():await this._acquireLock(this.lockAcquireTimeout,async()=>await this._reauthenticate())}async _reauthenticate(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;if(n)throw n;if(!t)throw new R;let{error:r}=await Y(this.fetch,`GET`,`${this.url}/reauthenticate`,{headers:this.headers,jwt:t.access_token});return this._returnResult({data:{user:null,session:null},error:r})})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async resend(e){let t=null;try{let n=`${this.url}/resend`;if(`email`in e){let{email:r,type:i,options:a}=e,o=null,s=null;this.flowType===`pkce`&&([o,s,t]=await this._getCodeChallengeAndMethod());let{error:c}=await Y(this.fetch,`POST`,n,{headers:this.headers,body:{email:r,type:i,gotrue_meta_security:{captcha_token:a?.captchaToken},code_challenge:o,code_challenge_method:s},redirectTo:this._maybeAppendFlowIdToRedirect(a?.emailRedirectTo,t)});return c&&await K(this.storage,this.storageKey,t),this._returnResult({data:{user:null,session:null},error:c})}else if(`phone`in e){let{phone:t,type:r,options:i}=e,{data:a,error:o}=await Y(this.fetch,`POST`,n,{headers:this.headers,body:{phone:t,type:r,gotrue_meta_security:{captcha_token:i?.captchaToken}}});return this._returnResult({data:{user:null,session:null,messageId:a?.message_id},error:o})}throw new fr(`You must provide either an email or phone number and a type`)}catch(e){if(await K(this.storage,this.storageKey,t),F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async getSession(){return await this.initializePromise,this.lock==null?await this._useSession(async e=>e):await this._acquireLock(this.lockAcquireTimeout,async()=>this._useSession(async e=>e))}async _acquireLock(e,t){this._debug(`#_acquireLock`,`begin`,e);try{if(this.lockAcquired){let e=this.pendingInLock.length?this.pendingInLock[this.pendingInLock.length-1]:Promise.resolve(),n=(async()=>(await e,await t()))();return this.pendingInLock.push((async()=>{try{await n}catch{}})()),n}return await this.lock(`lock:${this.storageKey}`,e,async()=>{this._debug(`#_acquireLock`,`lock acquired for storage key`,this.storageKey);try{this.lockAcquired=!0;let e=t();for(this.pendingInLock.push((async()=>{try{await e}catch{}})()),await e;this.pendingInLock.length;){let e=[...this.pendingInLock];await Promise.all(e),this.pendingInLock.splice(0,e.length)}return await e}finally{this._debug(`#_acquireLock`,`lock released for storage key`,this.storageKey),this.lockAcquired=!1}})}finally{this._debug(`#_acquireLock`,`end`)}}async _useSession(e){this._debug(`#_useSession`,`begin`);try{return await e(await this.__loadSession())}finally{this._debug(`#_useSession`,`end`)}}async __loadSession(){this._debug(`#__loadSession()`,`begin`),this.lock!=null&&!this.lockAcquired&&this._debug(`#__loadSession()`,`used outside of an acquired lock!`,Error().stack);try{let e=null,t=await W(this.storage,this.storageKey);if(this._debug(`#getSession()`,`session from storage`,t),t!==null&&(this._isValidSession(t)?e=t:(this._debug(`#getSession()`,`session from storage is not valid`),await this._removeSession())),!e)return{data:{session:null},error:null};let n=e.expires_at?e.expires_at*1e3-Date.now()<rr:!1;if(this._debug(`#__loadSession()`,`session has${n?``:` not`} expired`,`expires_at`,e.expires_at),!n)return{data:{session:await this._hydrateSessionUser(e)},error:null};let{data:r,error:i}=await this._callRefreshToken(e.refresh_token);if(i){let e=await W(this.storage,this.storageKey);return e&&this._isValidSession(e)&&e.expires_at&&e.expires_at*1e3>Date.now()?this._returnResult({data:{session:await this._hydrateSessionUser(e)},error:null}):this._returnResult({data:{session:null},error:i})}return this._returnResult({data:{session:r},error:null})}finally{this._debug(`#__loadSession()`,`end`)}}async _hydrateSessionUser(e){if(this.userStorage){let t=await W(this.userStorage,this.storageKey+`-user`);e.user=t?.user?t.user:pi()}if(this.storage.isServer&&e.user&&!e.user.__isUserNotAvailableProxy){let t={value:this.suppressGetSessionWarning};e.user=mi(e.user,t),t.value&&(this.suppressGetSessionWarning=!0)}return e}async getUser(e){if(e)return await this._getUser(e);await this.initializePromise;let t;return t=this.lock==null?await this._getUser():await this._acquireLock(this.lockAcquireTimeout,async()=>await this._getUser()),t.data.user&&(this.suppressGetSessionWarning=!0),t}async _getUser(e){try{return e?await Y(this.fetch,`GET`,`${this.url}/user`,{headers:this.headers,jwt:e,xform:Z}):await this._useSession(async e=>{let{data:t,error:n}=e;if(n)throw n;return!t.session?.access_token&&!this.hasCustomAuthorizationHeader?{data:{user:null},error:new R}:await Y(this.fetch,`GET`,`${this.url}/user`,{headers:this.headers,jwt:t.session?.access_token??void 0,xform:Z})})}catch(e){if(F(e))return dr(e)&&await this._removeSession(),this._returnResult({data:{user:null},error:e});throw e}}async updateUser(e,t={}){return await this.initializePromise,this.lock==null?await this._updateUser(e,t):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._updateUser(e,t))}async _updateUser(e,t={}){let n=null;try{return await this._useSession(async r=>{let{data:i,error:a}=r;if(a)throw a;if(!i.session)throw new R;let o=i.session,s=null,c=null;this.flowType===`pkce`&&e.email!=null&&([s,c,n]=await this._getCodeChallengeAndMethod());let{data:l,error:u}=await Y(this.fetch,`PUT`,`${this.url}/user`,{headers:this.headers,redirectTo:this._maybeAppendFlowIdToRedirect(t?.emailRedirectTo,n),body:Object.assign(Object.assign({},e),{code_challenge:s,code_challenge_method:c}),jwt:o.access_token,xform:Z});if(u)throw u;return o.user=l.user,await this._saveSession(o),await this._notifyAllSubscribers(`USER_UPDATED`,o),this._returnResult({data:{user:o.user},error:null})})}catch(e){if(await K(this.storage,this.storageKey,n),F(e))return this._returnResult({data:{user:null},error:e});throw e}}async setSession(e){return await this.initializePromise,this.lock==null?await this._setSession(e):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._setSession(e))}async _setSession(e){try{if(!e.access_token||!e.refresh_token)throw new R;let t=Date.now()/1e3,n=t,r=!0,i=null,{payload:a}=Ur(e.access_token);if(a.exp&&(n=a.exp,r=n<=t),r){let{data:t,error:n}=await this._callRefreshToken(e.refresh_token);if(n)return this._returnResult({data:{user:null,session:null},error:n});if(!t)return{data:{user:null,session:null},error:null};i=t}else{let{data:r,error:a}=await this._getUser(e.access_token);if(a)return this._returnResult({data:{user:null,session:null},error:a});i={access_token:e.access_token,refresh_token:e.refresh_token,user:r.user,token_type:`bearer`,expires_in:n-t,expires_at:n},await this._saveSession(i),await this._notifyAllSubscribers(`SIGNED_IN`,i)}return this._returnResult({data:{user:i.user,session:i},error:null})}catch(e){if(F(e))return this._returnResult({data:{session:null,user:null},error:e});throw e}}async refreshSession(e){return await this.initializePromise,this.lock==null?await this._refreshSession(e):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._refreshSession(e))}async _refreshSession(e){try{return await this._useSession(async t=>{if(!e){let{data:n,error:r}=t;if(r)throw r;e=n.session??void 0}if(!e?.refresh_token)throw new R;let{data:n,error:r}=await this._callRefreshToken(e.refresh_token);return r?this._returnResult({data:{user:null,session:null},error:r}):n?this._returnResult({data:{user:n.user,session:n},error:null}):this._returnResult({data:{user:null,session:null},error:null})})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async _getSessionFromURL(e,t){try{if(!V())throw new pr(`No browser detected.`);if(e.error||e.error_description||e.error_code)throw new pr(e.error_description||`Error in URL with unspecified error_description`,{error:e.error||`unspecified_error`,code:e.error_code||`unspecified_code`});switch(t){case`implicit`:if(this.flowType===`pkce`)throw new hr(`Not a valid PKCE flow url.`);break;case`pkce`:if(this.flowType===`implicit`)throw new pr(`Not a valid implicit grant flow url.`);break;default:}if(t===`pkce`){if(this._debug(`#_initialize()`,`begin`,`is PKCE flow`,!0),!e.code)throw new hr(`No code detected.`);let{data:t,error:n}=await this._exchangeCodeForSession(e.code,{flowId:e[P]});if(n)throw n;let r=new URL(window.location.href);return r.searchParams.delete(`code`),r.searchParams.delete(P),window.history.replaceState(window.history.state,``,r.toString()),{data:{session:t.session,redirectType:t.redirectType??null},error:null}}let{provider_token:n,provider_refresh_token:r,access_token:i,refresh_token:a,expires_in:o,expires_at:s,token_type:c}=e;if(!i||!o||!a||!c)throw new pr(`No session defined in URL`);let l=Math.round(Date.now()/1e3),u=parseInt(o),d=l+u;s&&(d=parseInt(s));let f=d-l;f*1e3<=N&&console.warn(`@supabase/gotrue-js: Session as retrieved from URL expires in ${f}s, should have been closer to ${u}s`);let p=d-u;l-p>=120?console.warn(`@supabase/gotrue-js: Session as retrieved from URL was issued over 120s ago, URL could be stale`,p,d,l):l-p<0&&console.warn(`@supabase/gotrue-js: Session as retrieved from URL was issued in the future? Check the device clock for skew`,p,d,l);let{data:m,error:h}=await this._getUser(i);if(h)throw h;let g={provider_token:n,provider_refresh_token:r,access_token:i,expires_in:u,expires_at:d,refresh_token:a,token_type:c,user:m.user};return window.location.hash=``,this._debug(`#_getSessionFromURL()`,`clearing window.location.hash`),this._returnResult({data:{session:g,redirectType:e.type},error:null})}catch(e){if(F(e))return this._returnResult({data:{session:null,redirectType:null},error:e});throw e}}_isImplicitGrantCallback(e){return typeof this.detectSessionInUrl==`function`?this.detectSessionInUrl(new URL(window.location.href),e):!!(e.access_token||e.error||e.error_description||e.error_code)}async _isPKCECallback(e){if(!e.code)return!1;let t=Zr(e[P]);return t&&await W(this.storage,$r(this.storageKey,t))?!0:!!await W(this.storage,`${this.storageKey}-code-verifier`)}async signOut(e={scope:`global`}){return await this.initializePromise,this.lock==null?await this._signOut(e):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._signOut(e))}async _signOut({scope:e=`global`}={}){return await this._useSession(async t=>{let n=async()=>{await this._removeSession()},{data:r,error:i}=t;if(i&&!dr(i))return e===`local`&&yr(i)&&await n(),this._returnResult({error:i});let a=r.session?.access_token,o=null,s=e=>{if(o)throw o.thrown;return e};if(e===`local`)try{await n()}catch(e){o={thrown:e}}if(a){let{error:t}=await this.admin.signOut(a,e);if(t&&!(ur(t)&&(t.status===404||t.status===401||t.status===403)||dr(t)))return s(this._returnResult({error:t}))}return e===`global`&&await n(),s(this._returnResult({error:null}))})}onAuthStateChange(e){let t=Lr(),n={id:t,callback:e,unsubscribe:()=>{this._debug(`#unsubscribe()`,`state change callback with id removed`,t),this.stateChangeEmitters.delete(t)}};return this._debug(`#onAuthStateChange()`,`registered callback with id`,t),this.stateChangeEmitters.set(t,n),(async()=>{await this.initializePromise,this.lock==null?await this._emitInitialSession(t):await this._acquireLock(this.lockAcquireTimeout,async()=>{this._emitInitialSession(t)})})(),{data:{subscription:n}}}async _emitInitialSession(e){return await this._useSession(async t=>{try{let{data:{session:n},error:r}=t;if(r)throw r;await this.stateChangeEmitters.get(e)?.callback(`INITIAL_SESSION`,n),this._debug(`INITIAL_SESSION`,`callback id`,e,`session`,n)}catch(t){if(await this.stateChangeEmitters.get(e)?.callback(`INITIAL_SESSION`,null),this._debug(`INITIAL_SESSION`,`callback id`,e,`error`,t),xr(t))return;dr(t)||yr(t)||ur(t)&&(t.code===`refresh_token_not_found`||t.code===`refresh_token_already_used`||t.code===`session_expired`)?console.warn(t):console.error(t)}})}async resetPasswordForEmail(e,t={}){let n=null,r=null,i=null;this.flowType===`pkce`&&([n,r,i]=await this._getCodeChallengeAndMethod(!0));try{return await Y(this.fetch,`POST`,`${this.url}/recover`,{body:{email:e,code_challenge:n,code_challenge_method:r,gotrue_meta_security:{captcha_token:t.captchaToken}},headers:this.headers,redirectTo:this._maybeAppendFlowIdToRedirect(t.redirectTo,i)})}catch(e){if(await K(this.storage,this.storageKey,i),F(e))return this._returnResult({data:null,error:e});throw e}}async getUserIdentities(){try{let{data:e,error:t}=await this.getUser();if(t)throw t;return this._returnResult({data:{identities:e.user.identities??[]},error:null})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async linkIdentity(e){return`token`in e?this.linkIdentityIdToken(e):this.linkIdentityOAuth(e)}async linkIdentityOAuth(e){let t=null;try{let{data:n,error:r}=await this._useSession(async n=>{let{data:r,error:i}=n;if(i)throw i;let{url:a,flowId:o}=await this._getUrlForProvider(`${this.url}/user/identities/authorize`,e.provider,{redirectTo:e.options?.redirectTo,scopes:e.options?.scopes,queryParams:e.options?.queryParams,skipBrowserRedirect:!0});return t=o,await Y(this.fetch,`GET`,a,{headers:this.headers,jwt:r.session?.access_token??void 0})});if(r)throw r;return V()&&!e.options?.skipBrowserRedirect&&window.location.assign(n?.url),this._returnResult({data:{provider:e.provider,url:n?.url,flowId:t},error:null})}catch(n){if(F(n))return this._returnResult({data:{provider:e.provider,url:null,flowId:t},error:n});throw n}}async linkIdentityIdToken(e){return await this._useSession(async t=>{try{let{error:n,data:{session:r}}=t;if(n)throw n;let{options:i,provider:a,token:o,access_token:s,nonce:c}=e,{data:l,error:u}=await Y(this.fetch,`POST`,`${this.url}/token?grant_type=id_token`,{headers:this.headers,jwt:r?.access_token??void 0,body:{provider:a,id_token:o,access_token:s,nonce:c,link_identity:!0,gotrue_meta_security:{captcha_token:i?.captchaToken}},xform:X});return u?this._returnResult({data:{user:null,session:null},error:u}):!l||!l.session||!l.user?this._returnResult({data:{user:null,session:null},error:new z}):(l.session&&(await this._saveSession(l.session),await this._notifyAllSubscribers(`USER_UPDATED`,l.session)),this._returnResult({data:l,error:u}))}catch(e){if(await K(this.storage,this.storageKey,null),F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}})}async unlinkIdentity(e){try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)throw r;return await Y(this.fetch,`DELETE`,`${this.url}/user/identities/${e.identity_id}`,{headers:this.headers,jwt:n.session?.access_token??void 0})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _refreshAccessToken(e){let t=`#_refreshAccessToken()`;this._debug(t,`begin`);try{let n=Date.now();return await Gr(async n=>(n>0&&await Wr(200*2**(n-1)),this._debug(t,`refreshing attempt`,n),await Y(this.fetch,`POST`,`${this.url}/token?grant_type=refresh_token`,{body:{refresh_token:e},headers:this.headers,xform:X})),(e,t)=>{let r=200*2**e;return t&&yr(t)&&Date.now()+r-n<N})}catch(e){if(this._debug(t,`error`,e),F(e))return this._returnResult({data:{session:null,user:null},error:e});throw e}finally{this._debug(t,`end`)}}_isValidSession(e){return typeof e==`object`&&!!e&&`access_token`in e&&`refresh_token`in e&&`expires_at`in e}async _handleProviderSignIn(e,t){let{url:n,flowId:r}=await this._getUrlForProvider(`${this.url}/authorize`,e,{redirectTo:t.redirectTo,scopes:t.scopes,queryParams:t.queryParams});return this._debug(`#_handleProviderSignIn()`,`provider`,e,`options`,t,`url`,n),V()&&!t.skipBrowserRedirect&&window.location.assign(n),{data:{provider:e,url:n,flowId:r},error:null}}async _recoverAndRefresh(){let e=`#_recoverAndRefresh()`;this._debug(e,`begin`);try{let t=await W(this.storage,this.storageKey);if(t&&this.userStorage){let e=await W(this.userStorage,this.storageKey+`-user`);!this.storage.isServer&&Object.is(this.storage,this.userStorage)&&!e&&(e={user:t.user},await U(this.userStorage,this.storageKey+`-user`,e)),t.user=e?.user??pi()}else if(t&&!t.user&&!t.user){let e=await W(this.storage,this.storageKey+`-user`);e&&e?.user?(t.user=e.user,await G(this.storage,this.storageKey+`-user`),await U(this.storage,this.storageKey,t)):t.user=pi()}if(this._debug(e,`session from storage`,t),!this._isValidSession(t)){this._debug(e,`session is not valid`),t!==null&&await this._removeSession();return}let n=(t.expires_at??1/0)*1e3-Date.now()<rr;if(this._debug(e,`session has${n?``:` not`} expired with margin of ${rr}s`),n){if(this.autoRefreshToken&&t.refresh_token){let{error:n}=await this._callRefreshToken(t.refresh_token);n&&(xr(n)?this._debug(e,`refresh discarded by commit guard`,n):this._debug(e,`refresh failed`,n))}}else if(t.user&&t.user.__isUserNotAvailableProxy===!0)try{let{data:n,error:r}=await this._getUser(t.access_token);!r&&n?.user?(t.user=n.user,await this._saveSession(t),await this._notifyAllSubscribers(`SIGNED_IN`,t)):this._debug(e,`could not get user data, skipping SIGNED_IN notification`)}catch(t){console.error(`Error getting user data:`,t),this._debug(e,`error getting user data, skipping SIGNED_IN notification`,t)}else await this._notifyAllSubscribers(`SIGNED_IN`,t)}catch(t){this._debug(e,`error`,t),yr(t)?console.warn(t):console.error(t);return}finally{this._debug(e,`end`)}}async _callRefreshToken(e){var t,n;if(!e)throw new R;if(this.refreshingDeferred)return this.refreshingDeferred.promise;if(this.lastRefreshFailure&&this.lastRefreshFailure.refreshToken===e&&Date.now()<this.lastRefreshFailure.expiresAt)return this._debug(`#_callRefreshToken()`,`returning cached failure (cooldown active)`),this.lastRefreshFailure.result;let r=`#_callRefreshToken()`;this._debug(r,`begin`);try{this.refreshingDeferred=new Hr,this.refreshingDeferred.promise.then(void 0,()=>{});let t=await W(this.storage,this.storageKey),{data:n,error:i}=await this._refreshAccessToken(e);if(i)throw i;if(!n.session)throw new R;let a=await W(this.storage,this.storageKey);if(t!==null&&(a===null||a.refresh_token!==t.refresh_token)){this._debug(r,`commit guard: storage changed since refresh started, discarding rotated tokens`,{startedWith:`present`,nowHolds:a?`replaced`:`cleared`});let e={data:null,error:new br};return this.refreshingDeferred.resolve(e),e}let o=this._sessionRemovalEpoch;if(await this._saveSession(n.session),this._sessionRemovalEpoch!==o){this._debug(r,`commit guard (post-save): _removeSession ran during _saveSession, undoing write`),await G(this.storage,this.storageKey),this.userStorage&&await G(this.userStorage,this.storageKey+`-user`);let e={data:null,error:new br};return this.refreshingDeferred.resolve(e),e}await this._notifyAllSubscribers(`TOKEN_REFRESHED`,n.session);let s={data:n.session,error:null};return this.lastRefreshFailure=null,this.refreshingDeferred.resolve(s),s}catch(i){if(this._debug(r,`error`,i),F(i)){let n={data:null,error:i};if(!yr(i)){let e=await W(this.storage,this.storageKey);e?.expires_at&&e.expires_at*1e3>Date.now()?this._debug(r,`proactive refresh failed, access token still valid — preserving session`):await this._removeSession()}return this.lastRefreshFailure={refreshToken:e,result:n,expiresAt:Date.now()+6e4},(t=this.refreshingDeferred)==null||t.resolve(n),n}throw(n=this.refreshingDeferred)==null||n.reject(i),i}finally{this.refreshingDeferred=null,this._debug(r,`end`)}}async _notifyAllSubscribers(e,t,n=!0){if(this._pendingInitNotifications!==null&&n){this._pendingInitNotifications.push({event:e,session:t,broadcast:n});return}let r=`#_notifyAllSubscribers(${e})`;this._debug(r,`begin`,t,`broadcast = ${n}`);try{this.broadcastChannel&&n&&this.broadcastChannel.postMessage({event:e,session:t});let r=[],i=Array.from(this.stateChangeEmitters.values()).map(async n=>{try{await n.callback(e,t)}catch(e){r.push(e)}});if(await Promise.all(i),r.length>0){for(let e=0;e<r.length;e+=1)console.error(r[e]);throw r[0]}}finally{this._debug(r,`end`)}}async _saveSession(e){this._debug(`#_saveSession()`,e),this.suppressGetSessionWarning=!0;let t=Object.assign({},e),n=t.user&&t.user.__isUserNotAvailableProxy===!0;if(this.userStorage){!n&&t.user&&await U(this.userStorage,this.storageKey+`-user`,{user:t.user});let e=Object.assign({},t);delete e.user;let r=hi(e);await U(this.storage,this.storageKey,r)}else{let e=hi(t);await U(this.storage,this.storageKey,e)}}async _removeSession(){this._sessionRemovalEpoch+=1,this._debug(`#_removeSession()`),this.lastRefreshFailure=null,this.suppressGetSessionWarning=!1,await G(this.storage,this.storageKey),await ii(this.storage,this.storageKey),await G(this.storage,this.storageKey+`-user`),this.userStorage&&await G(this.userStorage,this.storageKey+`-user`),await this._notifyAllSubscribers(`SIGNED_OUT`,null)}_removeVisibilityChangedCallback(){this._debug(`#_removeVisibilityChangedCallback()`);let e=this.visibilityChangedCallback;this.visibilityChangedCallback=null;try{e&&V()&&window!=null&&window.removeEventListener&&window.removeEventListener(`visibilitychange`,e)}catch(e){console.error(`removing visibilitychange callback failed`,e)}}async _startAutoRefresh(){await this._stopAutoRefresh(),this._debug(`#_startAutoRefresh()`);let e=setInterval(()=>this._autoRefreshTokenTick(),N);this.autoRefreshTicker=e,e&&typeof e==`object`&&typeof e.unref==`function`?e.unref():typeof Deno<`u`&&typeof Deno.unrefTimer==`function`&&Deno.unrefTimer(e);let t=setTimeout(async()=>{await this.initializePromise,await this._autoRefreshTokenTick()},0);this.autoRefreshTickTimeout=t,t&&typeof t==`object`&&typeof t.unref==`function`?t.unref():typeof Deno<`u`&&typeof Deno.unrefTimer==`function`&&Deno.unrefTimer(t)}async _stopAutoRefresh(){this._debug(`#_stopAutoRefresh()`);let e=this.autoRefreshTicker;this.autoRefreshTicker=null,e&&clearInterval(e);let t=this.autoRefreshTickTimeout;this.autoRefreshTickTimeout=null,t&&clearTimeout(t)}async startAutoRefresh(){this._removeVisibilityChangedCallback(),await this._startAutoRefresh()}async stopAutoRefresh(){this._removeVisibilityChangedCallback(),await this._stopAutoRefresh()}async dispose(){var e;this._removeVisibilityChangedCallback(),await this._stopAutoRefresh(),(e=this.broadcastChannel)==null||e.close(),this.broadcastChannel=null,this.stateChangeEmitters.clear()}async _autoRefreshTokenTick(){if(this._debug(`#_autoRefreshTokenTick()`,`begin`),this.lock!=null){try{await this._acquireLock(0,async()=>{try{let e=Date.now();try{return await this._useSession(async t=>{let{data:{session:n}}=t;if(!n||!n.refresh_token||!n.expires_at){this._debug(`#_autoRefreshTokenTick()`,`no session`);return}let r=Math.floor((n.expires_at*1e3-e)/N);this._debug(`#_autoRefreshTokenTick()`,`access token expires in ${r} ticks, a tick lasts ${N}ms, refresh threshold is 3 ticks`),r<=3&&await this._callRefreshToken(n.refresh_token)})}catch(e){console.error(`Auto refresh tick failed with error. This is likely a transient error.`,e)}}finally{this._debug(`#_autoRefreshTokenTick()`,`end`)}})}catch(e){if(e instanceof Oi)this._debug(`auto refresh token tick lock not available`);else throw e}return}if(this.refreshingDeferred!==null){this._debug(`#_autoRefreshTokenTick()`,`refresh already in flight, skipping`);return}try{let e=Date.now();try{await this._useSession(async t=>{let{data:{session:n}}=t;if(!n||!n.refresh_token||!n.expires_at){this._debug(`#_autoRefreshTokenTick()`,`no session`);return}let r=Math.floor((n.expires_at*1e3-e)/N);this._debug(`#_autoRefreshTokenTick()`,`access token expires in ${r} ticks, a tick lasts ${N}ms, refresh threshold is 3 ticks`),r<=3&&await this._callRefreshToken(n.refresh_token)})}catch(e){console.error(`Auto refresh tick failed with error. This is likely a transient error.`,e)}}finally{this._debug(`#_autoRefreshTokenTick()`,`end`)}}async _handleVisibilityChange(){if(this._debug(`#_handleVisibilityChange()`),!V()||!(window!=null&&window.addEventListener))return this.autoRefreshToken&&this.startAutoRefresh(),!1;try{this.visibilityChangedCallback=async()=>{try{await this._onVisibilityChanged(!1)}catch(e){this._debug(`#visibilityChangedCallback`,`error`,e)}},window==null||window.addEventListener(`visibilitychange`,this.visibilityChangedCallback),await this._onVisibilityChanged(!0)}catch(e){console.error(`_handleVisibilityChange`,e)}}async _onVisibilityChanged(e){let t=`#_onVisibilityChanged(${e})`;if(this._debug(t,`visibilityState`,document.visibilityState),document.visibilityState===`visible`){if(this.autoRefreshToken&&this._startAutoRefresh(),!e)if(await this.initializePromise,this.lock!=null)await this._acquireLock(this.lockAcquireTimeout,async()=>{if(document.visibilityState!==`visible`){this._debug(t,`acquired the lock to recover the session, but the browser visibilityState is no longer visible, aborting`);return}await this._recoverAndRefresh()});else{if(document.visibilityState!==`visible`){this._debug(t,`visibilityState is no longer visible, skipping recovery`);return}await this._recoverAndRefresh()}}else document.visibilityState===`hidden`&&this.autoRefreshToken&&this._stopAutoRefresh()}async _getUrlForProvider(e,t,n){let r=n?.redirectTo,i=null,a=null,o=null;this.flowType===`pkce`&&([i,a,o]=await this._getCodeChallengeAndMethod(),r=this._maybeAppendFlowIdToRedirect(r,o));let s=[`provider=${encodeURIComponent(t)}`];if(r&&s.push(`redirect_to=${encodeURIComponent(r)}`),n?.scopes&&s.push(`scopes=${encodeURIComponent(n.scopes)}`),i!=null&&a!=null){let e=new URLSearchParams({code_challenge:`${encodeURIComponent(i)}`,code_challenge_method:`${encodeURIComponent(a)}`});s.push(e.toString())}if(n?.queryParams){let e=new URLSearchParams(n.queryParams);s.push(e.toString())}return n?.skipBrowserRedirect&&s.push(`skip_http_redirect=${n.skipBrowserRedirect}`),{url:`${e}?${s.join(`&`)}`,flowId:o}}_maybeAppendFlowIdToRedirect(e,t){return!e||!t||!this.experimental.appendPkceFlowIdToRedirects?e??void 0:ai(e,t)}async _getCodeChallengeAndMethod(e=!1){return oi(this.storage,this.storageKey,e,e=>this._debug(`#_getCodeChallengeAndMethod()`,`evicted oldest pending PKCE verifier slot`,e))}async _unenroll(e){try{return await this._useSession(async t=>{let{data:n,error:r}=t;return r?this._returnResult({data:null,error:r}):await Y(this.fetch,`DELETE`,`${this.url}/factors/${e.factorId}`,{headers:this.headers,jwt:n?.session?.access_token})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _enroll(e){try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let i=Object.assign({friendly_name:e.friendlyName,factor_type:e.factorType},e.factorType===`phone`?{phone:e.phone}:e.factorType===`totp`?{issuer:e.issuer}:{}),{data:a,error:o}=await Y(this.fetch,`POST`,`${this.url}/factors`,{body:i,headers:this.headers,jwt:n?.session?.access_token});return o?this._returnResult({data:null,error:o}):(e.factorType===`totp`&&a.type===`totp`&&a?.totp?.qr_code&&(a.totp.qr_code=`data:image/svg+xml;utf-8,${a.totp.qr_code}`),this._returnResult({data:a,error:null}))})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _verify(e){let t=async()=>{try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let i=Object.assign({challenge_id:e.challengeId},`webauthn`in e?{webauthn:Object.assign(Object.assign({},e.webauthn),{credential_response:e.webauthn.type===`create`?Gi(e.webauthn.credential_response):Ki(e.webauthn.credential_response)})}:{code:e.code}),{data:a,error:o}=await Y(this.fetch,`POST`,`${this.url}/factors/${e.factorId}/verify`,{body:i,headers:this.headers,jwt:n?.session?.access_token});return o?this._returnResult({data:null,error:o}):(await this._saveSession(Object.assign({expires_at:Math.round(Date.now()/1e3)+a.expires_in},a)),await this._notifyAllSubscribers(`MFA_CHALLENGE_VERIFIED`,a),this._returnResult({data:a,error:o}))})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}};return this.lock==null?t():this._acquireLock(this.lockAcquireTimeout,t)}async _challenge(e){let t=async()=>{try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let i=await Y(this.fetch,`POST`,`${this.url}/factors/${e.factorId}/challenge`,{body:e,headers:this.headers,jwt:n?.session?.access_token});if(i.error)return i;let{data:a}=i;if(a.type!==`webauthn`)return{data:a,error:null};switch(a.webauthn.type){case`create`:return{data:Object.assign(Object.assign({},a),{webauthn:Object.assign(Object.assign({},a.webauthn),{credential_options:Object.assign(Object.assign({},a.webauthn.credential_options),{publicKey:Ui(a.webauthn.credential_options.publicKey)})})}),error:null};case`request`:return{data:Object.assign(Object.assign({},a),{webauthn:Object.assign(Object.assign({},a.webauthn),{credential_options:Object.assign(Object.assign({},a.webauthn.credential_options),{publicKey:Wi(a.webauthn.credential_options.publicKey)})})}),error:null}}})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}};return this.lock==null?t():this._acquireLock(this.lockAcquireTimeout,t)}async _challengeAndVerify(e){let{data:t,error:n}=await this._challenge({factorId:e.factorId});return n?this._returnResult({data:null,error:n}):await this._verify({factorId:e.factorId,challengeId:t.id,code:e.code})}async _listFactors(){let{data:{user:e},error:t}=await this.getUser();if(t)return{data:null,error:t};let n={all:[],phone:[],totp:[],webauthn:[],recovery_code:[]};for(let t of e?.factors??[])n.all.push(t),t.status===`verified`&&t.factor_type in n&&Array.isArray(n[t.factor_type])&&n[t.factor_type].push(t);return{data:n,error:null}}async _getAuthenticatorAssuranceLevel(e){if(e)try{let{payload:t}=Ur(e),n=null;t.aal&&(n=t.aal);let r=n,{data:{user:i},error:a}=await this.getUser(e);if(a)return this._returnResult({data:null,error:a});((i?.factors)?.filter(e=>e.status===`verified`)??[]).length>0&&(r=`aal2`);let o=t.amr||[];return{data:{currentLevel:n,nextLevel:r,currentAuthenticationMethods:o},error:null}}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}let{data:{session:t},error:n}=await this.getSession();if(n)return this._returnResult({data:null,error:n});if(!t)return{data:{currentLevel:null,nextLevel:null,currentAuthenticationMethods:[]},error:null};let{payload:r}=Ur(t.access_token),i=null;r.aal&&(i=r.aal);let a=i;(t.user.factors?.filter(e=>e.status===`verified`)??[]).length>0&&(a=`aal2`);let o=r.amr||[];return{data:{currentLevel:i,nextLevel:a,currentAuthenticationMethods:o},error:null}}async _getRecoveryCodesStatus(){fi(this.experimental);try{return await this._useSession(async e=>{let{data:t,error:n}=e;if(n)return this._returnResult({data:null,error:n});let{data:r,error:i}=await Y(this.fetch,`GET`,`${this.url}/factors/recovery-codes`,{headers:this.headers,jwt:t?.session?.access_token});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _generateRecoveryCodes(e){fi(this.experimental);try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let{data:i,error:a}=await Y(this.fetch,`POST`,`${this.url}/factors/recovery-codes`,{body:e?.friendlyName?{friendly_name:e.friendlyName}:void 0,headers:this.headers,jwt:n?.session?.access_token});return a?this._returnResult({data:null,error:a}):this._returnResult({data:i,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _verifyRecoveryCode(e){fi(this.experimental);let t=async()=>{try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let{data:i,error:a}=await Y(this.fetch,`POST`,`${this.url}/factors/recovery-codes/verify`,{body:{code:e.code},headers:this.headers,jwt:n?.session?.access_token});if(a)return this._returnResult({data:null,error:a});let o=Object.assign({expires_at:Ir(i.expires_in)},i);return await this._saveSession(o),await this._notifyAllSubscribers(`MFA_CHALLENGE_VERIFIED`,o),this._returnResult({data:i,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}};return this.lock==null?t():this._acquireLock(this.lockAcquireTimeout,t)}async _regenerateRecoveryCodes(){fi(this.experimental);try{return await this._useSession(async e=>{let{data:t,error:n}=e;if(n)return this._returnResult({data:null,error:n});let{data:r,error:i}=await Y(this.fetch,`POST`,`${this.url}/factors/recovery-codes/regenerate`,{headers:this.headers,jwt:t?.session?.access_token});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _unenrollRecoveryCodes(){fi(this.experimental);try{return await this._useSession(async e=>{let{data:t,error:n}=e;if(n)return this._returnResult({data:null,error:n});let{data:r,error:i}=await Y(this.fetch,`DELETE`,`${this.url}/factors/recovery-codes`,{headers:this.headers,jwt:t?.session?.access_token});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _getAuthorizationDetails(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;return r?this._returnResult({data:null,error:r}):n?await Y(this.fetch,`GET`,`${this.url}/oauth/authorizations/${e}`,{headers:this.headers,jwt:n.access_token,xform:e=>({data:e,error:null})}):this._returnResult({data:null,error:new R})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _approveAuthorization(e,t){try{return await this._useSession(async n=>{let{data:{session:r},error:i}=n;if(i)return this._returnResult({data:null,error:i});if(!r)return this._returnResult({data:null,error:new R});let a=await Y(this.fetch,`POST`,`${this.url}/oauth/authorizations/${e}/consent`,{headers:this.headers,jwt:r.access_token,body:{action:`approve`},xform:e=>({data:e,error:null})});return a.data&&a.data.redirect_url&&V()&&!t?.skipBrowserRedirect&&window.location.assign(a.data.redirect_url),a})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _denyAuthorization(e,t){try{return await this._useSession(async n=>{let{data:{session:r},error:i}=n;if(i)return this._returnResult({data:null,error:i});if(!r)return this._returnResult({data:null,error:new R});let a=await Y(this.fetch,`POST`,`${this.url}/oauth/authorizations/${e}/consent`,{headers:this.headers,jwt:r.access_token,body:{action:`deny`},xform:e=>({data:e,error:null})});return a.data&&a.data.redirect_url&&V()&&!t?.skipBrowserRedirect&&window.location.assign(a.data.redirect_url),a})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _listOAuthGrants(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;return n?this._returnResult({data:null,error:n}):t?await Y(this.fetch,`GET`,`${this.url}/user/oauth/grants`,{headers:this.headers,jwt:t.access_token,xform:e=>({data:e,error:null})}):this._returnResult({data:null,error:new R})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _revokeOAuthGrant(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;return r?this._returnResult({data:null,error:r}):n?(await Y(this.fetch,`DELETE`,`${this.url}/user/oauth/grants`,{headers:this.headers,jwt:n.access_token,query:{client_id:e.clientId},noResolveJson:!0}),{data:{},error:null}):this._returnResult({data:null,error:new R})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async fetchJwk(e,t={keys:[]}){let n=t.keys.find(t=>t.kid===e);if(n)return n;let r=Date.now();if(n=this.jwks.keys.find(t=>t.kid===e),n&&this.jwks_cached_at+6e5>r)return n;let{data:i,error:a}=await Y(this.fetch,`GET`,`${this.url}/.well-known/jwks.json`,{headers:this.headers});if(a)throw a;return!i.keys||i.keys.length===0||(this.jwks=i,this.jwks_cached_at=r,n=i.keys.find(t=>t.kid===e),!n)?null:n}async getClaims(e,t={}){try{let n=e;if(!n){let{data:e,error:t}=await this.getSession();if(t||!e.session)return this._returnResult({data:null,error:t});n=e.session.access_token}let{header:r,payload:i,signature:a,raw:{header:o,payload:s}}=Ur(n);if(!t?.allowExpired)try{li(i.exp)}catch(e){throw new wr(e instanceof Error?e.message:`JWT validation failed`)}let c=!r.alg||r.alg.startsWith(`HS`)||!r.kid||!(`crypto`in globalThis&&`subtle`in globalThis.crypto)?null:await this.fetchJwk(r.kid,t?.keys?{keys:t.keys}:t?.jwks);if(!c){let{error:e}=await this.getUser(n);if(e)throw e;return{data:{claims:i,header:r,signature:a},error:null}}let l=ui(r.alg),u=await crypto.subtle.importKey(`jwk`,c,l,!0,[`verify`]);if(!await crypto.subtle.verify(l,u,a,Fr(`${o}.${s}`)))throw new wr(`Invalid JWT signature`);return{data:{claims:i,header:r,signature:a},error:null}}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async signInWithPasskey(e){try{if(!Ji())return this._returnResult({data:null,error:new I(`Browser does not support WebAuthn`,null)});let{data:t,error:n}=await this._startPasskeyAuthentication({options:{captchaToken:e?.options?.captchaToken}});if(n||!t)return this._returnResult({data:null,error:n});let{data:r,error:i}=await Xi({publicKey:Wi(t.options),signal:e?.options?.signal??Hi.createNewAbortSignal(),mediation:e?.options?.mediation});if(i||!r)return this._returnResult({data:null,error:i??new I(`WebAuthn ceremony failed`,null)});let a=Ki(r);return this._verifyPasskeyAuthentication({challengeId:t.challenge_id,credential:a})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async registerPasskey(e){try{if(!Ji())return this._returnResult({data:null,error:new I(`Browser does not support WebAuthn`,null)});let{data:t,error:n}=await this._startPasskeyRegistration();if(n||!t)return this._returnResult({data:null,error:n});let{data:r,error:i}=await Yi({publicKey:Ui(t.options),signal:e?.options?.signal??Hi.createNewAbortSignal()});if(i||!r)return this._returnResult({data:null,error:i??new I(`WebAuthn ceremony failed`,null)});let a=Gi(r);return this._verifyPasskeyRegistration({challengeId:t.challenge_id,credential:a})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _startPasskeyRegistration(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;if(n)return this._returnResult({data:null,error:n});if(!t)return this._returnResult({data:null,error:new R});let{data:r,error:i}=await Y(this.fetch,`POST`,`${this.url}/passkeys/registration/options`,{headers:this.headers,jwt:t.access_token,body:{}});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _verifyPasskeyRegistration(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;if(r)return this._returnResult({data:null,error:r});if(!n)return this._returnResult({data:null,error:new R});let{data:i,error:a}=await Y(this.fetch,`POST`,`${this.url}/passkeys/registration/verify`,{headers:this.headers,jwt:n.access_token,body:{challenge_id:e.challengeId,credential:e.credential}});return a?this._returnResult({data:null,error:a}):this._returnResult({data:i,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _startPasskeyAuthentication(e){try{let{data:t,error:n}=await Y(this.fetch,`POST`,`${this.url}/passkeys/authentication/options`,{headers:this.headers,body:{gotrue_meta_security:{captcha_token:e?.options?.captchaToken}}});return n?this._returnResult({data:null,error:n}):this._returnResult({data:t,error:null})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _verifyPasskeyAuthentication(e){try{let{data:t,error:n}=await Y(this.fetch,`POST`,`${this.url}/passkeys/authentication/verify`,{headers:this.headers,body:{challenge_id:e.challengeId,credential:e.credential},xform:X});return n?this._returnResult({data:null,error:n}):(t.session&&(await this._saveSession(t.session),await this._notifyAllSubscribers(`SIGNED_IN`,t.session)),this._returnResult({data:t,error:null}))}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _listPasskeys(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;if(n)return this._returnResult({data:null,error:n});if(!t)return this._returnResult({data:null,error:new R});let{data:r,error:i}=await Y(this.fetch,`GET`,`${this.url}/passkeys`,{headers:this.headers,jwt:t.access_token,xform:e=>({data:e,error:null})});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _updatePasskey(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;if(r)return this._returnResult({data:null,error:r});if(!n)return this._returnResult({data:null,error:new R});let{data:i,error:a}=await Y(this.fetch,`PATCH`,`${this.url}/passkeys/${e.passkeyId}`,{headers:this.headers,jwt:n.access_token,body:{friendly_name:e.friendlyName}});return a?this._returnResult({data:null,error:a}):this._returnResult({data:i,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _deletePasskey(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;if(r)return this._returnResult({data:null,error:r});if(!n)return this._returnResult({data:null,error:new R});let{error:i}=await Y(this.fetch,`DELETE`,`${this.url}/passkeys/${e.passkeyId}`,{headers:this.headers,jwt:n.access_token,noResolveJson:!0});return i?this._returnResult({data:null,error:i}):this._returnResult({data:null,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}};oa.nextInstanceID={};var sa=oa,ca=Ei,la=sa,ua=class extends la{constructor(e){super(e)}},da=class{constructor(e,t,n){this.supabaseUrl=e,this.supabaseKey=t;let r=tr(e);if(!t)throw Error(`supabaseKey is required.`);Bn(t),Jn(n),this.realtimeUrl=new URL(`realtime/v1`,r),this.realtimeUrl.protocol=this.realtimeUrl.protocol.replace(`http`,`ws`),this.authUrl=new URL(`auth/v1`,r),this.storageUrl=new URL(`storage/v1`,r),this.functionsUrl=new URL(`functions/v1`,r);let i=`sb-${r.hostname.split(`.`)[0]}-auth-token`,a={db:En,realtime:On,auth:{...Dn,storageKey:i},global:Tn,tracePropagation:kn},o=er(n??{},a);this.settings=o,this.storageKey=o.auth.storageKey??``,this.headers=o.global.headers??{},o.accessToken?(this.accessToken=o.accessToken,this.auth=new Proxy({},{get:(e,t)=>{throw Error(`@supabase/supabase-js: Supabase Client is configured with the accessToken option, accessing supabase.auth.${String(t)} is not possible`)}})):this.auth=this._initSupabaseAuthClient(o.auth??{},this.headers,o.global.fetch),this.fetch=Vn(t,e,this._getSessionToken.bind(this),o.global.fetch,o.tracePropagation),this.functionsFetch=Vn(t,e,this._getSessionToken.bind(this),o.global.fetch,o.tracePropagation,{omitApiKeyAsBearer:!0}),this.realtime=this._initRealtimeClient({headers:this.headers,accessToken:this._getAccessToken.bind(this),fetch:this.fetch,...o.realtime}),this.accessToken&&Promise.resolve(this.accessToken()).then(e=>this.realtime.setAuth(e)).catch(e=>console.warn(`Failed to set initial Realtime auth token:`,e)),this.rest=new fe(new URL(`rest/v1`,r).href,{headers:this.headers,schema:o.db.schema,fetch:In(o.global.fetch),wrapFetch:n=>Vn(t,e,this._getSessionToken.bind(this),n,o.tracePropagation),timeout:o.db.timeout,urlLengthLimit:o.db.urlLengthLimit,retry:o.db.retry}),this.storage=new vn(this.storageUrl.href,this.headers,this.fetch,n?.storage),o.accessToken||this._listenForAuthEvents()}get functions(){return new l(this.functionsUrl.href,{headers:this.headers,customFetch:this.functionsFetch})}from(e,t){return this.rest.from(e,t)}schema(e){return this.rest.schema(e)}getOpenApiSpec(){return this.rest.getOpenApiSpec()}rpc(e,t={},n={head:!1,get:!1,count:void 0}){return this.rest.rpc(e,t,n)}channel(e,t={config:{}}){return this.realtime.channel(e,t)}getChannels(){return this.realtime.getChannels()}removeChannel(e){return this.realtime.removeChannel(e)}removeAllChannels(){return this.realtime.removeAllChannels()}async _getSessionToken(){if(this.accessToken)return await this.accessToken();let{data:e}=await this.auth.getSession();return e.session?.access_token??null}async _getAccessToken(){return await this._getSessionToken()??this.supabaseKey}_initSupabaseAuthClient({autoRefreshToken:e,persistSession:t,detectSessionInUrl:n,storage:r,userStorage:i,storageKey:a,flowType:o,lock:s,debug:c,throwOnError:l,experimental:u,lockAcquireTimeout:d,skipAutoInitialize:f},p,m){let h={Authorization:`Bearer ${this.supabaseKey}`,apikey:`${this.supabaseKey}`};return new ua({url:this.authUrl.href,headers:{...h,...p},storageKey:a,autoRefreshToken:e,persistSession:t,detectSessionInUrl:n,storage:r,userStorage:i,flowType:o,lock:s,debug:c,throwOnError:l,experimental:u,fetch:m,lockAcquireTimeout:d,skipAutoInitialize:f,hasCustomAuthorizationHeader:Object.keys(this.headers).some(e=>e.toLowerCase()===`authorization`)})}_initRealtimeClient(e){return new yt(this.realtimeUrl.href,{...e,params:{apikey:this.supabaseKey,...e?.params}})}_listenForAuthEvents(){return this.auth.onAuthStateChange((e,t)=>{this._handleTokenChanged(e,`CLIENT`,t?.access_token)})}_handleTokenChanged(e,t,n){(e===`TOKEN_REFRESHED`||e===`SIGNED_IN`||e===`INITIAL_SESSION`)&&this.changedAccessToken!==n?(this.changedAccessToken=n,this.realtime.setAuth(n)):e===`SIGNED_OUT`&&(this.realtime.setAuth(),t==`STORAGE`&&this.auth.signOut(),this.changedAccessToken=void 0)}};let fa=(e,t,n)=>new da(e,t,n);function pa(){if(typeof window<`u`||globalThis.Deno!==void 0)return!1;let e=globalThis.process;if(!e)return!1;let t=e.version;if(t==null)return!1;let n=t.match(/^v(\d+)\./);return n?parseInt(n[1],10)<=20:!1}return pa()&&console.warn(`⚠️  Node.js 20 and below are deprecated and will no longer be supported in future versions of @supabase/supabase-js. Please upgrade to Node.js 22 or later. For more information, visit: https://github.com/orgs/supabase/discussions/45715`),e.AuthAdminApi=ca,e.AuthApiError=lr,e.AuthClient=la,e.AuthError=cr,e.AuthImplicitGrantRedirectError=pr,e.AuthInvalidCredentialsError=fr,e.AuthInvalidJwtError=wr,e.AuthInvalidTokenResponseError=z,e.AuthPKCECodeVerifierMissingError=gr,e.AuthPKCEGrantCodeExchangeError=hr,e.AuthRefreshDiscardedError=br,e.AuthRetryableFetchError=vr,e.AuthSessionMissingError=R,e.AuthUnknownError=I,e.AuthWeakPasswordError=Sr,e.CustomAuthError=L,Object.defineProperty(e,`FunctionRegion`,{enumerable:!0,get:function(){return c}}),e.FunctionsError=i,e.FunctionsFetchError=a,e.FunctionsHttpError=s,e.FunctionsRelayError=o,e.GoTrueAdminApi=Ei,e.GoTrueClient=sa,e.NavigatorLockAcquireTimeoutError=ki,e.PostgrestError=u,e.REALTIME_CHANNEL_STATES=ft,Object.defineProperty(e,`REALTIME_LISTEN_TYPES`,{enumerable:!0,get:function(){return E}}),Object.defineProperty(e,`REALTIME_POSTGRES_CHANGES_LISTEN_EVENT`,{enumerable:!0,get:function(){return dt}}),Object.defineProperty(e,`REALTIME_PRESENCE_LISTEN_EVENTS`,{enumerable:!0,get:function(){return Qe}}),Object.defineProperty(e,`REALTIME_SUBSCRIBE_STATES`,{enumerable:!0,get:function(){return D}}),e.RealtimeChannel=pt,e.RealtimeClient=yt,e.RealtimePostgresFilterBuilder=lt,e.RealtimePresence=$e,e.SIGN_OUT_SCOPES=Ti,e.StorageApiError=It,e.SupabaseClient=da,e.WebSocketFactory=pe,e.createClient=fa,e.isAuthApiError=ur,e.isAuthError=F,e.isAuthImplicitGrantRedirectError=mr,e.isAuthPKCECodeVerifierMissingError=_r,e.isAuthRefreshDiscardedError=xr,e.isAuthRetryableFetchError=yr,e.isAuthSessionMissingError=dr,e.isAuthWeakPasswordError=Cr,e.lockInternals=Q,e.navigatorLock=ji,e.postgresChangesFilter=ut,e.processLock=Ni,e})({});</script>
-<script>window.APP_NUVEM = {"url":"https://iyrqrqzmsidgbgmtrfwj.supabase.co","chave":"sb_publishable_1OqJqpVoNNQIHzKsgEVa0Q_mDkpHkeo"}; window.APP_MODO = 'tudo'; window.APP_VERSAO = '2026-12-22T17:39';</script>
+<script>window.APP_NUVEM = {"url":"https://iyrqrqzmsidgbgmtrfwj.supabase.co","chave":"sb_publishable_1OqJqpVoNNQIHzKsgEVa0Q_mDkpHkeo"}; window.APP_MODO = 'tudo'; window.APP_VERSAO = '2026-12-23T13:39';</script>
 <script>{
 const M = window.Motor;
 const $ = (s, r = document) => r.querySelector(s);
@@ -2328,21 +2405,33 @@ function registrarTreino(a, t) {
   const ref = rm1Efetivo(a, t.data).rm1;
   const des = M.desempenhoSessao(t.exercicios || [], ref);
   const comb = M.avaliarSessaoCombinada(des.razao, t.borg, t.borg_esperado, CFG().peso_carga);
-  const reg = { ...t, carga: carga.carga_pse, carga_fc: carga.carga_fc, zona_fc: carga.zona_fc, kcal, volume_load: M.volumeLoad(t.exercicios || []), desempenho: des.razao, indice: comb.indice, feedback: { tipo: comb.tipo, mensagem: comb.mensagem } };
+  const reg = { ...t, escala: 'cr10', carga: carga.carga_pse, carga_fc: carga.carga_fc, zona_fc: carga.zona_fc, kcal, volume_load: M.volumeLoad(t.exercicios || []), desempenho: des.razao, indice: comb.indice, feedback: { tipo: comb.tipo, mensagem: comb.mensagem } };
   a.treinos = a.treinos.filter((x) => x.data !== t.data).concat(reg).sort((x, y) => (x.data < y.data ? -1 : 1));
   return reg;
 }
 
-const estadoVazio = () => ({ versao: 4, papel: 'instrutor', alunoAtual: null, alunos: [], cfg: M.normalizarConfig(null), videos: {} });
+const estadoVazio = () => ({ versao: 4, papel: 'instrutor', alunoAtual: null, alunos: [], cfg: M.normalizarConfig(null), videos: {}, programas: [] });
 
 // ---------- estado ----------
 // Os dados ficam em dois lugares: no navegador (localStorage, rápido) e na conta Claude do usuário (db do artefato,
 // área privada data/users/<id>/), que sobrevive a fechar o app, trocar de aparelho e novas versões do protótipo.
+// Treinos anotados antes da escala CR-10 guardam o valor original em borg_6_20; o app passa a usar borg na escala 0–10.
+function migrarEsforco(a, cfg) {
+  for (const t of a.treinos || []) {
+    if (t.escala === 'cr10') continue;
+    if (typeof t.borg === 'number') { t.borg_6_20 = t.borg; t.borg = M.borgParaCR10(t.borg); }
+    if (Array.isArray(t.borg_esperado) && t.borg_esperado[0] >= 6) { t.borg_esperado_6_20 = t.borg_esperado.slice(); t.borg_esperado = t.borg_esperado.map(M.borgParaCR10); }
+    if (typeof t.borg === 'number' && typeof t.tempo === 'number') t.carga = Math.round(t.borg * t.tempo);
+    try { if (t.borg_esperado) { const c = M.avaliarSessaoCombinada(t.desempenho ?? null, t.borg, t.borg_esperado, cfg.peso_carga); t.indice = c.indice; t.feedback = { tipo: c.tipo, mensagem: c.mensagem }; } } catch { /* mantém */ }
+    t.escala = 'cr10';
+  }
+}
 function prepararEstado(x) {
   if (!x || x.versao !== 4) x = estadoVazio();
   if (!x.videos || typeof x.videos !== 'object') x.videos = {};
+  if (!Array.isArray(x.programas)) x.programas = [];
   x.cfg = M.normalizarConfig(x.cfg);
-  for (const a of x.alunos) { try { a.avaliacao.resultado = M.avaliarParcial(a.avaliacao.entrada, x.cfg.nivel_geral_regra); } catch { /* mantém */ } a.gostos = a.gostos || {}; a.treinos = a.treinos || []; a.checkins = a.checkins || []; a.sugestoes = a.sugestoes || []; a.ajustes = a.ajustes || {}; a.prescricao.divisao = a.prescricao.divisao || 'ABC'; a.prescricao.modo = a.prescricao.modo || 'dias'; }
+  for (const a of x.alunos) { try { a.avaliacao.resultado = M.avaliarParcial(a.avaliacao.entrada, x.cfg.nivel_geral_regra); } catch { /* mantém */ } a.gostos = a.gostos || {}; a.treinos = a.treinos || []; a.checkins = a.checkins || []; a.sugestoes = a.sugestoes || []; a.ajustes = a.ajustes || {}; a.prescricao.divisao = a.prescricao.divisao || 'ABC'; a.prescricao.modo = a.prescricao.modo || 'dias'; migrarEsforco(a, x.cfg); }
   return x;
 }
 let localOk = true;
@@ -2427,6 +2516,7 @@ const conviteDaUrl = () => {
   try { const c = new URLSearchParams(location.search).get('convite'); if (c) { localStorage.setItem('apptreino-convite', c); history.replaceState(null, '', location.pathname); } } catch { /* ok */ }
   try { return localStorage.getItem('apptreino-convite') || ''; } catch { return ''; }
 };
+const LOGO_ENTRADA = `<div class="logo-entrada" aria-label="SYKON"><svg class="logo-s" viewBox="0 0 120 54" aria-hidden="true"><g fill="#E0101B" stroke="#E0101B" stroke-width="2" stroke-linejoin="round"><polygon points="44,2 118,2 104,14 56,14 46,24 32,24"/><polygon points="60,22 98,22 106,30 84,52 68,52 86,34 50,34"/><polygon points="20,40 72,40 62,50 8,50"/></g></svg><span class="wm" aria-hidden="true">SY<i>K</i>ON</span><small>Treino com ciência</small></div>`;
 function telaEntrada() {
   document.body.classList.add('entrada');
   $('#abas').innerHTML = '';
@@ -2435,21 +2525,25 @@ function telaEntrada() {
   if (e.modo === 'semperfil') {
     $('#conteudo').innerHTML = `<div class="entrada-cx cartao"><h2>Quase lá</h2><p>${esc(e.msg || 'Esta conta ainda não está ligada a um instrutor. Abra o link de convite que teu instrutor te mandou.')}</p>${e.link ? `<a class="btn largo" href="${esc(e.link)}">Ir para a área do aluno</a>` : ''}<button class="btn largo sec" id="sair">Sair</button></div>`; return;
   }
+  if (e.modo === 'consentimento') { $('#conteudo').innerHTML = telaConsentimento(); return; }
   if (e.modo === 'novasenha') {
     $('#conteudo').innerHTML = `<form class="entrada-cx cartao" id="form-novasenha"><h2>Nova senha</h2><label>Nova senha<input id="en-senha" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn largo grande" type="submit" ${e.ocupado ? 'disabled' : ''}>Salvar senha</button>${e.msg ? `<p class="aviso">${esc(e.msg)}</p>` : ''}</form>`; return;
   }
   const criar = e.modo === 'criar';
   $('#conteudo').innerHTML = `<form class="entrada-cx cartao" id="form-entrada" novalidate>
+    ${LOGO_ENTRADA}
     ${conv ? '<p class="recado suave"><b>Convite do teu instrutor ✅</b><span>Cria tua conta (ou entra, se já tiver) e teu treino aparece aqui.</span></p>' : ''}
     <h2>${criar ? (conv ? 'Criar minha conta' : 'Criar conta de instrutor') : MODO === 'aluno' ? 'Área do aluno' : MODO === 'instrutor' ? 'Área do instrutor' : 'Entrar'}</h2>
     ${criar ? `<label>Teu nome<input id="en-nome" autocomplete="name" required value="${esc(e.nome || '')}"></label>` : ''}
     <label>E-mail<input id="en-email" type="email" autocomplete="email" inputmode="email" required value="${esc(e.email || '')}"></label>
     <label>Senha${criar ? ' (mínimo 8 caracteres)' : ''}<input id="en-senha" type="password" autocomplete="${criar ? 'new-password' : 'current-password'}" minlength="8" required></label>
+    ${criar ? caixasConsentimento() : ''}
     <button class="btn largo grande" type="submit" ${e.ocupado ? 'disabled' : ''}>${e.ocupado ? 'Aguarde…' : criar ? 'Criar conta' : 'Entrar'}</button>
     ${e.msg ? `<p class="aviso" role="alert">${esc(e.msg)}</p>` : ''}
     ${MODO === 'aluno' && !criar && !conv ? '' : `<p class="centro"><button type="button" class="link" id="en-trocar">${criar ? 'Já tenho conta: entrar' : conv ? 'Ainda não tenho conta: criar' : 'Sou instrutor e ainda não tenho conta'}</button></p>`}
     ${criar ? '' : '<p class="centro"><button type="button" class="link" id="en-esqueci">Esqueci a senha</button></p>'}
     ${!conv && !criar && MODO !== 'instrutor' ? '<p class="nota centro">Primeira vez? Abra o link de convite que teu instrutor te mandou.</p>' : ''}
+    <p class="nota centro"><button type="button" class="link" data-doc="termos">Termos de uso</button> · <button type="button" class="link" data-doc="privacidade">Privacidade</button></p>
   </form>`;
 }
 async function entrar() {
@@ -2459,6 +2553,8 @@ async function entrar() {
   if (criar && !nome) { e.msg = 'Escreve teu nome.'; render(); return; }
   if (!/^\S+@\S+\.\S+$/.test(email)) { e.msg = 'Confere o e-mail.'; render(); return; }
   if (senha.length < (criar ? 8 : 1)) { e.msg = criar ? 'A senha precisa ter pelo menos 8 caracteres.' : 'Escreve tua senha.'; render(); return; }
+  if (criar && !($('#ck-termos')?.checked && $('#ck-saude')?.checked)) { e.msg = 'Para criar a conta, marca as duas opções sobre termos e dados de saúde.'; render(); return; }
+  if (criar) try { localStorage.setItem('apptreino-consent', VERSAO_TERMOS); } catch { /* ok */ }
   e.ocupado = true; e.msg = ''; render();
   const conv = conviteDaUrl();
   const r = criar
@@ -2498,6 +2594,12 @@ async function contaCarregar() {
     perfil = r.data.perfil;
   } else if (perfil && cod) { try { localStorage.removeItem('apptreino-convite'); } catch { /* ok */ } }
   if (!perfil) { conta.carregando = false; conta.entrada = { modo: 'semperfil', msg: '' }; render(); return; }
+  if (!(await temConsentimento(user.id))) {
+    let pend = ''; try { pend = localStorage.getItem('apptreino-consent') || ''; } catch { /* ok */ }
+    const ok = pend === VERSAO_TERMOS && !(await gravarConsentimento(user.id)).error;
+    if (!ok) { conta.carregando = false; conta.perfil = null; conta.entrada = { modo: 'consentimento', msg: '' }; render(); return; }
+  }
+  try { localStorage.removeItem('apptreino-consent'); } catch { /* ok */ }
   conta.perfil = perfil;
   const idInstr = perfil.tipo_perfil === 'aluno' ? perfil.id_instrutor : perfil.id;
   const [fr, cr] = await Promise.all([SB.from('fichas_app').select('id,id_aluno,dados').order('atualizado_em'), SB.from('config_app').select('dados').eq('id_instrutor', idInstr).maybeSingle()]);
@@ -2509,9 +2611,9 @@ async function contaCarregar() {
   const papel = aluno || MODO === 'aluno' ? 'aluno' : 'instrutor';
   // instrutor no link do aluno: abre a ficha com o nome dele, se houver
   const minha = !aluno && fichas.find((f) => mesmoNome(f.dados?.nome, perfil.nome));
-  S = prepararEstado({ versao: 4, papel, alunoAtual: (minha || fichas[0])?.id || null, alunos: fichas.map((f) => ({ ...f.dados, id: f.id })), cfg: cr.data?.dados?.cfg || null, videos: cr.data?.dados?.videos || {} });
+  S = prepararEstado({ versao: 4, papel, alunoAtual: (minha || fichas[0])?.id || null, alunos: fichas.map((f) => ({ ...f.dados, id: f.id })), cfg: cr.data?.dados?.cfg || null, videos: cr.data?.dados?.videos || {}, programas: cr.data?.dados?.programas || [] });
   conta.escritos = Object.fromEntries(S.alunos.map((a) => [a.id, jsonFicha(a)]));
-  conta.escritos.__cfg = JSON.stringify({ cfg: S.cfg, videos: S.videos });
+  conta.escritos.__cfg = JSON.stringify({ cfg: S.cfg, videos: S.videos, programas: S.programas });
   if (aluno && !S.alunos.length) { conta.perfil = null; conta.carregando = false; conta.entrada = { modo: 'semperfil', msg: 'Tua conta está ligada ao teu instrutor, mas a ficha ainda não apareceu. Pede para ele abrir o app uma vez.' }; render(); return; }
   if (!aluno) atualizarSugestoes(); else S.alunos.forEach(aplicarPedidos);
   ui = { tela: papel === 'aluno' ? 'hoje' : 'painel', ficha: null, exec: null, novo: null, editando: null, aviso: `Olá, ${perfil.nome.split(' ')[0]}!` };
@@ -2519,6 +2621,7 @@ async function contaCarregar() {
   conta.carregando = false; conta.estado = 'ok';
   document.body.classList.remove('entrada');
   render(); mostrarArmaz(); contaAgendar();
+  registrarAcesso('entrou no app', aluno ? S.alunos[0]?.id : null);
 }
 function contaAgendar() { if (!conta.perfil) return; clearTimeout(conta.timer); conta.timer = setTimeout(contaGravar, 1000); }
 async function contaGravar() {
@@ -2550,10 +2653,10 @@ async function contaGravar() {
         if (error) throw error;
         delete conta.escritos[id];
       }
-      const jc = JSON.stringify({ cfg: S.cfg, videos: S.videos });
+      const jc = JSON.stringify({ cfg: S.cfg, videos: S.videos, programas: S.programas });
       if (conta.escritos.__cfg !== jc) {
         mudou = true;
-        const { error } = await SB.from('config_app').upsert({ id_instrutor: conta.uid, dados: { cfg: S.cfg, videos: S.videos } }, { onConflict: 'id_instrutor' });
+        const { error } = await SB.from('config_app').upsert({ id_instrutor: conta.uid, dados: { cfg: S.cfg, videos: S.videos, programas: S.programas } }, { onConflict: 'id_instrutor' });
         if (error) throw error;
         conta.escritos.__cfg = jc;
       }
@@ -2612,6 +2715,115 @@ async function contaConvite(a) {
   if (error) { ui.aviso = 'Não consegui gerar o convite: ' + error.message; render(); return; }
   ui.convite = { ...(ui.convite || {}), [a.id]: location.origin + BASE + 'aluno/?convite=' + data };
   render();
+}
+// ---------- LGPD: termos, privacidade, consentimento, acessos, exportar e apagar ----------
+const VERSAO_TERMOS = '2026-12-23';
+const lgpd = { doc: null, acessos: null, apagar: false, msg: '', registrados: new Set() };
+function contatoPrivacidade() {
+  const c = String(CFG().contato_privacidade || '').trim();
+  return c ? esc(c) : 'o contato do teu instrutor (o mesmo que tu já usa para falar com ele)';
+}
+function textoTermos() {
+  return `<p>Estes termos valem para quem usa este app de prescrição e acompanhamento de treino de musculação, como instrutor ou como aluno. Versão de ${dataBR(VERSAO_TERMOS)}.</p>
+  <h4>O que o app faz</h4><p>Ajuda o instrutor a montar o treino a partir da avaliação do aluno e a acompanhar o que o aluno registra (treinos, cargas, esforço, sono e dores). As sugestões de carga e volume são cálculos de apoio: quem decide é o instrutor.</p>
+  <h4>O que o app não faz</h4><p>Não faz diagnóstico, não substitui avaliação médica e não é indicado para quem tem restrição médica ao exercício sem liberação de um profissional de saúde. Sentiu dor forte, tontura ou falta de ar: pare o treino e procure atendimento.</p>
+  <h4>Tua conta</h4><p>A conta é pessoal. Use uma senha só tua e não compartilhe. O instrutor é responsável pelas fichas que cria e pelos alunos que convida. O aluno é responsável pelo que registra.</p>
+  <h4>Disponibilidade</h4><p>O app está em fase de testes e pode ficar fora do ar ou mudar. Avisamos aqui quando os termos mudarem; o app pede um novo aceite.</p>
+  <h4>Encerrar</h4><p>Tu pode apagar tua conta a qualquer momento em Perfil (aluno) ou Ajustes (instrutor), em "Privacidade e dados".</p>`;
+}
+function textoPrivacidade() {
+  return `<p>Como teus dados são tratados, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Versão de ${dataBR(VERSAO_TERMOS)}.</p>
+  <h4>Quem é o responsável</h4><p>O controlador dos dados do aluno é o instrutor que o convidou. Para pedidos sobre teus dados, fale com ${contatoPrivacidade()}.</p>
+  <h4>Quais dados</h4><ul><li>Cadastro: nome e e-mail.</li><li>Dados de saúde (dados sensíveis, art. 5º, II): peso, altura, medidas e dobras, frequência cardíaca, VO₂, testes de carga, esforço sentido, sono, dores e lesões informadas.</li><li>Treino: exercícios, séries, repetições, cargas, datas e duração.</li><li>Registro de acesso: quem abriu ou alterou cada ficha e quando.</li></ul>
+  <h4>Para que</h4><p>Só para montar, ajustar e acompanhar o teu treino. Não vendemos, não usamos para publicidade e não compartilhamos com terceiros além dos serviços que guardam o app (abaixo).</p>
+  <h4>Base legal</h4><p>Dados de saúde: teu consentimento específico e destacado (art. 11, I), pedido ao criar a conta. Registro de acesso: cumprimento de obrigação legal e segurança (art. 7º, II e art. 37). Os demais dados: execução do serviço que tu pediu (art. 7º, V).</p>
+  <h4>Onde ficam</h4><p>No Supabase (banco de dados com servidores em São Paulo), com acesso protegido por conta e senha e regras que impedem um aluno de ver dados de outro. A página do app fica no GitHub Pages, que não recebe teus dados de treino.</p>
+  <h4>Por quanto tempo</h4><p>Enquanto a conta existir. Ao apagar a conta, a ficha e os registros são apagados na hora, inclusive das cópias de segurança. Cópias de segurança feitas antes de mudanças no app são apagadas em até 30 dias.</p>
+  <h4>Teus direitos (art. 18)</h4><ul><li>Ver e baixar teus dados: botão "Baixar meus dados".</li><li>Corrigir: peça ao teu instrutor ou corrija o que tu mesmo registra.</li><li>Saber quem acessou: botão "Quem acessou meus dados".</li><li>Revogar o consentimento e apagar: botão "Apagar minha conta".</li><li>Reclamar à ANPD (Autoridade Nacional de Proteção de Dados).</li></ul>
+  <h4>Menores de idade</h4><p>Quem tem menos de 18 anos só usa o app com autorização de um dos pais ou responsável.</p>`;
+}
+function folhaDoc() {
+  if (!lgpd.doc) return '';
+  const termos = lgpd.doc === 'termos';
+  return `<div id="doc-lgpd"><div class="folha-fundo" data-fechar-info></div>
+  <section class="folha doc-legal" role="dialog" aria-modal="true" aria-label="${termos ? 'Termos de uso' : 'Política de privacidade'}">
+    <div class="folha-cab"><h3>${termos ? 'Termos de uso' : 'Política de privacidade'}</h3><button class="fechar" data-fechar-info aria-label="Fechar">✕</button></div>
+    ${termos ? textoTermos() : textoPrivacidade()}
+  </section></div>`;
+}
+const caixasConsentimento = (pref = '') => `<div class="consent">
+  <label class="marca-ck"><input type="checkbox" id="${pref}ck-termos"> <span>Li e aceito os <button type="button" class="link" data-doc="termos">Termos de uso</button> e a <button type="button" class="link" data-doc="privacidade">Política de privacidade</button>.</span></label>
+  <label class="marca-ck destaque"><input type="checkbox" id="${pref}ck-saude"> <span><b>Autorizo o uso dos meus dados de saúde</b> (medidas, frequência cardíaca, esforço, sono e dores) só para montar e acompanhar meu treino. Posso retirar esta autorização apagando minha conta.</span></label>
+</div>`;
+function telaConsentimento() {
+  return `<form class="entrada-cx cartao" id="form-consent"><h2>Antes de continuar</h2>
+    <p>Atualizamos como o app cuida dos teus dados. Para seguir, confirma as duas opções abaixo.</p>
+    ${caixasConsentimento('cs-')}
+    <button class="btn largo grande" type="submit" ${conta.entrada.ocupado ? 'disabled' : ''}>Continuar</button>
+    ${conta.entrada.msg ? `<p class="aviso" role="alert">${esc(conta.entrada.msg)}</p>` : ''}
+    <p class="centro"><button type="button" class="link" id="sair">Sair</button></p></form>`;
+}
+async function temConsentimento(uid) {
+  const r = await SB.from('consentimentos_lgpd').select('id').eq('id_usuario', uid).eq('versao_termo', VERSAO_TERMOS).eq('termos', true).eq('dados_saude', true).limit(1);
+  return !r.error && (r.data || []).length > 0;
+}
+const gravarConsentimento = (uid) => SB.from('consentimentos_lgpd').insert({ id_usuario: uid, versao_termo: VERSAO_TERMOS, aceito: true, termos: true, dados_saude: true });
+function registrarAcesso(acao, idFicha) {
+  if (!SB || !conta.perfil) return;
+  const k = acao + '|' + (idFicha || '');
+  if (lgpd.registrados.has(k)) return;
+  lgpd.registrados.add(k);
+  SB.from('registro_acessos').insert({ id_usuario: conta.uid, acao, id_ficha: idFicha || null }).then(() => {}, () => {});
+}
+async function carregarAcessos() {
+  lgpd.acessos = 'carregando'; render();
+  const r = await SB.from('registro_acessos').select('id_usuario,acao,id_ficha,em').order('em', { ascending: false }).limit(60);
+  if (r.error) { lgpd.acessos = null; ui.aviso = 'Não consegui carregar os acessos.'; render(); return; }
+  const ids = [...new Set(r.data.map((x) => x.id_usuario))];
+  const p = ids.length ? await SB.from('perfis').select('id,nome').in('id', ids) : { data: [] };
+  const nomes = Object.fromEntries((p.data || []).map((x) => [x.id, x.nome]));
+  lgpd.acessos = r.data.map((x) => ({ ...x, nome: x.id_usuario === conta.uid ? 'Você' : nomes[x.id_usuario] || 'Outra pessoa' }));
+  render();
+}
+function baixarMeusDados() {
+  const pacote = { exportado_em: new Date().toISOString(), conta: { nome: conta.perfil?.nome, email: conta.email, tipo: conta.perfil?.tipo_perfil }, fichas: S.alunos, configuracoes: souAlunoConta() ? undefined : S.cfg };
+  const texto = JSON.stringify(pacote, null, 2);
+  try {
+    const url = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
+    const a = document.createElement('a'); a.href = url; a.download = `meus-dados-app-treino-${HOJE}.json`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    ui.aviso = 'Arquivo com teus dados baixado.';
+  } catch { ui.aviso = 'Não consegui gerar o arquivo neste navegador.'; }
+  render();
+}
+async function apagarConta() {
+  const txt = ($('#apagar-conf')?.value || '').trim();
+  if (txt !== 'APAGAR') { lgpd.msg = 'Escreve APAGAR (em maiúsculas) para confirmar.'; render(); return; }
+  lgpd.msg = 'Apagando…'; render();
+  const r = await SB.rpc('apagar_minha_conta', { p_confirmacao: 'APAGAR' });
+  if (r.error) { lgpd.msg = 'Não consegui apagar: ' + r.error.message; render(); return; }
+  try { Object.keys(localStorage).filter((k) => k.startsWith('apptreino')).forEach((k) => localStorage.removeItem(k)); } catch { /* ok */ }
+  await SB.auth.signOut().catch(() => {});
+  conta.perfil = null; conta.escritos = {}; S = prepararEstado(null); lgpd.apagar = false; lgpd.msg = ''; lgpd.acessos = null;
+  conta.entrada = { modo: 'entrar', msg: 'Tua conta e teus dados foram apagados.' }; conta.estado = 'off';
+  render(); mostrarArmaz();
+}
+function blocoPrivacidade() {
+  if (!SB) return '';
+  const aluno = souAlunoConta();
+  const fichaNome = (id) => S.alunos.find((x) => x.id === id)?.nome;
+  const lista = lgpd.acessos === 'carregando' ? '<p class="nota">Carregando…</p>' : Array.isArray(lgpd.acessos)
+    ? (lgpd.acessos.length ? `<ul class="acessos">${lgpd.acessos.map((x) => `<li><b>${esc(x.nome)}</b> ${esc(x.acao)}${!aluno && x.id_ficha && fichaNome(x.id_ficha) ? ' de ' + esc(fichaNome(x.id_ficha)) : ''}<small>${new Date(x.em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</small></li>`).join('')}</ul>` : '<p class="nota">Nenhum acesso registrado ainda.</p>') : '';
+  return `<section class="${aluno ? 'cartao' : 'painel'} privacidade"><h3>Privacidade e dados</h3>
+    <div class="acoes"><button class="btn sec" data-doc="termos">Termos de uso</button><button class="btn sec" data-doc="privacidade">Política de privacidade</button></div>
+    <div class="acoes"><button class="btn sec" id="baixar-dados">Baixar meus dados</button><button class="btn sec" id="ver-acessos">Quem acessou ${aluno ? 'meus dados' : 'as fichas'}</button></div>
+    ${lista}
+    ${!aluno ? `<form id="form-contato" class="campo"><div class="rot"><label for="cf-contato">Contato para pedidos de privacidade</label></div><input id="cf-contato" maxlength="120" placeholder="e-mail ou WhatsApp" value="${esc(CFG().contato_privacidade || '')}"><p class="nota">Aparece na Política de privacidade que teus alunos veem.</p><button class="btn sec" type="submit">Salvar contato</button></form>` : ''}
+    ${lgpd.apagar ? `<div class="alerta"><b>Apagar minha conta</b><span>${aluno ? 'Apaga tua ficha (medidas, treinos, check-ins) e tua conta. Teu instrutor deixa de ver teus dados.' : 'Apaga todas as fichas que tu criou, tuas configurações e tua conta. Teus alunos perdem as fichas deles.'} Não dá para desfazer. Antes, se quiser, toca em "Baixar meus dados".</span>
+      <label>Escreve APAGAR para confirmar<input id="apagar-conf" autocomplete="off"></label>
+      <div class="acoes"><button class="btn perigo" id="apagar-conta-sim">Apagar de vez</button><button class="btn sec" id="apagar-conta-nao">Cancelar</button></div>${lgpd.msg ? `<p class="aviso" role="alert">${esc(lgpd.msg)}</p>` : ''}</div>`
+    : '<p><button class="link perigo" id="apagar-conta">Apagar minha conta</button></p>'}
+  </section>`;
 }
 function blocoAcessoAluno(a) {
   if (!SB) return '';
@@ -2789,6 +3001,47 @@ function telaPainel() {
   ${pend.length ? `<details class="manual"><summary>Todas as sugestões pendentes (${pend.length})</summary>${pend.map(({ a, s }) => cartaoSugestao(a, s, true)).join('')}</details>` : ''}
   <button class="btn sec largo" data-ir="novo">+ Novo aluno</button>`;
 }
+// ---------- programas reutilizáveis: a divisão e os exercícios de um aluno viram modelo para outros ----------
+// Leva: periodização, divisão, quantidade e lista de exercícios de cada treino. Não leva: dias, cargas, avaliação nem histórico.
+function programaDoAluno(a, nome) {
+  const p = a.prescricao, templates = {};
+  for (const t of divisaoDe(a).treinos) templates[t.letra] = idsDoTreino(a, t).slice();
+  return { id: 'pg' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), nome: nome.slice(0, 60), modelo: p.modelo, divisao: p.divisao || 'ABC', divisao_personalizada: p.divisao_personalizada ? JSON.parse(JSON.stringify(p.divisao_personalizada)) : null, templates, qtd_exercicios: Object.fromEntries(Object.entries(templates).map(([k, v]) => [k, v.length])), criado: HOJE, origem: a.nome };
+}
+function aplicarPrograma(a, pg) {
+  const p = a.prescricao;
+  if (p.modelo !== pg.modelo) { p.modelo = pg.modelo; p.inicio = SEG_ATUAL; p.programa = M.gerarPrograma(pg.modelo, CFG()); }
+  p.divisao = pg.divisao; p.divisao_personalizada = pg.divisao_personalizada ? JSON.parse(JSON.stringify(pg.divisao_personalizada)) : null;
+  p.templates = JSON.parse(JSON.stringify(pg.templates)); p.qtd_exercicios = { ...pg.qtd_exercicios };
+  p.programa_aplicado = { id: pg.id, nome: pg.nome, em: HOJE };
+  if (ui.tplRasc) for (const k of Object.keys(ui.tplRasc)) if (k.startsWith(a.id + '|')) delete ui.tplRasc[k];
+}
+const resumoPrograma = (pg) => `${MODELOS_INFO[pg.modelo]?.[0] || pg.modelo} · ${esc(nomeDivisao(pg.divisao, pg.divisao_personalizada))} · ${Object.values(pg.templates).reduce((n, v) => n + v.length, 0)} exercícios`;
+function cartaoProgramasFicha(a) {
+  const pgs = S.programas || [];
+  const ap = a.prescricao.programa_aplicado;
+  return `<section class="painel"><h3>Programas</h3>
+    ${ap ? `<p class="nota">Usando o programa <b>${esc(ap.nome)}</b> desde ${dataBR(ap.em)}.</p>` : ''}
+    <form id="form-salvar-prog" data-aluno="${a.id}" class="linha-form"><input id="prog-nome" class="busca" maxlength="60" placeholder="Nome do programa (ex.: Hipertrofia ABC iniciante)" aria-label="Nome do programa"><button class="btn sec" type="submit">Salvar como programa</button></form>
+    <p class="nota">Guarda a periodização, a divisão e os exercícios de cada treino deste aluno para usar com outros. Dias, cargas e avaliação ficam de fora.</p>
+    ${pgs.length ? `<div class="linha-form"><select id="prog-aplicar" class="busca" aria-label="Programa para aplicar">${pgs.map((pg) => `<option value="${pg.id}" ${ui.progEscolhido === pg.id ? 'selected' : ''}>${esc(pg.nome)}</option>`).join('')}</select><button class="btn" data-prog-aplicar1="${a.id}">${(ui.progConf || '').startsWith('aplicar|') ? 'Confirmar: aplicar' : 'Aplicar a ' + esc(a.nome.split(' ')[0])}</button></div>
+    ${(ui.progConf || '').startsWith('aplicar|') ? `<p class="aviso">Substitui a divisão e os exercícios de ${esc(a.nome.split(' ')[0])}. Cargas, avaliação e histórico continuam. Toca em "Confirmar" para seguir.</p>` : ''}` : ''}
+  </section>`;
+}
+function blocoProgramas() {
+  const pgs = S.programas || [];
+  if (!pgs.length) return `<section class="painel programas"><h3>Programas</h3><p class="nota">Monta o treino de um aluno e, na ficha dele (aba Treino), toca em "Salvar como programa". Depois aplica a outros alunos daqui, com um toque.</p></section>`;
+  const sel = ui.progAplicar;
+  return `<section class="painel programas"><h3>Programas</h3>
+    ${pgs.map((pg) => `<div class="prog">
+      <div><b>${esc(pg.nome)}</b><small>${resumoPrograma(pg)}</small></div>
+      <div class="acoes"><button class="btn sec" data-prog-escolher="${pg.id}" aria-expanded="${sel === pg.id}">Aplicar a alunos</button><button class="link perigo" data-prog-apagar="${pg.id}">${ui.progConf === 'apagar|' + pg.id ? 'Toca de novo para apagar' : 'Apagar'}</button></div>
+      ${sel === pg.id ? `<div class="prog-alunos">${S.alunos.map((a) => `<label class="marca-ck"><input type="checkbox" data-prog-al="${a.id}"> <span>${esc(a.nome)}${a.prescricao.programa_aplicado?.id === pg.id ? ' <small>(já usa)</small>' : ''}</span></label>`).join('') || '<p class="nota">Nenhum aluno cadastrado.</p>'}
+        <p class="nota">Substitui a divisão e os exercícios dos alunos marcados. Cargas, avaliação e histórico continuam.</p>
+        <div class="acoes"><button class="btn" data-prog-aplicar="${pg.id}">Aplicar</button><button class="btn sec" data-prog-escolher="">Cancelar</button></div></div>` : ''}
+    </div>`).join('')}
+  </section>`;
+}
 function telaAlunos() {
   const q = (ui.buscaAluno || '').toLowerCase();
   const lista = S.alunos.filter((a) => a.nome.toLowerCase().includes(q));
@@ -2802,7 +3055,8 @@ function telaAlunos() {
       <span class="num"><small>último treino</small>${a.treinos.length ? (sem === 0 ? 'hoje' : sem === 1 ? 'ontem' : `há ${sem} dias`) : '—'}</span>
       <span class="num"><small>aderência</small>${an.compliance == null ? '—' : fmt(an.compliance) + '%'}</span>
     </button>`;
-  }).join('') || '<p class="vazio">Nenhum aluno encontrado.</p>'}</div>`;
+  }).join('') || '<p class="vazio">Nenhum aluno encontrado.</p>'}</div>
+  ${blocoProgramas()}`;
 }
 
 function cartaoSugestao(a, s, comNome) {
@@ -3011,8 +3265,9 @@ function fichaTreino(a, semAt) {
     ${kv('Treinos na semana', p.modo === 'frequencia' ? `${p.frequencia}× por semana, no dia que o aluno puder` : 'dias fixos: ' + p.dias.map((d) => M.NOME_DIA[d].slice(0, 3)).join(', '))}
     ${kv('Divisão', `${esc(divisaoDe(a).nome)} · cada treino ~${fmt(M.frequenciaPorTreino(p.dias.length, p.divisao, p.divisao_personalizada), 1)}×/semana`)}
     ${aj ? `<p class="efeito">Ajuste aprovado nesta semana: ${esc(descMod(aj))}.</p>` : ''}
-    <div class="sessoes">${ses.map((s, i) => `<div class="ses"><b>${p.modo === 'frequencia' ? `Treino ${i + 1}` : M.NOME_DIA[s.dia].slice(0, 3)} · ${esc(s.tipo)} · ${esc(s.grupo)}</b><span>${s.intensidade} · Borg ${s.borg_esperado.join('–')}</span><small>${s.exercicios.map((x) => `${esc(x.nome)} ${x.series}×${x.reps.join('-')}${x.carga_sugerida_kg ? ' · ' + fmt(x.carga_sugerida_kg, x.carga_sugerida_kg % 1 ? 1 : 0) + ' kg' : ''}`).join('<br>')}</small></div>`).join('')}</div>
+    <div class="sessoes">${ses.map((s, i) => `<div class="ses"><b>${p.modo === 'frequencia' ? `Treino ${i + 1}` : M.NOME_DIA[s.dia].slice(0, 3)} · ${esc(s.tipo)} · ${esc(s.grupo)}</b><span>${s.intensidade} · esforço ${s.borg_esperado.join('–')}/10</span><small>${s.exercicios.map((x) => `${esc(x.nome)} ${x.series}×${x.reps.join('-')}${x.carga_sugerida_kg ? ' · ' + fmt(x.carga_sugerida_kg, x.carga_sugerida_kg % 1 ? 1 : 0) + ' kg' : ''}`).join('<br>')}</small></div>`).join('')}</div>
   </section>
+  ${cartaoProgramasFicha(a)}
   <section class="painel">
     <h3>Exercícios de cada treino</h3>
     <p class="sub">Multiarticulares primeiro. O aluno pode trocar por variação equivalente na hora. Os emojis mostram o quanto ele gosta de cada um.</p>
@@ -3048,6 +3303,67 @@ function fichaAvaliacao(a) {
     <button class="btn sec largo" data-completar="${a.id}">${r.pendentes.length ? 'Completar avaliação' : 'Nova avaliação / reavaliação'}</button>
   </section>`;
 }
+// ---------- gráfico de evolução por exercício (SVG, uma série, toque ou passe o mouse para ver o valor) ----------
+function graficoEvolucao(pontos, campo, rotulo) {
+  const ps = pontos.filter((p) => p[campo] != null);
+  if (!ps.length) return '<p class="vazio">Ainda sem peso anotado neste exercício.</p>';
+  const W = 340, H = 180, L = 38, R = 46, T = 16, B = 28, iw = W - L - R, ih = H - T - B;
+  const vs = ps.map((p) => p[campo]);
+  let lo = Math.min(...vs), hi = Math.max(...vs);
+  const folga = Math.max(2, (hi - lo) * 0.15); lo = Math.max(0, Math.floor((lo - folga) / 5) * 5); hi = Math.ceil((hi + folga) / 5) * 5;
+  if (hi === lo) hi = lo + 5;
+  const x = (i) => L + (ps.length === 1 ? iw / 2 : (i * iw) / (ps.length - 1)), y = (v) => T + ih - ((v - lo) / (hi - lo)) * ih;
+  const passos = [lo, lo + (hi - lo) / 2, hi];
+  const kg = (v) => fmt(v, v % 1 ? 1 : 0);
+  const linha = ps.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[campo]).toFixed(1)}`).join(' ');
+  const u = ps.length - 1;
+  const dica = (p) => `${dataBR(p.data)} · ${kg(p[campo])} kg${campo === 'carga_max' ? ` × ${p.reps}` : ''}`;
+  return `<div class="graf">
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(rotulo)}: de ${kg(ps[0][campo])} kg em ${dataBR(ps[0].data)} para ${kg(ps[u][campo])} kg em ${dataBR(ps[u].data)}">
+      ${passos.map((v) => `<line class="g-grade" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="g-eixo" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${kg(v)}</text>`).join('')}
+      <text class="g-eixo" x="${x(0)}" y="${H - 8}" text-anchor="${ps.length === 1 ? 'middle' : 'start'}">${dataBR(ps[0].data).slice(0, 5)}</text>
+      ${u ? `<text class="g-eixo" x="${x(u)}" y="${H - 8}" text-anchor="end">${dataBR(ps[u].data).slice(0, 5)}</text>` : ''}
+      ${u ? `<path class="g-linha" d="${linha}"/>` : ''}
+      ${ps.map((p, i) => `<circle class="g-pt" cx="${x(i)}" cy="${y(p[campo])}" r="4.5"/>`).join('')}
+      <text class="g-rot" x="${x(u) + 8}" y="${y(ps[u][campo]) + 4}">${kg(ps[u][campo])} kg</text>
+      ${ps.map((p, i) => `<circle class="g-alvo" cx="${x(i)}" cy="${y(p[campo])}" r="16" data-dica="${esc(dica(p))}" data-px="${(x(i) / W) * 100}" data-py="${(y(p[campo]) / H) * 100}"><title>${esc(dica(p))}</title></circle>`).join('')}
+    </svg>
+    <div class="g-dica" hidden></div>
+  </div>`;
+}
+function seletorEvolucao(ids, atual, attr) {
+  return `<select class="busca" ${attr} aria-label="Exercício">${ids.map((id) => `<option value="${id}" ${id === atual ? 'selected' : ''}>${esc(M.EX[id]?.nome || id)}</option>`).join('')}</select>`;
+}
+function cartaoEvolucaoAluno(a) {
+  const ids = M.exerciciosComEvolucao(a.treinos).filter((id) => !ehTempo(id));
+  if (!ids.length) return '';
+  const id = ids.includes(ui.evEx?.[a.id]) ? ui.evEx[a.id] : ids[0];
+  const ps = M.evolucaoExercicio(a.treinos, id), p0 = ps[0], pu = ps[ps.length - 1], dif = pu.carga_max - p0.carga_max;
+  const frase = ps.length < 2 ? 'Faz esse exercício de novo e a tua linha começa a aparecer 📈'
+    : dif > 0 ? `+${kgFmt(dif)} kg desde ${dataBR(p0.data)} 🎉` : `${ps.length} treinos com esse exercício. Constância é o que faz a força crescer 💪`;
+  return `<section class="cartao"><h3>Meu peso em cada exercício</h3>
+    ${seletorEvolucao(ids, id, `data-ev-aluno="${a.id}"`)}
+    <p class="curio">${frase}</p>
+    ${graficoEvolucao(ps, 'carga_max', 'Maior peso em ' + (M.EX[id]?.nome || id))}
+    ${M.EX[id]?.multiplicador === 2 ? '<p class="nota">Peso de um halter.</p>' : ''}
+  </section>`;
+}
+function cartaoEvolucaoInstrutor(a) {
+  const ids = M.exerciciosComEvolucao(a.treinos).filter((id) => !ehTempo(id));
+  if (!ids.length) return `<section class="painel"><h3>Evolução de carga por exercício</h3><p class="vazio">Aparece quando ${esc(a.nome.split(' ')[0])} registrar treinos com peso.</p></section>`;
+  const id = ids.includes(ui.evEx?.[a.id]) ? ui.evEx[a.id] : ids[0];
+  const campo = ui.evCampo === 'carga_max' ? 'carga_max' : 'rm1';
+  const ps = M.evolucaoExercicio(a.treinos, id);
+  return `<section class="painel"><h3>Evolução de carga por exercício</h3>
+    <div class="linha2">${seletorEvolucao(ids, id, `data-ev-inst="${a.id}"`)}
+      <div class="seg" role="group" aria-label="Medida"><button class="op ${campo === 'rm1' ? 'on' : ''}" data-ev-campo="rm1" aria-pressed="${campo === 'rm1'}">1RM estimado</button><button class="op ${campo === 'carga_max' ? 'on' : ''}" data-ev-campo="carga_max" aria-pressed="${campo === 'carga_max'}">Maior peso anotado</button></div></div>
+    ${graficoEvolucao(ps, campo, (campo === 'rm1' ? '1RM estimado em ' : 'Maior peso em ') + (M.EX[id]?.nome || id))}
+    <p class="nota">${campo === 'rm1' ? '1RM estimado pela melhor série de até 12 repetições (Brzycki até 10 repetições; Epley de 11 a 12), contando o par de halteres e o peso do corpo quando for o caso.' : 'Como o aluno anota: peso de um halter, da máquina ou barra + anilhas.'}</p>
+    <details><summary>Ver em tabela</summary><div class="scroll"><table class="tab"><thead><tr><th>Data</th><th>Maior peso</th><th>Reps</th><th>1RM estimado</th></tr></thead><tbody>
+      ${ps.slice().reverse().map((p) => `<tr><td>${dataBR(p.data)}</td><td class="r">${kgFmt(p.carga_max)} kg</td><td class="r">${p.reps}</td><td class="r">${p.rm1 == null ? '—' : fmt(p.rm1, 1) + ' kg'}</td></tr>`).join('')}
+    </tbody></table></div></details>
+  </section>`;
+}
 function fichaAcomp(a, semAt) {
   const an = analisarSemana(a, SEG_PASSADA), atual = analisarSemana(a, SEG_ATUAL, HOJE), ses = sessoesDaSemana(a, semAt);
   return `
@@ -3064,7 +3380,7 @@ function fichaAcomp(a, semAt) {
         <div><small>Carga semanal</small><b>${fmt(an.met.carga_semanal)}</b></div>
         <div><small>Monotonia</small><b>${fmt(an.met.monotonia, 2)}</b><span>${esc(an.met.classificacao_monotonia)}</span></div>
         <div><small>Training strain</small><b class="${an.met.status !== 'ok' ? 'laranja' : ''}">${fmt(an.met.training_strain)}</b><span>${esc(an.met.classificacao_strain)}</span></div>
-        <div><small>Borg realizado / prescrito</small><b>${fmt(an.borgReal, 1)} / ${fmt(an.borgPresc, 1)}</b></div>
+        <div><small>Esforço sentido / esperado (0–10)</small><b>${fmt(an.borgReal, 1)} / ${fmt(an.borgPresc, 1)}</b></div>
       </div>
       ${barrasDia(an.met.cargas_diarias, SEG_PASSADA)}
       <p class="rec">${esc(an.met.recomendacoes[0])}</p>
@@ -3083,6 +3399,7 @@ function fichaAcomp(a, semAt) {
     <h3>Volume semanal por grupo muscular · semana ${semAt}</h3>
     ${barrasVolume(ses)}
   </section>
+  ${cartaoEvolucaoInstrutor(a)}
   <section class="painel">
     <h3>Check-ins do aluno</h3>
     ${tabelaCheckins(a)}
@@ -3092,7 +3409,7 @@ function fichaHistorico(a) {
   const ultimos = a.treinos.slice(-15).reverse();
   return `<section class="painel">
     <h3>Últimos treinos</h3>
-    ${ultimos.length ? `<div class="scroll"><table class="tab"><thead><tr><th>Data</th><th>Treino</th><th>Min</th><th>Borg</th><th>Carga</th><th>kcal</th><th>Desemp.</th><th>Obs.</th></tr></thead><tbody>
+    ${ultimos.length ? `<div class="scroll"><table class="tab"><thead><tr><th>Data</th><th>Treino</th><th>Min</th><th>Esforço</th><th>Carga</th><th>kcal</th><th>Desemp.</th><th>Obs.</th></tr></thead><tbody>
     ${ultimos.map((t) => `<tr><td class="nw">${diaBR(t.data).slice(0, 3)} ${dataBR(t.data)}</td><td class="nw">${esc(t.tipo)} · ${t.intensidade}</td><td class="r">${t.tempo}</td><td class="r ${t.feedback.tipo !== 'correto' ? 'laranja' : ''}">${t.borg}</td><td class="r">${fmt(t.carga)}</td><td class="r">${fmt(t.kcal)}</td><td class="r">${t.desempenho == null ? '—' : (t.desempenho >= 1 ? '+' : '') + fmt((t.desempenho - 1) * 100, 1) + '%'}</td><td>${esc(t.obs)}</td></tr>`).join('')}
     </tbody></table></div>` : '<p class="vazio">Nenhum treino registrado ainda.</p>'}
     ${ultimos.filter((t) => (t.exercicios || []).length).slice(0, 5).map((t) => `<details class="manual"><summary>Séries de ${diaBR(t.data).slice(0, 3)} ${dataBR(t.data)} · ${esc(t.tipo)}</summary><ul class="series-hist">${t.exercicios.map((e) => `<li><b>${esc(M.EX[e.id]?.nome || e.id)}</b> ${esc(resumoSeries(e.series, e.id))}</li>`).join('')}</ul></details>`).join('')}
@@ -3223,7 +3540,7 @@ const INFO_CFG = {
   aq2: 'Série leve antes do segundo exercício (6 reps a 60% da carga do dia). Do terceiro em diante o corpo já está aquecido. Não conta nos cálculos.',
   pollock: 'O nível de aptidão junta %gordura e VO₂máx. "A mais baixa" é mais conservadora: se um dos dois estiver baixo, o nível fica baixo e o app sugere a periodização Reversa. "A média" equilibra os dois.',
   prog: 'Quanto a carga sobe quando o aluno faz todas as séries no topo das repetições e o esforço está dentro do esperado. A ACSM (2009) recomenda 2–10%; aqui o padrão é 2,5% para superiores e 5% para inferiores, que suportam aumentos maiores.',
-  peso: 'Quanto cada informação pesa para decidir se a carga sobe, mantém ou desce: o que o aluno levantou (carga × repetições) ou o esforço que ele sentiu (Borg). Com 70%, a carga levantada manda, e o Borg confirma ou segura.',
+  peso: 'Quanto cada informação pesa para decidir se a carga sobe, mantém ou desce: o que o aluno levantou (carga × repetições) ou o esforço que ele sentiu (escala de 0 a 10). Com 70%, a carga levantada manda, e o esforço confirma ou segura.',
   plim: 'Nota do check-in (0–100) abaixo da qual o dia conta como "dia ruim", até o aluno ter 5 check-ins. Depois disso o app compara com a média do próprio aluno, que é mais justo (Gastin et al., 2013).',
   paj: 'Em dia ruim (pouco sono, cansaço, estresse), as cargas do dia caem esse tanto, sem o aluno precisar pensar nisso. 0% desliga o ajuste automático (Greig et al., 2020).',
   sono: 'Dormir até essas horas, com qualidade ruim, já marca o dia como ruim. Dormir pouco reduz o desempenho em cerca de 7,6% em média (Craven et al., 2022).',
@@ -3233,7 +3550,7 @@ const INFO_CFG = {
   strain: 'Carga da semana × monotonia. Valores altos mostram semanas pesadas e repetitivas, ligadas a cansaço excessivo (Foster, 1998). "Alerta" pede atenção; "crítico" sugere aliviar.',
   aderencia: 'Percentual de treinos feitos em relação aos prescritos na semana. Abaixo do mínimo o app sugere conversar com o aluno ou ajustar a frequência.',
   dborg: 'Se o esforço que o aluno sente fica, em média, essa quantidade acima ou abaixo do esperado para a zona de repetições, o app sugere ajustar a carga.',
-  borg: 'Esforço esperado (escala de Borg 6–20) para cada zona de repetições. É com isso que o app compara o que o aluno sentiu. Ajuste se teus alunos costumam relatar diferente.',
+  borg: 'Esforço esperado (escala CR-10: 0 = repouso, 10 = máximo; Foster et al., 2001) para cada zona de repetições. É com isso que o app compara o que o aluno sentiu. Ajuste se teus alunos costumam relatar diferente.',
 };
 function telaConfig() {
   const c = CFG();
@@ -3251,7 +3568,7 @@ function telaConfig() {
       <div class="campo"><div class="rot"><label for="cf-pollock">Nível de aptidão: como combinar %gordura e VO₂máx</label>${info(INFO_CFG.pollock)}</div><select id="cf-pollock"><option value="pior" ${c.nivel_geral_regra === 'pior' ? 'selected' : ''}>A mais baixa entre os dois</option><option value="media" ${c.nivel_geral_regra === 'media' ? 'selected' : ''}>A média dos dois</option></select></div>
       ${tit('Progressão de carga', INFO_CFG.prog)}
       <div class="linha2">${num('psup', 'Superiores (%)', c.progressao_sup_pct, 'min="0" max="20" step="0.5"')}${num('pinf', 'Inferiores (%)', c.progressao_inf_pct, 'min="0" max="20" step="0.5"')}</div>
-      <div class="campo"><div class="rot"><label for="cf-peso">Carga levantada <output id="o-peso">${Math.round(c.peso_carga * 100)}%</output> · Borg <output id="o-pesob">${Math.round((1 - c.peso_carga) * 100)}%</output></label>${info(INFO_CFG.peso)}</div><input id="cf-peso" type="range" min="50" max="100" step="5" value="${Math.round(c.peso_carga * 100)}" data-peso></div>
+      <div class="campo"><div class="rot"><label for="cf-peso">Carga levantada <output id="o-peso">${Math.round(c.peso_carga * 100)}%</output> · Esforço <output id="o-pesob">${Math.round((1 - c.peso_carga) * 100)}%</output></label>${info(INFO_CFG.peso)}</div><input id="cf-peso" type="range" min="50" max="100" step="5" value="${Math.round(c.peso_carga * 100)}" data-peso></div>
       ${tit('Check-in do aluno', 'O aluno responde antes do treino como dormiu e como está. O app usa isso para aliviar a carga em dias ruins.')}
       <div class="linha2">${num('plim', 'Dia ruim abaixo de (0–100)', c.prontidao_limite, 'min="0" max="100"', INFO_CFG.plim)}${num('paj', 'Reduzir cargas no dia ruim (%)', c.prontidao_ajuste_pct, 'min="0" max="20"', INFO_CFG.paj)}</div>
       ${num('sono', 'Sono curto: até (horas)', c.sono_minimo_h, 'min="3" max="9" step="0.5"', INFO_CFG.sono)}
@@ -3265,12 +3582,13 @@ function telaConfig() {
       <div class="linha2">${num('smax', 'Alerta', c.strain_max, 'min="500" step="100"')}${num('scrit', 'Crítico', c.strain_critico, 'min="500" step="100"')}</div>
       ${tit('Aderência aos treinos', INFO_CFG.aderencia)}
       <div class="linha2">${num('cmin', 'Mínima (%)', c.compliance_min, 'min="0" max="100"')}${num('ccrit', 'Crítica (%)', c.compliance_critico, 'min="0" max="100"')}</div>
-      ${num('dborg', 'Diferença de esforço (Borg) que gera alerta', c.diferenca_borg_max, 'min="0" max="10"', INFO_CFG.dborg)}
-      ${tit('Esforço esperado (Borg) por zona', INFO_CFG.borg)}
-      <div class="borgs">${Object.keys(c.borg).map((f) => `<div class="teste"><span>${f}</span><input id="cf-b-${f}-0" type="number" min="6" max="20" value="${c.borg[f][0]}" aria-label="Borg mínimo ${f}"><input id="cf-b-${f}-1" type="number" min="6" max="20" value="${c.borg[f][1]}" aria-label="Borg máximo ${f}"><span class="nota">${esc(M.FAIXAS[f].nome)}</span></div>`).join('')}</div>
+      ${num('dborg', 'Diferença de esforço (pontos de 0 a 10) que gera alerta', c.diferenca_borg_max, 'min="0" max="5" step="0.5"', INFO_CFG.dborg)}
+      ${tit('Esforço esperado (0 a 10) por zona', INFO_CFG.borg)}
+      <div class="borgs">${Object.keys(c.borg).map((f) => `<div class="teste"><span>${f}</span><input id="cf-b-${f}-0" type="number" min="0" max="10" step="0.5" value="${c.borg[f][0]}" aria-label="Esforço mínimo ${f}"><input id="cf-b-${f}-1" type="number" min="0" max="10" step="0.5" value="${c.borg[f][1]}" aria-label="Esforço máximo ${f}"><span class="nota">${esc(M.FAIXAS[f].nome)}</span></div>`).join('')}</div>
       <div class="acoes"><button class="btn" type="submit">Salvar configurações</button><button class="btn sec" type="button" id="cfg-padrao">Voltar aos padrões</button></div>
     </section>
-  </form>`;
+  </form>
+  ${blocoPrivacidade()}`;
 }
 function aplicarConfig(nova) {
   const antes = CFG();
@@ -3412,7 +3730,8 @@ function telaExercicios() {
 const KG_COMPARA = [[6000, 'um elefante 🐘'], [1500, 'um carro 🚗'], [500, 'um piano de cauda 🎹'], [250, 'um urso 🐻'], [100, 'uma geladeira 🧊'], [20, 'uma melancia gigante 🍉']];
 const comparaKg = (kg) => { const c = KG_COMPARA.find(([v]) => kg >= v); return c ? `mais que ${c[1]}` : ''; };
 const EMOJI_CK = ['😫', '😕', '😐', '🙂', '🤩'];
-const ESFORCO = [[7, '😌', 'Bem leve'], [9, '🙂', 'Leve'], [11, '😊', 'Moderado'], [13, '😅', 'Um pouco puxado'], [15, '😤', 'Puxado'], [17, '🥵', 'Muito puxado'], [19, '🤯', 'No limite']];
+// Escala CR-10 de esforço da sessão (Foster et al., 2001): 0 repouso … 10 máximo
+const ESFORCO = [[1, '😌', 'Bem leve'], [2, '🙂', 'Leve'], [3, '😊', 'Moderado'], [4, '😅', 'Um pouco puxado'], [5, '😤', 'Puxado'], [7, '🥵', 'Muito puxado'], [9, '🤯', 'No limite']];
 const FRASES = ['Mandou bem! 💪', 'Treino no bolso! 🎉', 'Mais um pra conta! 🔥', 'É isso aí, constância é tudo! ⭐', 'Arrasou hoje! 🚀', 'Missão cumprida! ✅'];
 const fraseDo = (data) => FRASES[[...data].reduce((t, c) => t + c.charCodeAt(0), 0) % FRASES.length];
 const kgFmt = (kg) => fmt(kg, kg % 1 ? 1 : 0);
@@ -3586,6 +3905,7 @@ function telaSemanaAluno(a) {
     <div><span>🏆</span><b>${nRec}</b><small>${nRec === 1 ? 'recorde batido' : 'recordes batidos'}</small></div>
   </div>
   ${kgTot ? `<p class="curio">No total você já levantou ${comparaKg(kgTot) || kgFmt(kgTot) + ' kg'}!</p>` : ''}
+  ${cartaoEvolucaoAluno(a)}
   <section class="cartao"><h3>Meus últimos treinos</h3>${ts.map((t) => { const r = recordesDoTreino(a, t); return `<div class="hist-tr"><div><b>${esc(t.grupo)}</b><small>${diaBR(t.data).slice(0, 3)} ${dataBR(t.data)} · ${t.tempo} min · ${kgFmt(t.volume_load || 0)} kg</small></div>${r.length ? `<span class="tag-rec" title="${esc(r.join(', '))}">🏆 ${r.length}</span>` : '<span>✅</span>'}</div>`; }).join('') || '<p class="vazio">Teu primeiro treino vai aparecer aqui 😉</p>'}</section>
 `;
 }
@@ -3611,7 +3931,8 @@ function telaPerfilAluno(a) {
     ${botoesFreq(meta, 'data-al-freq')}
     <p class="nota">Mudou a rotina? Escolhe aqui: o treino se ajusta e teu instrutor fica sabendo.</p></section>
   <details class="cartao manual"><summary><b>Meus exercícios (${meus.length})</b> · conta o quanto você curte cada um</summary><p class="sub">Teu instrutor vê e pode trocar por outro parecido.</p>
-    ${meus.map((id) => `<div class="ex-gosto"><button class="link" data-info="${id}"><b>${esc(M.EX[id].nome)}</b> ⓘ</button>${seletorGosto(a, id)}</div>`).join('')}</details>`;
+    ${meus.map((id) => `<div class="ex-gosto"><button class="link" data-info="${id}"><b>${esc(M.EX[id].nome)}</b> ⓘ</button>${seletorGosto(a, id)}</div>`).join('')}</details>
+  ${blocoPrivacidade()}`;
 }
 function telaAvaliacaoAluno(a) {
   const prox = addDias(a.avaliacao.data, CFG().semanas_reavaliacao * 7), r = a.avaliacao.resultado, e = a.avaliacao.entrada;
@@ -3670,6 +3991,8 @@ function render() {
   else if (!a) html = '<div class="painel comeco"><h3>Nenhum aluno cadastrado ainda</h3><p>Volte para Instrutor e cadastre o primeiro aluno. Depois tu pode ver aqui como o app aparece para ele.</p></div>';
   else html = ui.tela === 'historico' ? telaSemanaAluno(a) : ui.tela === 'perfil' ? telaPerfilAluno(a) : ui.tela === 'semana' ? telaSemanaPlano(a) : telaHoje(a);
   if (ui.info) html += folhaExercicio(ui.info, inst ? null : a);
+  html += folhaDoc();
+  if (inst && ui.tela === 'ficha' && ui.ficha) registrarAcesso('abriu a ficha', ui.ficha);
   guardarExec(); ui.pop = null;
   const conf = ui.confirmar ? `<div class="alerta"><b>Apagar todos os alunos, treinos e configurações deste navegador?</b><span>Não dá para desfazer.</span><div class="acoes"><button class="btn" id="apagar-sim">Apagar tudo</button><button class="btn sec" id="apagar-nao">Cancelar</button></div></div>` : '';
   // Mantém abertas/fechadas as seções (<details>) como o usuário deixou, e a posição da tela, entre um clique e outro.
@@ -3704,7 +4027,30 @@ document.addEventListener('click', (ev) => {
   else if (d.copiar) { navigator.clipboard?.writeText(d.copiar).then(() => { ui.aviso = 'Link copiado.'; render(); }, () => { ui.aviso = 'Não consegui copiar: segura o dedo no link para copiar.'; render(); }); return; }
   else if (d.mover) { const [ia, L, i, dir] = d.mover.split('|'); moverEx(ia, { letra: L, i: +i }, { letra: L, i: +i + +dir }); }
   else if (d.info) { ui.info = d.info; }
-  else if (d.fecharInfo !== undefined) { ui.info = null; }
+  // na tela de entrada o documento abre por cima, sem refazer o formulário (não perde o que já foi digitado)
+  else if (d.fecharInfo !== undefined && SB && !conta.perfil) { $('#doc-lgpd')?.remove(); lgpd.doc = null; return; }
+  else if (d.doc && SB && !conta.perfil) { lgpd.doc = d.doc; $('#doc-lgpd')?.remove(); $('#conteudo').insertAdjacentHTML('beforeend', folhaDoc()); lgpd.doc = null; return; }
+  else if (d.fecharInfo !== undefined) { ui.info = null; lgpd.doc = null; }
+  else if (d.doc) { lgpd.doc = d.doc; }
+  else if (d.evCampo) { ui.evCampo = d.evCampo; }
+  else if (d.progEscolher !== undefined) { ui.progAplicar = d.progEscolher || null; }
+  // apagar e aplicar pedem um segundo toque (sem janelas do navegador, que algumas telas bloqueiam)
+  else if (d.progApagar) { if (ui.progConf !== 'apagar|' + d.progApagar) ui.progConf = 'apagar|' + d.progApagar; else { S.programas = S.programas.filter((x) => x.id !== d.progApagar); ui.progConf = null; ui.aviso = 'Programa apagado. Os alunos que já usavam continuam com o treino deles.'; } }
+  else if (d.progAplicar) {
+    const pg = S.programas.find((x) => x.id === d.progAplicar), ids = [...document.querySelectorAll('[data-prog-al]:checked')].map((x) => x.dataset.progAl);
+    if (!ids.length) { ui.aviso = 'Marca pelo menos um aluno.'; }
+    else { ids.forEach((id) => aplicarPrograma(aluno(id), pg)); ui.progAplicar = null; ui.aviso = `Programa "${pg.nome}" aplicado a ${ids.length} ${ids.length === 1 ? 'aluno' : 'alunos'}.`; atualizarSugestoes(); }
+  }
+  else if (d.progAplicar1) {
+    const a = aluno(d.progAplicar1), pg = S.programas.find((x) => x.id === (ui.progEscolhido || $('#prog-aplicar')?.value));
+    if (pg && ui.progConf !== 'aplicar|' + pg.id) { ui.progConf = 'aplicar|' + pg.id; ui.progEscolhido = pg.id; }
+    else if (pg) { aplicarPrograma(a, pg); atualizarSugestoes(); ui.progConf = null; ui.progEscolhido = null; ui.aviso = `Programa "${pg.nome}" aplicado a ${a.nome}.`; }
+  }
+  else if (t.id === 'baixar-dados') { baixarMeusDados(); return; }
+  else if (t.id === 'ver-acessos') { carregarAcessos(); return; }
+  else if (t.id === 'apagar-conta') { lgpd.apagar = true; lgpd.msg = ''; }
+  else if (t.id === 'apagar-conta-nao') { lgpd.apagar = false; lgpd.msg = ''; }
+  else if (t.id === 'apagar-conta-sim') { apagarConta(); return; }
   else if (d.grupoEx !== undefined) { ui.grupoEx = d.grupoEx; }
   else if (d.estiloEx !== undefined) { ui.estiloEx = d.estiloEx; }
   else if (d.irEx !== undefined) { ui.exec.atual = Math.max(0, Math.min(ui.exec.s.exercicios.length - 1, +d.irEx)); ui.exec.confirmarFim = false; ui.rolarTopo = true; window.scrollTo(0, 0); }
@@ -3888,6 +4234,8 @@ document.addEventListener('input', (ev) => {
 });
 document.addEventListener('change', (ev) => {
   const el = ev.target, d = el.dataset;
+  if (d.evAluno || d.evInst) { ui.evEx = { ...(ui.evEx || {}), [d.evAluno || d.evInst]: el.value }; render(); return; }
+  if (el.id === 'prog-aplicar') { ui.progEscolhido = el.value; ui.progConf = null; render(); return; }
   if (d.iaf != null && ui.novo && el.checked) { ui.novo.vo2.indice_af = +d.iaf; rerenderNovo(); return; }
   if (d.nvGrupo || d.fsGrupo) {
     const pr = d.nvGrupo ? ui.novo.pers : ui.semana[ui.ficha].pers, [i, g] = (d.nvGrupo || d.fsGrupo).split('|');
@@ -3932,6 +4280,24 @@ document.addEventListener('submit', (ev) => {
   ev.preventDefault();
   const f = ev.target;
   if (f.id === 'form-entrada') { entrar(); return; }
+  if (f.id === 'form-consent') {
+    if (!($('#cs-ck-termos').checked && $('#cs-ck-saude').checked)) { conta.entrada.msg = 'Marca as duas opções para continuar.'; render(); return; }
+    conta.entrada.ocupado = true; render();
+    SB.auth.getSession().then(async ({ data: { session } }) => {
+      const r = session ? await gravarConsentimento(session.user.id) : { error: { message: 'sessão expirada' } };
+      conta.entrada = { modo: 'entrar', msg: r.error ? 'Não consegui registrar: ' + r.error.message : '' };
+      if (r.error) { render(); return; }
+      contaCarregar();
+    });
+    return;
+  }
+  if (f.id === 'form-salvar-prog') {
+    const nome = $('#prog-nome').value.trim(), a = aluno(f.dataset.aluno);
+    if (!nome) { ui.aviso = 'Dá um nome para o programa.'; render(); return; }
+    S.programas = [...(S.programas || []).filter((x) => x.nome.toLowerCase() !== nome.toLowerCase()), programaDoAluno(a, nome)];
+    salvar(); ui.aviso = `Programa "${nome}" salvo. Aplica a outros alunos na aba Alunos.`; render(); return;
+  }
+  if (f.id === 'form-contato') { S.cfg.contato_privacidade = $('#cf-contato').value.trim().slice(0, 120); salvar(); ui.aviso = 'Contato salvo.'; render(); return; }
   if (f.id === 'form-novasenha') {
     const senha = $('#en-senha').value;
     if (senha.length < 8) { conta.entrada.msg = 'A senha precisa ter pelo menos 8 caracteres.'; render(); return; }
@@ -4050,6 +4416,15 @@ window.addEventListener('pagehide', guardarExec);
 if (!SB) restaurarExec();
 if (window.APP_NUVEM && !SB) { $('#conteudo').innerHTML = '<div class="entrada-cx cartao"><h2>Sem conexão</h2><p>Não consegui carregar o app. Confere a internet e abre de novo.</p></div>'; }
 else { render(); mostrarArmaz(); if (SB) contaIniciar(); else nuvemIniciar(); }
+// dica do gráfico: passar o mouse ou tocar no ponto mostra data e peso
+function mostrarDica(alvo) {
+  const g = alvo.closest('.graf'), dica = g?.querySelector('.g-dica');
+  if (!dica) return;
+  dica.textContent = alvo.dataset.dica; dica.hidden = false;
+  dica.style.left = Math.min(78, Math.max(22, +alvo.dataset.px)) + '%'; dica.style.top = alvo.dataset.py + '%';
+}
+document.addEventListener('pointerover', (ev) => { const t = ev.target.closest?.('.g-alvo'); if (t) mostrarDica(t); });
+document.addEventListener('pointerdown', (ev) => { const t = ev.target.closest?.('.g-alvo'); if (t) mostrarDica(t); else document.querySelectorAll('.g-dica').forEach((d) => { d.hidden = true; }); });
 // gancho para os testes automáticos (mesma função usada pelo arrastar)
 window.appTeste = { moverEx: (ia, de, para) => { moverEx(ia, de, para); salvar(); render(); }, estado: () => S };
 }
